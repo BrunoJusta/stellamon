@@ -318,11 +318,13 @@ caldo:['Kale Soup','bowl-food','curar',400,'Restores 60 HP.',{hp:60}],
 canja:['Chicken Broth','cooking-pot','curar',900,'Restores 140 HP.',{hp:140}],
 canela:['Cinnamon Stick','first-aid','curar',250,'Heals burns, poison, sleep, freezing and paralysis.',{cs:1}],
 cafe:['Strong Coffee','coffee-bean','curar',1200,'Revives a fainted Stellamon with half of its HP.',{rev:.5}],
+nata:['Custard Tart','cake','curar',4800,'Still warm, with cinnamon on top. Raises a Stellamon by one level.',{lv:1}],
 rebucado:['Honey Drop','cookie','curar',600,'Restores 10 PP to every move.',{pp:10}],
 fanf:['Tambourine','music-notes','combate',300,'Raises Attack and Sp. Atk during a battle.',{x:['at','sa']}],
 broa:['Corn Bread','bread','segurar',1500,'The holder recovers a little HP every turn.',{s:'broa'}],
 figa:['Jet Charm','hand-fist','segurar',1500,'The holder lands critical hits more often.',{s:'figa'}],
 filigrana:['Filigree Heart','heart','segurar',2000,'Makes all of the holder\'s moves a bit stronger.',{s:'fili'}],
+cascaM:['Metal Shell','shield','segurar',2500,'A heavy spiral shell that rings like a bell. A Shrimpy holding it will grow into Shrimshell.',{s:'cascaM'}],
 louca:['Clay Mug','coffee','segurar',1200,'Once per battle, restores HP when the holder drops to half.',{s:'caneca'}],
 c_folha:['Song of the Leaf','music-note','cantigas',0,'Teaches Keen Leaf.',{en:'folha'}],
 c_lama:['Song of the Potter','music-note','cantigas',0,'Teaches Mudfling.',{en:'lama'}],
@@ -342,6 +344,13 @@ const EST={que:['Burned','#f4511e','flame'],ven:['Poisoned','#9048b8','flask'],p
 const rnd1=(a,b)=>a+Math.floor(Math.random()*(b-a+1)),NAT=['at','de','sa','sd','ve'],NM={at:'Attack',de:'Defense',sa:'Sp. Atk',sd:'Sp. Def',ve:'Speed'};
 const xpN=l=>Math.round(.82*l**3);
 const conta=(m)=>{const b=B[m.n][2],i=m.iv,f=(q,k)=>Math.floor((2*b[k]+i[k])*m.l/100),n=(s,v)=>Math.floor(v*(m.na?.[0]==s?1.1:m.na?.[1]==s?.9:1));return{hp:f(0,0)+m.l+10,at:n('at',f(0,1)+5),de:n('de',f(0,2)+5),sa:n('sa',f(0,3)+5),sd:n('sd',f(0,4)+5),ve:n('ve',f(0,5)+5)}};
-const cria=(n,l,o={})=>{const m={id:Math.random().toString(36).slice(2,9),n,l,s:o.s??+(Math.random()<1/1500),iv:[0,0,0,0,0,0].map(()=>o.iv??rnd1(0,31)),na:o.na??[NAT[rnd1(0,4)],NAT[rnd1(0,4)]],xp:xpN(l),g:(o.g||golpesDe(n,l)).map(k=>({k,pp:G[k][5]})),st:null,seg:o.seg||null,onde:o.onde||''};if(m.na[0]==m.na[1])m.na=null;m.hp=conta(m).hp;return m};
+/* género: 'm' ou 'f', metade para cada lado. as seis lendas não têm. Louratag, Oriiduck e Woofin têm forma própria de fêmea, no desenho e no modelo.
+   NOM dá a alcunha ou o nome da espécie. SV junta shiny (bit 1) e forma de fêmea (bit 2) num só número, que é o que os desenhos e os modelos recebem */
+const SEMSX=new Set([146,147,148,149,150,151]),FEMF={15:1,22:1,87:1},sexoDe=n=>SEMSX.has(n)?null:Math.random()<.5?'m':'f',
+ NOM=m=>m.ap||B[m.n][0],SV=(m,n)=>m?((m.s?1:0)|(m.sx=='f'&&FEMF[n??m.n]?2:0)):0,
+ SXI=(m,st='')=>m&&m.sx?`<span role="img" aria-label="${m.sx=='f'?'female':'male'}" style="display:inline-grid;place-items:center;width:.86em;height:.86em;border-radius:50%;background:#fff;vertical-align:-.08em;margin-left:.3em;flex:none;${st}"><svg aria-hidden="true" width="72%" height="72%" viewBox="0 0 256 256" fill="${m.sx=='f'?'#e0457a':'#2f7fe0'}">${IC[m.sx=='f'?'gender-female':'gender-male']}</svg></span>`:'',
+ SEG=(m,st='')=>m&&m.seg&&IT[m.seg]?`<span role="img" aria-label="holding ${IT[m.seg][0]}" style="display:inline-block;width:1em;height:1em;vertical-align:-.14em;margin-left:.3em;flex:none;${st}">${ph(IT[m.seg][1],'100%','#fff','width:100%;height:100%')}</span>`:'',
+ SEXA=j=>{for(const m of[...(j.eq||[]),...(j.cx||[])])if(m&&m.sx===undefined)m.sx=sexoDe(m.n)};let LUTA=0;
+const cria=(n,l,o={})=>{const m={id:Math.random().toString(36).slice(2,9),n,l,s:o.s??+(Math.random()<1/1500),iv:[0,0,0,0,0,0].map(()=>o.iv??rnd1(0,31)),na:o.na??[NAT[rnd1(0,4)],NAT[rnd1(0,4)]],xp:xpN(l),g:(o.g||golpesDe(n,l)).map(k=>({k,pp:G[k][5]})),st:null,seg:o.seg||null,onde:o.onde||'',sx:o.sx!==undefined?o.sx:sexoDe(n)};if(m.na[0]==m.na[1])m.na=null;m.hp=conta(m).hp;return m};
 /* montadas escolhidas pelo Bruno: t terra, a água, v voar */
 const MONTA={/* lista escolhida pelo Bruno; não acrescentar sem ele dizer. Fora: 2,5,24,27,162,140,174,69,75,71,166,118,123,90,99,49,48 */181:'t',155:'a',3:'t',128:'t',159:'t',137:'t',138:'t',39:'t',176:'t',177:'t',147:'t',146:'t',148:'t',6:'t',161:'t',9:'a',101:'a',104:'a',105:'a',175:'a',94:'a',40:'a',145:'v',150:'v',18:'v',37:'v',44:'v'};
