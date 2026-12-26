@@ -19,7 +19,7 @@ Object.assign(ROSTO,{
  922:{y:1.31,iris:'#6a5a78',iris2:'#33283f',sob:'#1d1b22',cab:[.012,.011,.015],esp:.008,ang:-.06,boca:'serio',pestana:1,pele:'#c39884',lash:'#141218'},
  923:{y:1.31,iris:'#5a4030',iris2:'#2c1d14',sob:'#17171a',cab:[.012,.012,.014],esp:.015,ang:.2,boca:'canto',pele:'#a56f4a',lash:'#141214'},
  924:{y:1.31,iris:'#5f7486',iris2:'#33404c',sob:'#86888e',cab:[.46,.48,.52],esp:.012,ang:.16,boca:'canto',ruga:1,pele:'#b88764',lash:'#3a3a40'},
- 925:{y:1.31,iris:'#8494b8',iris2:'#46527a',sob:'#c9b268',cab:[.8,.66,.28],esp:.009,ang:-.08,boca:'serio',pestana:1,pele:'#bda292',lash:'#6a5a3a'},
+ 925:{y:1.31,iris:'#8494b8',iris2:'#46527a',sob:'#b89a4e',cab:[.8,.66,.28],esp:.015,ang:.06,boca:'serio',pele:'#bda292',lash:'#6a5a3a'},
  926:{y:1.31,iris:'#5a4030',iris2:'#2e1e14',sob:'#3a2a22',cab:[.07,.036,.025],esp:.015,ang:.2,boca:'riso',pele:'#bd8258',lash:'#1e1410'},
  927:{y:1.31,iris:'#b0622a',iris2:'#5e3012',sob:'#d9621e',cab:[.82,.2,.03],esp:.009,ang:.04,boca:'riso',pestana:1,pele:'#c48a66',lash:'#4a2010'},
  928:{y:1.31,iris:'#7a5a3a',iris2:'#3e2a18',sob:'#33201a',cab:[.045,.02,.012],esp:.013,ang:.1,boca:'serio',pele:'#ba8560',lash:'#1e1410'},
