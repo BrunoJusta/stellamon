@@ -40,7 +40,7 @@ async function torre(){while(PILHA.length)PILHA[0].fecha();const pool=Object.key
 /* ---------- prémios da Stelladex ---------- */
 async function premios(){while(PILHA.length)PILHA[0].fecha();const c=apanhadas();let d=0;J.fl.dxp??=0;
  /* evento da Fatimis: só quando todas as outras criaturas estão apanhadas */
- if(J.dx[151]!=2&&Object.keys(B).every(n=>n==151||n==177||J.dx[n]==2)){await fala('','The Stelladex is warm in your hands. Every page is full but one.');await fala('','A light comes down the road toward you, slowly, as if it has all the time in the world.');const v=await combate({tipo:'selvagem',eq:[cria(151,70,{iv:28})],mus:'lenda',entra:false,lenda:1});if(v=='perdeu')await MUNDO.derrota();else if(J.dx[151]==2)await fala('','Fatimis looked at you for a long moment, and stayed.');else await fala('','The light went back up the road. It will come again when you ask.');grava();return}
+ 
  while(J.fl.dxp<PREM.length&&c>=PREM[J.fl.dxp][0]){const p=PREM[J.fl.dxp];J.fl.dxp++;d++;await MUNDO.recebe(p[1],p[2])}
  if(!d)await fala('',J.fl.dxp>=PREM.length?'Every Stelladex prize is yours.':`${c} caught. The next prize comes at ${PREM[J.fl.dxp][0]}.`);grava()}
 /* ---------- ecrãs ---------- */
