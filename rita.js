@@ -17,7 +17,7 @@ async function ritaLuta(n){const f=f_(),L=RITA_L[n],j=MUNDO.jg;if(f['rL'+n])retu
  try{r?.a?.vira(j.x,j.z);j.vira?.(j.x+1.3,j.z+.6)}catch(e){}
  for(const t of L.antes)await fala('Rita',t);
  const eq=L.eq.map(([id,l])=>cria(id,l,{iv:n==3?22:16,s:id==84?shinyDe('Rita',83):id==110||id==109?shinyDe('Rita',109):0}));
- const v=await combate({tipo:'treinador',nome:'Rita',gente:[903],eq,mus:L.mus,din:L.din,ia:n==3?.85:.78,entra:false,fim:''});
+ const v=await combate({tipo:'treinador',nome:'Rita',titulo:'Stellamon Trainer',gente:[903],eq,mus:L.mus,din:L.din,ia:n==3?.85:.78,entra:false,fim:''});
  f['rL'+n]=v=='perdeu'?2:1;curaT();try{MUNDO.musica()}catch(e){}
  for(const t of L[v=='perdeu'?'perdeu':'ganhou'])await fala('Rita',t);
  try{MUNDO.tiraNpc('rLuta')}catch(e){}if(typeof grava=='function')grava()}
