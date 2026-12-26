@@ -58,8 +58,8 @@ Object.assign(NPOS,{monsara:[628,45],cova:[632,511],nineisles:[190,230],verdana:
 const abreL=()=>{for(const k of['monsara','cova','nineisles','verdana','abismo'])J.vi[k]=1;J.it.pena=1};
 /* pegadas de flores na floresta do rei */
 const PEG=[[4,0],[-3,.6],[-9.6,-3],[-9.4,-9],[-9.8,-15],[-7.4,-21]];
-GATI.bosque.push({se:()=>f_().c6&&!temL(147),z:-20.6,f:()=>f_().peg>=PEG.length?CENAS_.cerv2():fala('Rita','We lost the trail. Go back and look for the flowers.')});
-const pegadas=(m)=>{let t=0;m.sinc.push(dt=>{const f=f_();if(!f.c6||temL(147)||CUT.on)return;f.peg||=0;t+=dt;for(let i=0;i<=Math.min(f.peg,PEG.length-1);i++)if(Math.random()<dt*(i==f.peg?16:5)){const[x,z]=PEG[i];part(x+(Math.random()-.5)*.8,.1,z+(Math.random()-.5)*.6,{f:2,s:.2,c:['#ff9ac0','#ffe27a','#fff'][Math.random()*3|0],vy:.7,v:1.4})}const p=PEG[f.peg];if(p&&!MUNDO.ocup&&Math.hypot(MUNDO.jg.x-p[0],MUNDO.jg.z-p[1])<1.3){f.peg++;som.fx('ok');for(let i=0;i<18;i++)part(p[0]+(Math.random()-.5)*2,.1,p[1]+(Math.random()-.5)*2,{f:2,s:.3,c:i%2?'#ff9ac0':'#ffe27a',vy:1+Math.random(),v:1.4})}})};
+GATI.bosque.push({se:()=>f_().c6&&!temL(147),z:-22.6,f:()=>f_().peg>=PEG.length?CENAS_.cerv2():fala('Rita','We lost the trail. Go back and look for the flowers.')});
+const pegadas=(m)=>{let t=0;m.sinc.push(dt=>{const f=f_();if(!f.c6||temL(147)||CUT.on)return;f.peg||=0;t+=dt;for(let i=0;i<=Math.min(f.peg,PEG.length-1);i++)if(Math.random()<dt*(i==f.peg?16:5)){const[x,z]=PEG[i];part(x+(Math.random()-.5)*.8,.1,z+(Math.random()-.5)*.6,{f:2,s:.2,c:['#ff9ac0','#ffe27a','#fff'][Math.random()*3|0],vy:.7,v:1.4})}const p=PEG[f.peg];if(p&&!MUNDO.ocup&&Math.hypot(MUNDO.jg.x-p[0],MUNDO.jg.z-p[1])<(f.peg==PEG.length-1?2.6:1.7)){f.peg++;som.fx('ok');for(let i=0;i<18;i++)part(p[0]+(Math.random()-.5)*2,.1,p[1]+(Math.random()-.5)*2,{f:2,s:.3,c:i%2?'#ff9ac0':'#ffe27a',vy:1+Math.random(),v:1.4})}})};
 MAPAS.bosque=(a=>()=>{const f=f_(),c=f.capC;if(f.cerv)f.capC=0;const m=a();f.capC=c;pegadas(m);return m})(MAPAS.bosque);
 const LG=(k,n,id,x,z,ry,se,fn,o={})=>({k,id,n,x,z,ry,se,q:()=>1,f:fn,...o});
 const maisG=(m,fn)=>{const a=GENTE[m];GENTE[m]=()=>[...(a?a():[]),...fn()]};
