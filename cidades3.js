@@ -92,3 +92,54 @@ zonaExtra('enseada',{via:'r8b',base:'r8',nome:'The Hidden Cove',tab:'zenseada',a
  t:{id:914,nome:'Smuggler Venâncio',antes:'You didn\'t see this cove. You didn\'t see me. And you\'re about to not see what hit you.',fim:'Fine. You saw everything.',depois:'It\'s only cheese. From across the water. Very good cheese. Don\'t tell the Page.',eq:[[86,40],[99,40],[101,41],[123,42]]}});
 zonaExtra('pomar',{via:'r10c',base:'r10',nome:'The Lost Orchard',tab:'zpomar',seta:'An old cart track. It doesn\'t lead anywhere on the map.',placa:'The Lost Orchard. Nobody has picked these in years. They taste better for it.',o:O_R10,itens:['filigrana','rebucado','guia3'],
  t:{id:908,nome:'Hermit Celestino',antes:'I walked out of Almenda the day the song stopped, and I\'ve been listening for it ever since. You\'re making noise.',fim:'That was a good noise.',depois:'It\'s coming back. I can hear the first two notes. You\'re carrying the rest.',eq:[[33,47],[53,47],[130,48],[181,49]]}});
+
+/* ===== ROTAS DE MAR: Tagira > Verdana > Nove Ilhas > Fim do Mapa > Ribera. Água salgada, ilhéus de areia e rochas a fechar o mapa todo à volta ===== */
+Object.assign(TAB,{mar1:[[104,56,59,10,0],[8,56,59,9,0],[100,56,59,8,0],[98,56,59,8,0],[45,56,58,7,0],[105,60,62,3,0]],
+ mar2:[[104,57,60,9,0],[105,60,63,6,0],[122,57,60,9,0],[101,59,62,5,0],[91,57,60,7,0],[123,61,63,3,0]],
+ mar3:[[105,60,63,9,0],[104,58,61,8,0],[99,60,63,6,0],[93,58,61,8,0],[96,58,61,7,0],[9,62,64,2,0]],
+ mar4:[[104,58,61,10,0],[8,58,61,9,0],[46,59,62,7,0],[86,58,61,8,0],[89,58,61,7,0],[154,58,60,6,0]]});
+const MAR_L=86,MAR_W=20,MARES={};
+const rochaM=(m,x,z,h,i)=>menir(m,x,z,h,['#8d949c','#7f868f','#9a8474','#8a8f98','#a08a78'][i%5]);
+function marR(d){MARES[d.id]=d;d._ent=[0,-4];d._sai=[0,-MAR_L+4];
+ MAPAS[d.id]=()=>{let sd=d.id.charCodeAt(3)*977+13;const R=()=>(sd=(sd*16807)%2147483647)/2147483647;
+  const m=new Mapa(d.id,{nome:d.nome,mus:'mar',luz:'mar',cx:0,cz:-MAR_L/2,sub:d.sub});m.fundo('areia');m.mar(-MAR_W,-MAR_L,MAR_W,0);agua(m,-90,-MAR_L-60,90,60,d.cor,-.35);m.duro=()=>1;
+  /* ilhéus de areia, com palmeiras */
+  const IL=d.ilhas,ar=[];IL.forEach(([x,z,r],i)=>{m.cam(cir(x,z,r),'areia');m.cam(cir(x+r*.7,z-r*.3,r*.62),'areia');m.area(x-r*.72,z-r*.72,x+r*.72,z+r*.72).area(x+r*.3,z-r*.72,x+r*1.12,z+r*.1);ar.push([x-r*.5,z-r*.4,1.05,'m'],[x+r*.85,z-r*.55,.95,'m'],[x+r*.2,z+r*.55,.8,'k']);if(i%2)ar.push([x-r*.15,z-r*.75,.9,'m'])});m.arvs(ar);
+  /* rochas a fechar o mapa: dois lados e as duas pontas, só com a passagem ao meio */
+  let k=0;for(let z=2;z>=-MAR_L-2;z-=2.1)for(const s of[-1,1]){rochaM(m,s*(MAR_W+1.2+R()*.8),z+R()*.6,1.4+R()*1.2,k++);if(R()<.55)rochaM(m,s*(MAR_W+3.4+R()),z+1+R(),1.1+R(),k++)}
+  for(const z of[1.6,-MAR_L-1.6])for(let x=-MAR_W;x<=MAR_W;x+=2.1){if(Math.abs(x)<4.6)continue;rochaM(m,x+R()*.5,z+(z>0?1:-1)*R()*.8,1.3+R()*1.1,k++)}
+  for(const z of[2.2,-MAR_L-2.2])for(const s of[-1,1])rochaM(m,s*5.2,z,2.4,k++);
+  /* rochas soltas no meio, longe dos ilhéus e do canal das pontas */
+  for(let i=0,n=0;i<200&&n<(d.soltas||16);i++){const x=(R()-.5)*2*(MAR_W-2),z=-8-R()*(MAR_L-16);if(IL.some(q=>Math.hypot(q[0]-x,q[1]-z)<q[2]+3.6))continue;if(Math.abs(x)<3&&(z>-12||z<-MAR_L+12))continue;rochaM(m,x,z,.9+R()*.9,k++);n++}
+  const zs=IL.map(q=>q[1]).sort((a,b)=>b-a);m.onda(-MAR_W+2,(zs[0]+zs[1])/2-7,MAR_W-2,(zs[0]+zs[1])/2+5,d.id,5);m.onda(-MAR_W+2,(zs[2]+zs[3])/2-7,MAR_W-2,(zs[2]+zs[3])/2+5,d.id,5);m.onda(-MAR_W+2,-MAR_L+5,MAR_W-2,-MAR_L+16,d.id,4);
+  m.vai(-4,-.4,4,2.4,...d.de);m.vai(-4,-MAR_L-2.4,4,-MAR_L+.4,...d.para);
+  m.placa(IL[0][0]+1.2,IL[0][1]+1.4,d.placa);(d.itens||[]).forEach(([i,key,n])=>m.item(IL[i][0]-.6,IL[i][1]+.4,key,n));m.sp=[0,-4];return m.acaba()};
+ GENTE[d.id]=()=>d.gente.map((g,i)=>{const[x,z]=d.ilhas[g.i];return{k:d.id+'_t'+i,id:g.id,n:g.nome,x:x+(g.dx||0),z:z+(g.dz??-.8),ry:g.ry||0,f:()=>fala(g.nome,g.depois),tr:tr(d.id+'_'+i,g.antes,g.eq,g.fim,{ve:4.2,ia:.86,arena:'mar'})}})}
+marR({id:'mar1',nome:'Sunset Crossing',sub:'Open Sea',cor:'#2590c0',de:['tagira',0,20.4,PI],para:['verdana',12,30.4,PI],placa:'Sunset Crossing. North: Verdana Island. Keep the rocks on both sides and you can\'t get lost.',
+ ilhas:[[-9,-16,4.6],[8,-33,5.2],[-7,-52,4.8],[9,-70,4.4]],itens:[[1,'canja',3],[3,'guia3',3]],gente:[
+ {i:0,id:911,nome:'Swimmer Kiko',eq:[[8,62],[100,62],[104,63]],antes:'I swam out here for a rest. That was Tuesday. Battle me, I\'m bored.',fim:'Worth the wait.',depois:'Verdana\'s straight ahead. Follow the rocks.'},
+ {i:1,id:912,nome:'Sailor Olinda',dx:1.4,eq:[[46,63],[99,63],[105,64]],antes:'My boat\'s behind that rock. Somewhere. Battle first, boat later.',fim:'Found my form, lost my boat.',depois:'If you see a red boat, it\'s mine. If it\'s sinking, it\'s still mine.'},
+ {i:3,id:914,nome:'Old Navigator Vasco',eq:[[9,64],[155,64],[87,65],[105,65]],antes:'Forty years on this crossing and I\'ve never once been early. Show me what you sail with.',fim:'Still got it. Still late.',depois:'The tide turns at noon. Or one. It turns.'}]});
+marR({id:'mar2',nome:'The Long Blue',sub:'Open Sea',cor:'#1f86b8',de:['verdana',-12,30.4,PI],para:['nineisles',8,30.4,PI],placa:'The Long Blue. North: the Nine Isles. The big ones surface at dusk. Give them room.',
+ ilhas:[[8,-15,4.8],[-9,-31,4.6],[7,-49,5.4],[-8,-69,4.6]],itens:[[0,'cafe',2],[2,'canja',3]],gente:[
+ {i:1,id:912,nome:'Diver Marta',eq:[[123,63],[97,63],[101,64]],antes:'I\'ve been down there all morning. It\'s very blue. Up here is also blue. Battle?',fim:'Back down I go.',depois:'There\'s something huge under us right now. It\'s friendly. I think.'},
+ {i:2,id:911,nome:'Rower Simão',dx:1.6,eq:[[105,64],[90,64],[9,64]],antes:'I rowed here. No, I don\'t know where the boat went either.',fim:'I can\'t row AND win.',depois:'My arms are fine. Everything else hurts.'},
+ {i:3,id:914,nome:'Lookout Germano',eq:[[105,65],[105,65],[155,65],[99,66]],antes:'JETALE HO! Oh. It\'s a trainer. Same thing. Come here.',fim:'TRAINER HO.',depois:'I shout at everything that goes by. It\'s a calling.'}]});
+marR({id:'mar3',nome:'The Dark Water',sub:'Open Sea',cor:'#1a6a98',soltas:22,de:['nineisles',-8,30.4,PI],para:['abismo',24,28.4,PI],placa:'The Dark Water. North: the Edge of the Map. The old charts stop two rocks from here.',
+ ilhas:[[-8,-17,4.4],[9,-35,4.8],[-9,-53,4.4],[7,-71,5]],itens:[[1,'guia3',3],[3,'canja',4]],gente:[
+ {i:0,id:914,nome:'Cartographer Bento',eq:[[94,64],[97,64],[99,65]],antes:'I\'m drawing the part of the map that isn\'t on the map. Hold still. No, battle. Battling helps me think.',fim:'I\'ll draw you as a small sea monster.',depois:'Past the last rock I just write "more water". It\'s been accurate so far.'},
+ {i:2,id:912,nome:'Castaway Inês',eq:[[105,65],[101,65],[94,66]],antes:'I\'m not lost. I live here now. It\'s a choice. Battle me before I change my mind.',fim:'See? Thriving.',depois:'The palm tree and I have an understanding.'},
+ {i:3,id:915,nome:'Storm Chaser Gaspar',dx:1.5,eq:[[9,66],[155,66],[105,66],[99,67]],antes:'The sky goes strange out here. I came to watch. You\'ll do until it starts.',fim:'Lightning would have been quicker.',depois:'When the horizon goes dark at noon, go home. Or don\'t. I never do.'}]});
+marR({id:'mar4',nome:'Homeward Current',sub:'Open Sea',cor:'#2f8fbe',de:['abismo',-24,28.4,PI],para:['ribera',-33,12.4,-PI/2],placa:'Homeward Current. North: the mouth of the Dourin, and Ribera. The current does half the work.',
+ ilhas:[[9,-16,4.6],[-8,-34,5],[8,-52,4.6],[-9,-70,4.8]],itens:[[0,'canja',3],[2,'filigrana',1]],gente:[
+ {i:0,id:911,nome:'Surfer Tomás',eq:[[87,63],[8,63],[104,64]],antes:'The current brings you in for free. I\'ve gone round six times. Battle before the seventh?',fim:'Seventh time lucky.',depois:'You don\'t paddle. You just lean. Trust me.'},
+ {i:1,id:912,nome:'Buoy Painter Zélia',dx:1.4,eq:[[46,64],[89,64],[155,65]],antes:'Red on the left coming home. I painted every one. Don\'t touch, they\'re wet. Battle instead.',fim:'And now there\'s paint on you.',depois:'If you hit a buoy, it\'s you. They don\'t move.'},
+ {i:3,id:914,nome:'River Pilot Aurélio',eq:[[105,65],[9,65],[142,66],[155,66]],antes:'I bring the big boats up the Dourin. Nobody gets past me without showing they can steer.',fim:'Mind the sandbar.',depois:'Ribera\'s round the next bend. You\'ll smell the bonfires first.'}]});
+/* ligações nas terras: só depois do campeão, que é quando as ilhas e o Fim do Mapa abrem */
+{const boias=(m,x0,x1,z)=>{for(const x of[x0-.9,x1+.9]){rochaM(m,x,z,2.2,x>0?1:3);rochaM(m,x+(x<(x0+x1)/2?-1.5:1.5),z-.8,1.4,2)}};
+ const lig=(k,fn)=>{const a=MAPAS[k];MAPAS[k]=()=>{const m=a();if(f_().campeao)fn(m,boias);return m}};
+ lig('tagira',(m,B)=>{m.vai(-5,22.6,5,24.4,'mar1',0,-4,PI);B(m,-5,5,23.2);m.placa(4.6,11.4,'South, across the water: Sunset Crossing, to Verdana Island.')});
+ lig('verdana',(m,B)=>{m.vai(8,32.6,16,34.4,'mar1',0,-MAR_L+4,0);m.vai(-16,32.6,-8,34.4,'mar2',0,-4,PI);B(m,8,16,33.2);B(m,-16,-8,33.2);m.placa(-3,17.6,'By sea. South-east: Sunset Crossing, to Tagira. South-west: The Long Blue, to the Nine Isles.')});
+ lig('nineisles',(m,B)=>{m.vai(4,32.6,12,34.4,'mar2',0,-MAR_L+4,0);m.vai(-12,32.6,-4,34.4,'mar3',0,-4,PI);B(m,4,12,33.2);B(m,-12,-4,33.2);m.placa(-2.6,19.6,'By sea. South-east: The Long Blue, to Verdana. South-west: The Dark Water, to the Edge of the Map.')});
+ lig('abismo',(m,B)=>{m.vai(20,30.6,28,33.4,'mar3',0,-MAR_L+4,0);m.vai(-28,30.6,-20,33.4,'mar4',0,-4,PI);B(m,20,28,32);B(m,-28,-20,32)});
+ lig('ribera',(m,B)=>{m.vai(-41,9,-37.4,16,'mar4',0,-MAR_L+4,0);rochaM(m,-39.2,7.6,2.2,1);rochaM(m,-39.2,17.2,2.2,3);m.placa(-27.6,4.6,'West, down the river: Homeward Current, out to the Edge of the Map.')})}
