@@ -150,7 +150,7 @@ marR({id:'mar4',nome:'Homeward Current',sub:'Open Sea',cor:'#2f8fbe',de:['abismo
  lig('ribera',(m,B)=>{m.vai(-41,9,-37.4,16,'mar4',0,-MAR_L+4,0);rochaM(m,-39.2,7.6,2.2,1);rochaM(m,-39.2,17.2,2.2,3);m.placa(-27.6,4.6,'West, down the river: Homeward Current, out to the Edge of the Map.')})}
 
 /* ===== LIMITES SEMPRE FECHADOS: onde o chão acaba e não há nada à vista, nasce uma árvore, um arbusto ou uma rocha, conforme o terreno ===== */
-function fecha(m){const t=(m._f&&m._f[0])||'relva',alto={areia:['m','k','k'],xisto:['k'],serra:['k',1,'c'],neve:['n','j'],gelo:['j'],musgo:[0,1,2],escuro:['k']}[t]||[0,1],baixo={areia:['k'],xisto:['k'],neve:['j'],gelo:['j'],escuro:['k']}[t]||['b','h'];
+function fecha(m){const t=(m._f&&m._f[0])||'relva',alto={areiaP:['m','k','k'],cinza:['k','c'],areia:['m','k','k'],xisto:['k'],serra:['k',1,'c'],neve:['n','j'],gelo:['j'],musgo:[0,1,2],escuro:['k']}[t]||[0,1],baixo={areiaP:['k'],cinza:['k'],areia:['k'],xisto:['k'],neve:['j'],gelo:['j'],escuro:['k']}[t]||['b','h'];
  const tem=[];for(const k in m.arv)for(const a of m.arv[k])tem.push(a);let sd=m.id.length*7919+m.id.charCodeAt(0)*31;const R=()=>(sd=(sd*16807)%2147483647)/2147483647;
  const b=m.areas.reduce((q,a)=>a.length==3?[Math.min(q[0],a[0]-a[2]),Math.min(q[1],a[1]-a[2]),Math.max(q[2],a[0]+a[2]),Math.max(q[3],a[1]+a[2])]:[Math.min(q[0],a[0]),Math.min(q[1],a[1]),Math.max(q[2],a[2]),Math.max(q[3],a[3])],[1e9,1e9,-1e9,-1e9]);if(b[0]>1e8)return 0;
  const agua=(x,z)=>m.nada(x,z)||(m._ag||[]).some(a=>z>a[0]-.4&&z<a[1]+.4)||(m._semArv||[]).some(a=>x>a[0]&&x<a[2]&&z>a[1]&&z<a[3]);
@@ -219,9 +219,10 @@ Object.assign(TAB,{vd_soc:[[180,61,63,10,0],[181,62,64,5,0],[52,61,63,9,0],[53,6
  ni_lag:[[54,61,63,9,0],[55,62,64,6,0],[182,61,63,9,0],[183,62,64,5,0],[10,61,63,7,0],[12,62,64,5,0]],
  ni_pra:[[19,61,63,9,0],[20,62,64,6,0],[117,61,63,9,0],[118,62,64,5,0],[79,61,63,7,0],[80,62,64,5,0]],
  ni_praA:[[168,61,64,10,0],[171,61,63,9,0],[88,61,63,8,0],[89,62,64,5,0],[45,61,63,7,0],[46,62,64,4,0]]});
+CHAOS.areiaP=mancha_('#35312f',['#403b38','#2a2726','#48423e'],240,40,130,['#1b1919','#6e6862','#8e8780'],4200);
 CEUS.vulc=['#190806','#5c2010','#3c150c','#170806','#ffb486',2.5,'#5c2010',1.15];
 const O_VD={mus:'algaria',luz:'mar',fundo:['musgo'],arv:[0,2,'f','h'],mata:[[0,2,'f',1],2.1],relva:[4600,'#2f7a4a','#8fe07a'],montes:['#3f8a5a','#4f9a6a','#357a50']},
- O_CIN={mus:'serra',luz:'poente',fundo:['xisto'],cam:'terra',arv:['c','k','x'],mata:[['c','k','c','k'],2.7],relva:[1500,'#6a5a3a','#b08a4a'],montes:['#4a3a38','#5a4642','#6a524c']},
+ O_CIN={mus:'serra',luz:'poente',fundo:['cinza'],cam:'terra',arv:['c','k','x'],mata:[['c','k','c','k'],2.7],relva:[1500,'#6a5a3a','#b08a4a'],montes:['#4a3a38','#5a4642','#6a524c']},
  O_NI={mus:'mar',luz:'mar',fundo:['relva'],arv:[0,'h','f',2],mata:[[0,2,'h'],2.3],relva:[4600,'#2f7a4a','#8fe07a'],montes:['#3f8a5a','#4f9a6a','#357a50']},
  O_ALT={mus:'serra',luz:'dia',fundo:['serra'],arv:['p','k','u'],mata:[['p','p','k'],2.4],relva:[3800,'#5f7a3e','#b8c070'],montes:['#6a8a6a','#7a9a7a','#8aaa8a']};
 const NIV_I={niv:[61,64],forte:3,pernas:4};
@@ -231,7 +232,7 @@ troco({id:'vd1',base:'verdana',nome:'Terrace Road',sub:'The Green Steps',tab:'vd
 troco({id:'vd2',base:'verdana',nome:'Cinder Slope',sub:'The Sleeping Mountain',tab:'vd_cin',...NIV_I,o:O_CIN,placa:'Cinder Slope. Mount Brasa is asleep. It has been asleep for six hundred years. Please walk quietly.',itens:[['guia3',4],['cafe',3],['filigrana',1,1]],
  gente:[{id:912,nome:'Vent Watcher Leonor',antes:"I count the steam vents twice a day. Forty one this morning. If there are forty two tonight, we all leave. Battle while I count?",fim:'Forty one. Still forty one. Good.',depois:'The mountain is open, you know. There is a way in from the north side of the first clearing. It is warm inside. That is the polite word.',n:5,eq:[167,110,120,57,63]},
   {id:915,nome:'Ash Painter Rúben',antes:"I paint with ash from this slope. Black, grey, and a darker grey. My Stellamon bring the other colors.",fim:'A masterpiece. Yours, sadly.',depois:'Red crystals grow where the ground stays hot. Pretty. Do not sit on one.',n:5,eq:[4,109,119,189,6]}]});
-troco({id:'vd3',base:'verdana',nome:'Black Sand Bay',sub:'The Dark Shore',tab:'vd_are',...NIV_I,o:{...O_VD,fundo:['xisto'],arv:['m','k','m'],mata:[['m','k','m',2],2.6],relva:[1600,'#4a5a4a','#8aa070'],montes:0},placa:'Black Sand Bay. The sand is black because the mountain made it. It is hot at noon. You were warned.',itens:[['guia3',4],['canja',3]],
+troco({id:'vd3',base:'verdana',nome:'Black Sand Bay',sub:'The Dark Shore',tab:'vd_are',...NIV_I,o:{...O_VD,fundo:['areiaP'],arv:['m','k','m'],mata:[['m','k','m',2],2.6],relva:[1600,'#4a5a4a','#8aa070'],montes:0},placa:'Black Sand Bay. The sand is black because the mountain made it. It is hot at noon. You were warned.',itens:[['guia3',4],['canja',3]],
  gente:[{id:914,nome:'Beach Sweeper Tomás',antes:"I rake this beach flat every dawn. Then trainers walk on it. I've stopped being sad about it. I battle instead.",fim:'Footprints everywhere. Fine.',depois:'Snanana only swims off this island. Nobody knows why. The Snanana are not saying.',n:5,eq:[20,80,153,91,46]},
   {id:916,nome:'Diver Marisa',antes:"The bay drops off ten steps from shore. Straight down, black all the way. My team trains at the bottom. Come and see the result.",fim:'Deeper than I thought. You, I mean.',depois:'The lake behind the dunes is seawater. It comes up through the sand at high tide.',n:5,eq:[123,155,91,105,99]}]});
 troco({id:'vd4',base:'verdana',nome:'Cliff Skywalk',sub:'The High Edge',tab:'vd_fal',...NIV_I,o:{...O_VD,mus:'serra',fundo:['serra'],arv:['p','k','u'],mata:[['p','k','p'],2.5],relva:[3200,'#5f7a3e','#b8c070'],montes:['#6a6a80','#7a7a92','#8a8aa0']},placa:'Cliff Skywalk. Five hundred and eighty metres straight down. The railing is new. Trust it a little.',itens:[['guia3',4],['canja',3],['rebucado',1,1]],
@@ -279,7 +280,7 @@ estilo('vd2','clareiras',{canto:(m,c,R)=>{if(c.n%3==1){fumarola(m,c.x,c.z);m.arv
   cx(3.4,3.4,1.4,cor('#0a0606'),x,1.7,z-6.6,g);for(const s of[-1,1]){menir(m,x+s*2.5,z-5.6,3.6,'#3e322e');menir(m,x+s*3.4,z-3.4,2.2,'#463a36')}cx(4.6,.7,1.2,B2,x,3.7,z-6.2,g);
   m.bloco(x-13,z-34,x-2.3,z-6.2,6);m.bloco(x+2.3,z-34,x+13,z-6.2,6);(m._semArv??=[]).push([x-14,z-35,x+14,z-1]);m.sinc.push(dt=>{if(Math.random()<dt*2.5)part(x+(Math.random()-.5)*3,12.4,z-19.6,{vy:1.2,f:0,s:1.1,s1:2.6,c:'#b8aea6',a:.4,v:3})});
   m.vai(x-1.7,z-6.6,x+1.7,z-4.9,'vulcao',0,13.4,PI);m.placa(x+2.9,z-1.2,'Mount Brasa. Asleep since before the first map. The way in is open. So is the way out. Remember which is which.')}});
-estilo('vd3','lago',{areia:'xisto',piso:'xisto',aguaTab:'costaV',corAgua:'#2a7fae'});
+estilo('vd3','lago',{areia:'areiaP',piso:'areiaP',aguaTab:'costaV',corAgua:'#2a7fae'});
 estilo('vd4','pontes');
 estilo('vd5','clareiras');
 estilo('nn1','clareiras',{canto:(m,c,R)=>{if(c.n%2==0&&c.x1-c.x0>3&&c.z1-c.z0>2.4){m.charco(c.x0+.3,c.z0+.2,c.x1-.3,c.z1-.2,'ni_terA',3,c.n%4?'#62dcd0':'#8fe6b0','#e4dccb');fumo(m,c.x,c.z,'#ffffff',6);return 1}if(c.n%5==3){fumarola(m,c.x,c.z);return 1}}});
