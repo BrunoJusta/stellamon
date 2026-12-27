@@ -302,7 +302,7 @@ FORTE('frc','Francisca',930,'tagira',-3,0,.4,[[82,0],[29,0],[55,1],[62,1],[169,2
  pergunta:'Six of mine against six of yours. No hurry, no shouting. Shall we?',nao:'Whenever you like. I\'m not going anywhere. The view is good from here.',
  fim:'There. Quietly.',ganhou:'Well. That was louder than I planned. Come back whenever you like. I\'d like to see whether it was luck.',ganhouN:'Again. I\'m starting to think it isn\'t luck. Once more, whenever you\'re ready.',
  amanha:['One battle a day. The others need their sleep, and so do I.','Tomorrow. Constelo is counting the stars on its back, and it loses its place if it\'s interrupted.','Go and listen to the fado. I\'ll be here in the morning.']});
-FORTE('gst','Gustavo',915,'ribera',2,2,-.5,[[75,0],[116,0],[167,1],[166,1],[165,2],[6,3]],{arena:'campo',
+FORTE('gst','Gustavo',935,'ribera',2,2,-.5,[[75,0],[116,0],[167,1],[166,1],[165,2],[6,3]],{arena:'campo',
  antes:'Champion! In MY city! I failed three exams this year because I was training. Worth it. Probably.',outra:'You came back! I skipped a lecture for this. Two lectures. Don\'t tell anyone.',
  pergunta:'Fire, fists and dragons. That\'s the whole plan. Want to see it?',nao:'Fine! I\'ll be here! Studying! Kidding. Training.',
  fim:'YES! Somebody write that down! I have a pen. I\'ll write it down.',ganhou:'Okay. OKAY. That hurt in a good way. Again, any time, same place. I\'ll bring more fire.',ganhouN:'How do you keep doing that? Again. Right now, if you want. I mean it this time.',

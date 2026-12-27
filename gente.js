@@ -26,4 +26,5 @@ Object.assign(ROSTO,{
  929:{y:1.31,iris:'#5a7a9a',iris2:'#2f4358',sob:'#c4c4c8',cab:[.71,.71,.75],esp:.009,ang:-.06,boca:'serio',ruga:1,pele:'#a87858',lash:'#5a5254'}});
 ROSTO[930]={y:1.31,iris:'#6f8fa8',iris2:'#3d566a',sob:'#9a7450',cab:[.49,.26,.1],esp:.008,ang:.02,boca:'riso',pestana:1,pele:'#cf9a78',lash:'#5a4030',oc:[.75,.2,.2]};
 for(let i=931;i<935;i++)ROSTO[i]={...ROSTO[917]};
-for(let i=905;i<935;i++)RIG[i]=[[.085,.68,0],[.14,1.03,0],[1.08,0]];
+ROSTO[935]={y:1.31,iris:'#6a4a34',iris2:'#3a2619',sob:'#2e221c',cab:[.047,.025,.017],esp:.012,ang:.04,boca:'canto',pele:'#cf9a78',lash:'#2a1e19',oc:[.48,.48,.53]};
+for(let i=905;i<936;i++)RIG[i]=[[.085,.68,0],[.14,1.03,0],[1.08,0]];
