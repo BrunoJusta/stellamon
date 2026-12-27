@@ -275,3 +275,20 @@ CENAS_.chavim=async()=>{const f=f_(),n='Locksmith Serafim';if(f.chv==3)return fa
  const v=await combate({tipo:'selvagem',eq:[cria(165,27,{iv:20,s:1})],mus:'selvagem',entra:false,lenda:1});MUNDO.tiraNpc('chvB');if(v=='perdeu')return MUNDO.derrota();
  if(v!='captou'){curaT();return fala(n,'It\'s under the workbench. It isn\'t frightened. It\'s deciding. Talk to me when you want to try again.')}
  f.chv=3;await fala(n,'It went with you. Just like that. Forty years of locks, and the thing I learned this week is that some doors only want asking.');await MUNDO.refaz();grava()};
+
+/* ===== Troca da Rita: Natibelle por Napuff ===== */
+CENAS_.trocaR=async()=>{const f=f_();
+ if(f.trN)return fala('Rita',J.eq.concat(J.cx).some(m=>m.n==188)?'Is Nap still asleep? Don\'t wake it. It took me a week to learn that.':'Natibelle keeps fixing my hair while I write. I\'ve stopped arguing.');
+ await fala('Rita','I found this one asleep in my coat pocket. It\'s a Napuff. It has slept through two Gyms and a festival.');
+ await fala('Rita','I\'d trade it for a Natibelle. I\'ve wanted one since Verdana, and they never come near me.');
+ const tem=[...J.eq.map((m,i)=>[m,J.eq,i]),...J.cx.map((m,i)=>[m,J.cx,i])].filter(q=>q[0].n==55);
+ if(!tem.length)return fala('Rita','You don\'t have one yet. No rush. Napuff certainly isn\'t in one.');
+ const[m,L,i]=tem[0];
+ if(await fala('Rita',`Your ${NB(m)}, level ${m.l}, for my Napuff. Deal?`,{esc:['Not now','Deal']})!=1)return fala('Rita','Fine. It\'ll be here. Asleep.');
+ if(m.seg){J.it[m.seg]=(J.it[m.seg]||0)+1;m.seg=null}
+ const n=cria(188,Math.max(20,m.l),{iv:24,onde:'Traded with Rita'});n.ap='Nap';L[i]=n;f.trN=1;const nova=J.dx[188]!=2;J.dx[188]=2;J.dx[55]=2;
+ som.toca?.('fanfarra');await fala('',`You traded ${NB(m)} for Nap the Napuff!`);
+ if(nova&&J.fl.dex)await mostraDex(n);
+ await fala('Rita','Be good to it. And if it starts floating your keys around, that means it\'s awake. Enjoy the ten seconds.');
+ try{gravar?.()}catch(e){}};
+maisG('vianela',()=>[pes('rtT',903,'Rita',1.4,5.6,PI,()=>CENAS_.trocaR(),{se:()=>!!f_().c6,q:()=>!f_().trN})]);
