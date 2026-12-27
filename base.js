@@ -17,7 +17,7 @@ const ROSTO={
  903:{y:1.3,iris:'#8a4a2a',iris2:'#4e2213',sob:'#2a2324',cab:[.02,.02,.022],esp:.009,ang:.0,boca:'baton',sardas:1,pestana:1,pele:'#d59a7c',lash:'#161317'}};
 function rosto(G,id,ex={}){const c={...ROSTO[id],...ex},{P,N,C,I,R0}=G.userData,o=[],k=1024,cv=document.createElement('canvas');cv.width=cv.height=k;const x=cv.getContext('2d');
  const x0=-.175,y0=c.y-.19,L=.35,idx=[],dst=(i)=>Math.hypot(C[i*3]-c.cab[0],C[i*3+1]-c.cab[1],C[i*3+2]-c.cab[2]);
- for(let i=0;i<I.length;i+=3){const t=[I[i],I[i+1],I[i+2]];if(t.every(v=>R0[v*3+2]>.045&&Math.abs(R0[v*3])<.165&&R0[v*3+1]>c.y-.185&&R0[v*3+1]<c.y+.13)&&t.every(v=>id==904?R0[v*3+1]<c.y+.03||dst(v)>.12:dst(v)>.1))idx.push(...t)}
+ for(let i=0;i<I.length;i+=3){const t=[I[i],I[i+1],I[i+2]];if(t.every(v=>R0[v*3+2]>.045&&Math.abs(R0[v*3])<.165&&R0[v*3+1]>c.y-.185&&R0[v*3+1]<c.y+.13)&&t.every(v=>id==904?R0[v*3+1]<c.y+.03||dst(v)>.12:dst(v)>.1)&&(!c.oc||t.every(v=>Math.hypot(C[v*3]-c.oc[0],C[v*3+1]-c.oc[1],C[v*3+2]-c.oc[2])>.22)))idx.push(...t)}
  const g=new T.BufferGeometry,pp=P.slice(),uv=new Float32Array(P.length/3*2);for(let i=0;i<P.length/3;i++){for(let j=0;j<3;j++)pp[i*3+j]+=N[i*3+j]*.0016;uv[i*2]=(R0[i*3]-x0)/L;uv[i*2+1]=(R0[i*3+1]-y0)/L}g.setAttribute('position',new T.BufferAttribute(pp,3));g.setAttribute('normal',new T.BufferAttribute(N,3));g.setAttribute('uv',new T.BufferAttribute(uv,2));g.setIndex(idx);
  const S=k/L,X=u=>(u-x0)*S,Y=v=>k-(c.y+v-y0)*S;x.lineCap=x.lineJoin='round';
  const olho=s=>{x.save();x.translate(X(s*.069),Y(-.018));x.scale(s,1);const w=.040*S,h=(c.fecha?.004:.046)*S;

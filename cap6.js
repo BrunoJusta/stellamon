@@ -297,7 +297,7 @@ const FORTE=(k,nome,id,mapa,x,z,ry,eq,T)=>{maisG(mapa,()=>[pes(k,id,nome,x,z,ry,
     await fala(nome,f[fn]?T.outra:T.antes);if(await fala(nome,T.pergunta,{esc:['Not now','Battle']})!=1)return fala(nome,T.nao);
   const v=await luta(nome,id,eq.map(([n,d])=>[n,L+d]),{mus:'elite',arena:T.arena,ia:.92,iv:28,din:12000,fim:T.fim});if(!v)return;f[fd]=hojeA();f[fn]=(f[fn]||0)+1;curaT();
   await fala(nome,f[fn]==1?T.ganhou:T.ganhouN);grava()}};
-FORTE('frc','Francisca',908,'tagira',-3,0,.4,[[82,0],[29,0],[55,1],[62,1],[169,2],[159,3]],{arena:'campo',
+FORTE('frc','Francisca',930,'tagira',-3,0,.4,[[82,0],[29,0],[55,1],[62,1],[169,2],[159,3]],{arena:'campo',
  antes:'You\'re the new Champion. I watched the final from the cheap seats. You win loudly. I prefer to win quietly.',outra:'Back again. Good. I changed nothing. I didn\'t need to.',
  pergunta:'Six of mine against six of yours. No hurry, no shouting. Shall we?',nao:'Whenever you like. I\'m not going anywhere. The view is good from here.',
  fim:'There. Quietly.',ganhou:'Well. That was louder than I planned. Come back whenever you like. I\'d like to see whether it was luck.',ganhouN:'Again. I\'m starting to think it isn\'t luck. Once more, whenever you\'re ready.',
