@@ -57,7 +57,7 @@ r1:()=>[
 barcela:()=>[
  {k:'b1',id:913,n:'Vendor',x:-6.6,z:-2.4,ry:0,f:()=>fala('Vendor','Filomena uses Ground types. Bring Water or Grass and you\'ll do fine! ...You\'re not buying a pot, are you?')},
  {k:'b2',id:914,n:'Vendor',x:6.6,z:-2.4,ry:0,f:()=>fala('Vendor','Tomatoes! Onions! Peppers! All from my garden! Well, most of it.')},
- {k:'b3',id:916,n:'Granny',x:-3.6,z:3.9,ry:2.4,f:()=>fala('Granny','That stone rooster crowed once, long ago, to save an innocent man. People say it\'s waiting for a reason to do it again.')},
+ {k:'b3',id:916,n:'Granny',x:-3.6,z:3.9,ry:2.4,f:()=>fala('Granny','That stone Rooscelos crowed once, long ago, to save an innocent man. People say it\'s waiting for a reason to do it again.')},
  {k:'b4',id:911,n:'Boy',x:11,z:5,ry:-1,ronda:3,f:()=>fala('Boy','I went into the Gym maze and broke a pot! Don\'t tell anyone, OK?')},
  {k:'b5',id:915,n:'Student',x:2.6,z:-13,ry:0,f:()=>fala('Student',J.ins?'Off to Ribera? Wear good shoes. The whole city is uphill!':'The Stellamon on the way to Ribera are a lot tougher. You should win the Clay Badge first!')},
  {k:'b6',id:912,n:'Girl',x:-14,z:5.2,ry:.4,f:()=>fala('Girl','Mr. Joaquim lives right over there. He says he hates Pumpkid. He\'s got nine drawings of them on his wall!')}],
@@ -68,7 +68,7 @@ ginB:()=>{const p=MAPA.pts;return[
 r2:()=>[
  {k:'v1',id:908,n:'Traveler',x:-3.4,z:20.6+6.2,ry:.7,q:()=>!J.it.bic,f:async()=>{if(J.it.bic)return fala('Traveler','Still riding that old thing? Good! She likes going downhill best.');await fala('Traveler','Well met! I\'ve been walking around Stella for so long that I\'ve forgotten where I started.');await fala('Traveler','I was given this bicycle, but I see more on foot. You look like someone in a hurry. Take it!');await MUNDO.recebe('bic');await fala('Traveler','We\'ll meet again, I\'m sure. Stella is big, but it only has so many roads!')}},
  {k:'t4',id:912,n:'Bia',x:0,z:15,ry:0,f:()=>fala('Bia','I\'m going to train every day! Starting tomorrow.'),tr:tr('bia','The river taught me everything I know! Ready?',[[21,10],[68,10]],'The river didn\'t teach me that part...')},
- {k:'t5',id:914,n:'Fisherman Leandro',x:9.4,z:6.4,ry:-PI/2,f:()=>fala('Fisherman Leandro','Shh! They\'re about to bite!'),tr:tr('leandro','You scared the fish away! I\'ll have to catch you instead!',[[7,11],[21,11]],'Oh well. Plenty more fish in the river.')},
+ {k:'t5',id:914,n:'Fisherman Leandro',x:9.4,z:6.4,ry:-PI/2,f:()=>fala('Fisherman Leandro','Shh! They\'re about to bite!'),tr:tr('leandro','You scared the Sardish away! I\'ll have to catch you instead!',[[7,11],[21,11]],'Oh well. Plenty more Sardish in the river.')},
  {k:'t6',id:915,n:'Freshman Hugo',x:20.5,z:-2.6,ry:0,f:()=>fala('Freshman Hugo','If anyone asks, I was in class.'),tr:tr('hugo','I have an exam tomorrow, so I\'m battling today. It\'s how I study!',[[68,10],[36,10]],'I failed! Honestly, I\'m used to it.')},
  {k:'t7',id:911,n:'Gil',x:20.5,z:-24.4,ry:0,f:()=>fala('Gil','This is my bridge! ...You can cross, though.'),tr:tr('gil','Rule number one! If you cross the bridge, you battle me! I just made that up!',[[26,11],[52,11],[16,12]],'Time to make up a new rule.')}],
 ribera:()=>{const f=f_();return[
