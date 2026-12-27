@@ -335,3 +335,9 @@ GENTE.vulcao=()=>[{k:'vul_t0',id:912,n:'Crater Guard Honório',x:-18.6,z:.6,ry:P
   fx?.remove();await M.vai(k,p[0],p[1],0);if(CUT.on)return;
   await CENA(async()=>{await M.monta('v');const t=M.mt;if(!t||!t.a)return;t.a.asa=t.a.asa||.8;t.a.voa=1;M.cam(jg.x,jg.z+.4,.7,.4,0);await anima(1.25,q=>{const e=1-(1-q)*(1-q),y=(1-e)*13;if(t.a){t.a.dy=y;t.alt_=y}jg.dy=t.h+y;t.voo=y});
    for(let i=0;i<22;i++){const a=i/22*6.28;part(jg.x+Math.cos(a)*.4,.1,jg.z+Math.sin(a)*.4,{vx:Math.cos(a)*2.8,vz:Math.sin(a)*2.8,vy:.7,f:3,s:.28,s1:1,c:'#f4ecd8',v:.6,a:.7})}som.fx('Water');await esp(260);await M.monta(0)})}}
+
+/* ===== MASCARADOS: gente que anda com a máscara do Lazitty ou a cabeça do Cabeçouro posta ===== */
+maisG('trasmonte',()=>[pes('msk1',931,'Masked Girl',-16,-2,.6,['In Trasmonte you wear a mask to chase the winter off. I picked Lazitty. Winter is scared of things that stare.','I can\'t see much through the eye holes. I\'ve walked into the fountain twice today. Worth it.']),
+ pes('msk2',934,'Cabeçouro Head',-13,6,-.5,['MOOO. Sorry. It echoes in here.','I carved this head myself. The horns took a week each. A real Cabeçouro walked past, looked at me, and kept its own mask on. I\'m choosing to take that as respect.'])]);
+maisG('barcela',()=>[pes('msk3',932,'Masked Boy',-16,0,.4,['The potters make these Lazitty masks out of clay. This one is the fourth. The first three met the floor.','Everyone asks what\'s under the mask. Another mask. I\'m joking. It\'s my face. It\'s shy.'])]);
+maisG('r5',()=>[pes('msk4',933,'Cabeçouro Head',2,-1.6,.3,['Shh. I\'m waiting for a Cabeçouro. They only come near if they think you\'re one of them.','A tip, since you stopped: the first hit on a Cabeçouro only breaks the mask. Its Disguise takes the blow. The second hit is the one that counts. I learned that by losing.'])]);
