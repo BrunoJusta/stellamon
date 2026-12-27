@@ -8,7 +8,7 @@ const RITA_L={
   antes:['The sea is flat, the Gym is right there, and you look far too calm.','I have four now. One of them is still warm from the forest. Humor me.'],
   ganhou:['Four against you, and it still wasn\'t enough. I\'m not annoyed. I\'m taking notes, angrily.','Tomé rides waves for a living. Don\'t let him talk you into the water.'],
   perdeu:['That\'s one for me. I\'m going to be insufferable for an hour, at least.','Hold still. They\'ll be fine in a minute. Then go and win the one that counts.']},
- 3:{eq:[[28,54],[53,53],[84,53],[110,53],[55,52],[82,52]],mus:'mestre',din:5400,
+ 3:{eq:[[28,54],[53,53],[84,53],[110,53],[189,52],[82,52]],mus:'mestre',din:5400,
   antes:['You\'re not walking up that road yet.','Everyone up there is going to throw six at you. I want to be the first one who does, and I want you to remember it was me.','Lazitty stays the way it is. Don\'t say a word about it.'],
   ganhou:['Six. All of them. And Lazitty didn\'t even pretend to try.','Okay. You\'re ready. I knew that already, but I wanted to see it.','Go. I\'ll be in the front row.'],
   perdeu:['I beat you. Right before the League. This is the worst timing I\'ve ever had.','Sit down. I\'m healing all of them, and then you\'re going up that road anyway.','You\'re ready. One bad afternoon doesn\'t change that.']}};
