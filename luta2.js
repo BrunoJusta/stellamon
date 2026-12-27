@@ -5,13 +5,15 @@ Electric:['estatica','Static Coat','A foe that hits it up close may get paralyze
 Rock:['casca','Thick Shell','Super effective hits hurt it a little less.'],Steel:['temperado','Tempered','It cannot be burned or poisoned.'],Ground:['firme','Steady','It never takes a critical hit.'],Flying:['olho','Sharp Eyes','Its moves never miss.'],
 Fighting:['folego','Second Wind','It gets a little energy back each turn when it is below half.'],Fairy:['sorte','Lucky Charm','It sometimes shakes off a status problem by itself.'],Psychic:['mente','Clear Mind','It cannot be confused or put to sleep.'],
 Ghost:['olhar','Cold Stare','When it comes in, the foe loses some Attack.'],Dark:['olhar','Cold Stare','When it comes in, the foe loses some Attack.'],Dragon:['orgulho','Pride','Its moves hit harder while it is at full energy.'],Normal:['teimoso','Stubborn','From full energy, it always survives one hit.']};
-const de=m=>T_[B[m.n][1][0]]||T_.Normal,k=s=>de(s.m)[0];
+const ESP_={190:['disfarce','Disguise','Its mask takes the first hit of the battle and breaks. That hit does no damage.']};globalThis.DSF=new Set();
+const de=m=>ESP_[m.n]||T_[B[m.n][1][0]]||T_.Normal,k=s=>de(s.m)[0];
 const pp={brasa:'Fire',mare:'Water',raiz:'Grass',enxame:'Bug'};
 return{de,k,nome:m=>de(m)[1],txt:m=>de(m)[2],
  mult(s,a,g,crit,ef){let d=1;const h=k(s),v=k(a);if(pp[h]==g[1]&&s.m.hp<=s.C.hp/3)d*=1.5;if(h=='orgulho'&&s.m.hp>=s.C.hp)d*=1.1;if(v=='casca'&&ef>1)d*=.8;if(v=='firme'&&crit)d/=1.5;if(typeof CLIMA!='undefined'&&CLIMA.chuva){if(g[1]=='Water')d*=1.2;if(g[1]=='Fire')d*=.8}return d},
  imune(s,e){const h=k(s);return(h=='temperado'&&(e=='que'||e=='ven'))||(h=='mente'&&(e=='cnf'||e=='son'))},
  async toque(s,a,g,X){if(g[2]!='f'||a.m.hp<=0||s.m.hp<=0)return;const v=k(a);if(Math.random()>.3)return;if(v=='estatica'&&!s.m.st){await X.diz(`${X.Quem(a)}'s ${de(a.m)[1]}!`,350);await X.poeEst(s,'par',1)}else if(v=='amargo'&&!s.m.st){await X.diz(`${X.Quem(a)}'s ${de(a.m)[1]}!`,350);await X.poeEst(s,'ven',1)}else if(v=='geada'&&s.ini.ve>-6){await X.diz(`${X.Quem(a)}'s ${de(a.m)[1]}!`,350);await X.degrau(s,'ve',-1)}},
- async entra(s,X){if(k(s)!='olhar'||s.m.hp<=0)return;const L=X.inimigos(s).filter(t=>t.ini.at>-6&&k(t)!='mente');if(!L.length)return;await X.diz(`${X.Quem(s)}'s ${de(s.m)[1]}!`,350);for(const t of L)await X.degrau(t,'at',-1)},
+ sem(s){try{const A=s.at,g=geoDe(s.m.n,(s.m.s?1:0)|2);A.geo=A.corpo.geometry=g}catch(e){}},
+ async entra(s,X){if(k(s)=='disfarce'&&DSF.has(s.m))this.sem(s);if(k(s)!='olhar'||s.m.hp<=0)return;const L=X.inimigos(s).filter(t=>t.ini.at>-6&&k(t)!='mente');if(!L.length)return;await X.diz(`${X.Quem(s)}'s ${de(s.m)[1]}!`,350);for(const t of L)await X.degrau(t,'at',-1)},
  async fim(s,X){const h=k(s);if(h=='folego'&&s.m.hp<s.C.hp/2)await X.curaS(s,s.C.hp/16);else if(h=='sorte'&&s.m.st&&Math.random()<.3){s.m.st=null;X.hud.pinta();await X.diz(`${X.Quem(s)}'s ${de(s.m)[1]} shook it off!`,450)}}}})();
 const ANI=(()=>{
 const RM=matchMedia('(prefers-reduced-motion:reduce)').matches;
