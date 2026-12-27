@@ -210,10 +210,20 @@ CENAS_.lider=(a=>async function(){const f=f_();if(!f.and6){let v;await CENA(asyn
 /* 4. Depois do jogo: desforra no Cume da Estrela, uma vez por dia, com seis na última evolução */
 const hojeA=()=>new Date().toDateString();
 maisG('cume',()=>[pes('anR',901,'André',-3.4,-30.6,-.6,()=>CENAS_.andreR(),{se:()=>f_().c6})]);
-CENAS_.andreR=async()=>{const f=f_(),n=J.eq.length?Math.max(...J.eq.map(m=>m.l)):60,L=Math.max(60,Math.min(78,n-2));if(f.andD==hojeA())return fala('André',['Tomorrow. Same rock. Bring Rooscelos, if you have a Rooscelos. I heard you have a Rooscelos.','I\'m thinking about what went wrong. It\'s a long list. I\'m enjoying it.','Rita says I talk in my sleep now. Battle commands, mostly. And your name, when I\'m losing.'][f.andN%3]);
- await fala('André',f.andN?'Same rock, same time. I changed two moves and one haircut. Ready?':'Champion! I kept the rock warm. Six of mine, all grown up, once a day, for as long as you keep coming. I\'m going to beat you eventually. Statistically.');
+CENAS_.andreR=async()=>{const f=f_(),n=J.eq.length?Math.max(...J.eq.map(m=>m.l)):60,L=Math.max(60,Math.min(78,n-2));
+ await fala('André',f.andN?'Same rock, same time. I changed two moves and one haircut. Ready?':'Champion! I kept the rock warm. Six of mine, all grown up, as many times as you like, for as long as you keep coming. I\'m going to beat you eventually. Statistically.');
  const v=await luta('André',901,[[18,L],[25,L],[24,L+1],[153,L+1],[49,L+2],[evR(60),L+3]],{mus:'andre',arena:'serra',ia:.88,iv:20,din:9000,entra:false,exp:{boca:'canto'},fim:'Not today. But I\'m writing it down.'});if(!v)return;f.andD=hojeA();f.andN=(f.andN||0)+1;curaT();
- await fala('André',f.andN==1?'One to you. I\'m keeping count on the rock. I brought chalk.':`That's ${f.andN} for you and zero for me. The zero is temporary. Come back tomorrow.`);grava()};
+ await fala('André',f.andN==1?'One to you. I\'m keeping count on the rock. I brought chalk.':`That's ${f.andN} for you and zero for me. The zero is temporary. Again? I can go again.`);grava()};
+
+/* 5. A Rita, depois do jogo: desforra em Vianela, sempre que se quiser. O Lazitty continua sem evoluir. */
+maisG('vianela',()=>[pes('ritaR',903,'Rita',RITA_P[0],RITA_P[1],.5,()=>CENAS_.ritaR(),{se:()=>!!f_().campeao})]);const RITA_P=[-4,8];
+CENAS_.ritaR=async()=>{const f=f_(),top=J.eq.length?Math.max(...J.eq.map(m=>m.l)):64,L=Math.max(64,Math.min(80,top));
+ await fala('Rita',f.ritN?'Again? Good. Lazitty slept through the last one. It says it wasn\'t ready.':'Champion. That\'s still strange to say. I say it to the mirror sometimes, to practice.');
+ if(await fala('Rita','Six against six, here, where it started. No crowd this time. Just me.',{esc:['Not now','Battle']})!=1)return fala('Rita','I\'ll be here. I like this spot. You can hear the sea and nobody asks for an autograph.');
+ const eq=[[28,L],[53,L],[84,L],[110,L+1],[189,L+1],[82,L+2]].map(([id,l])=>cria(id,l,{iv:24,s:id==84?shinyDe('Rita',83):id==110?shinyDe('Rita',109):0}));
+ const v=await combate({tipo:'treinador',nome:'Rita',titulo:'Stellamon Trainer',gente:[903],eq,mus:'mestre',din:8000,ia:.9,entra:false,fim:''});curaT();try{MUNDO.musica()}catch(e){}
+ if(v=='perdeu')return fala('Rita','I won. Against the Champion. I\'m not going to mention it more than twice a day. Hold still, I\'ll patch them up.');f.ritN=(f.ritN||0)+1;
+ await fala('Rita',f.ritN==1?'Six, and Lazitty didn\'t even pretend to try. Some things don\'t change. I\'m glad about most of them.':`That's ${f.ritN}. I'm keeping count too, you know. André isn't the only one with chalk.`);grava()};
 
 /* ===== LENDAS MAIS LONGAS: memórias na neve, pão quente, três despedidas, seis mãos, oito velas ===== */
 /* um combate contra um eco: não se captura nem se foge; devolve 1 se ganhaste */
@@ -284,17 +294,16 @@ CENAS_.chavim=async()=>{const f=f_(),n='Locksmith Serafim';if(f.chv==3)return fa
 /* ===== Dois treinadores muito fortes, depois do campeão: Francisca (Fairy, Psychic, Normal) e Gustavo (Fire, Dragon, Fighting). Uma desforra por dia ===== */
 const FORTE=(k,nome,id,mapa,x,z,ry,eq,T)=>{maisG(mapa,()=>[pes(k,id,nome,x,z,ry,()=>CENAS_[k](),{se:()=>!!f_().campeao})]);
  CENAS_[k]=async()=>{const f=f_(),top=J.eq.length?Math.max(...J.eq.map(m=>m.l)):70,L=Math.max(70,Math.min(82,top+1)),fd=k+'D',fn=k+'N';
-  if(f[fd]==hojeA())return fala(nome,T.amanha[(f[fn]||0)%T.amanha.length]);
-  await fala(nome,f[fn]?T.outra:T.antes);if(await fala(nome,T.pergunta,{esc:['Not now','Battle']})!=1)return fala(nome,T.nao);
+    await fala(nome,f[fn]?T.outra:T.antes);if(await fala(nome,T.pergunta,{esc:['Not now','Battle']})!=1)return fala(nome,T.nao);
   const v=await luta(nome,id,eq.map(([n,d])=>[n,L+d]),{mus:'elite',arena:T.arena,ia:.92,iv:28,din:12000,fim:T.fim});if(!v)return;f[fd]=hojeA();f[fn]=(f[fn]||0)+1;curaT();
   await fala(nome,f[fn]==1?T.ganhou:T.ganhouN);grava()}};
 FORTE('frc','Francisca',908,'tagira',-3,0,.4,[[82,0],[29,0],[55,1],[62,1],[169,2],[159,3]],{arena:'campo',
  antes:'You\'re the new Champion. I watched the final from the cheap seats. You win loudly. I prefer to win quietly.',outra:'Back again. Good. I changed nothing. I didn\'t need to.',
  pergunta:'Six of mine against six of yours. No hurry, no shouting. Shall we?',nao:'Whenever you like. I\'m not going anywhere. The view is good from here.',
- fim:'There. Quietly.',ganhou:'Well. That was louder than I planned. Come back tomorrow. I\'d like to see whether it was luck.',ganhouN:'Again. I\'m starting to think it isn\'t luck. Tomorrow, then.',
+ fim:'There. Quietly.',ganhou:'Well. That was louder than I planned. Come back whenever you like. I\'d like to see whether it was luck.',ganhouN:'Again. I\'m starting to think it isn\'t luck. Once more, whenever you\'re ready.',
  amanha:['One battle a day. The others need their sleep, and so do I.','Tomorrow. Constelo is counting the stars on its back, and it loses its place if it\'s interrupted.','Go and listen to the fado. I\'ll be here in the morning.']});
 FORTE('gst','Gustavo',915,'ribera',2,2,-.5,[[75,0],[116,0],[167,1],[166,1],[165,2],[6,3]],{arena:'campo',
  antes:'Champion! In MY city! I failed three exams this year because I was training. Worth it. Probably.',outra:'You came back! I skipped a lecture for this. Two lectures. Don\'t tell anyone.',
  pergunta:'Fire, fists and dragons. That\'s the whole plan. Want to see it?',nao:'Fine! I\'ll be here! Studying! Kidding. Training.',
- fim:'YES! Somebody write that down! I have a pen. I\'ll write it down.',ganhou:'Okay. OKAY. That hurt in a good way. Tomorrow, same place. I\'ll bring more fire.',ganhouN:'How do you keep doing that? Tomorrow. I mean it this time.',
+ fim:'YES! Somebody write that down! I have a pen. I\'ll write it down.',ganhou:'Okay. OKAY. That hurt in a good way. Again, any time, same place. I\'ll bring more fire.',ganhouN:'How do you keep doing that? Again. Right now, if you want. I mean it this time.',
  amanha:['Tomorrow! My team\'s resting and I have an exam. I\'m not going to the exam, but I have one.','One a day. Reptyre melted my notes again. I think it was on purpose.','Come back tomorrow. I\'m working on a new shout.']});
