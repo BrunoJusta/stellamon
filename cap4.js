@@ -102,7 +102,7 @@ Object.assign(NPOS,{r8:[552,550],obela:[590,585],bosque:[572,585],r9:[560,650],t
 Object.assign(GENTE,{
 r8:()=>[{...trei('t28',913,'Fossil Hunter Lena',0,-26,0,'I dig up bones! Sometimes the bones dig back!',[[137,38],[139,38]],'I\'ll put this battle in a museum.','',{arena:'praia'}),f:()=>acordaF()},
  trei('t29',911,'Swimmer Rui',-1+1,-3.4,PI,'I swam across! You came on a Jetale! That\'s cheating!',[[86,38],[122,38]],'OK, Jetale are pretty cool.','Next time, I\'m bringing my own Jetale.',{arena:'praia'}),
- trei('t30',914,'Old Salt Zacarias',14,1.6,-PI/2,'I\'ve sailed around the Cape eleven times! You\'ve got seaweed on your shoe!',[[187,39],[99,39]],'Blown off course by a kid.','Red sky at night, eat some soup. Red sky in the morning, also soup.',{arena:'praia'}),
+ trei('t30',914,'Old Salt Zacarias',14,1.6,-PI/2,'I\'ve sailed around the Cape eleven times! You\'ve got seaweed on your shoe!',[[187,39],[99,39]],'Blown off course by a kid.','Red sky at night, eat some fish. Red sky in the morning, also fish.',{arena:'praia'}),
  trei('t31',907,'Order of Dawn',30,9,PI,'The song will bring the second one down. You won\'t even see it happen.',[[37,40],[42,39],[112,40]],'You\'re late already.','I heard her sing once. I haven\'t slept badly since.',{mus:'ordem',arena:'praia'})],
 obela:()=>{const f=f_();return[
  pes('ob1',913,'Fair Lady',-3.4,2.4,.6,'Welcome to the Medieval Fair! No phones, no forks, and no asking how old the pork is!'),

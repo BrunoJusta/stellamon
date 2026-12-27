@@ -103,7 +103,7 @@ r11:()=>[trei('t45',914,'Salt Worker Horácio',12,2.1,-PI/2,'I rake the sea all 
 algaria:()=>{const f=f_();return[
  pes('ag1',914,'Ferry Captain',18,8.4,0,f.campeao?()=>CENAS_.ferry():'I\'ll take you to the islands when you\'re Champion. I have a rule. I made it up just now.'),
  pes('ag2',912,'Girl',-8,6.2,.4,'I built a sandcastle with a League in it! That\'s you! You\'re the one falling over!',{ronda:1.6}),
- pes('ag3',913,'Pastry Cook',8.4,-1,0,'Almond cakes shaped like Sardish! And Sardish shaped like almond cakes! Don\'t mix them up!'),
+ pes('ag3',913,'Pastry Cook',8.4,-1,0,'Almond cakes shaped like fish! And fish shaped like almond cakes! Don\'t mix them up!'),
  pes('ag4',916,'Sunbather',-14.6,8.6,.2,'I\'ve been on this towel since May.'),
  {k:'rtB',id:903,n:'Rita',x:4.6,z:7,ry:-.4,se:()=>f.ag&&!f.andF,f:()=>fala('Rita',['I\'ve decided that I\'m a beach person. I have a coat on, but I\'m a beach person.','Lazitty floated for an hour. We thought it was swimming. It was asleep.'][(f.rb=(f.rb||0)+1)%2])}]},
 casaCo:()=>[pes('cop',914,'Coppersmith',.8,-.3,0,async()=>{const f=f_();if(f.cop)return fala('Coppersmith','Beans, onion, a bit of garlic, lid on, don\'t peek. That\'s the whole secret.');f.cop=1;await fala('Coppersmith','You\'re going up to the League? On an empty stomach? Over my dead pots! Sit down! Eat! And take some for the road!');await MUNDO.recebe('canja',5)})],
