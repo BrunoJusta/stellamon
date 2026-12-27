@@ -279,7 +279,7 @@ const B={
 162:['Guizardo',['Poison','Steel'],[74,102,70,78,68,84],70,86,'careta','couraca'],
 163:['Tripisca',['Electric','Steel'],[72,50,86,108,74,92],70,86,'careta','couraca'],
 164:['Desfoco',['Ghost'],[74,52,72,100,96,84],70,86,'rosnadela','sesta'],
-165:['Ornitim',['Water'],[102,88,76,54,94,60],70,86,'careta','guarda'],
+165:['Chavim',['Dragon'],[102,88,76,54,94,60],70,86,'careta','guarda'],
 166:['Camuflagem',['Dragon'],[72,100,70,54,94,82],70,86,'rosnadela','fanfarra'],
 167:['Fumarola',['Fire','Rock'],[74,82,90,100,68,62],70,86,'rosnadela','couraca'],
 168:['Conchelo',['Water','Rock'],[88,76,106,72,80,58],70,86,'careta','couraca'],
