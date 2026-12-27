@@ -275,3 +275,21 @@ CENAS_.chavim=async()=>{const f=f_(),n='Locksmith Serafim';if(f.chv==3)return fa
  const v=await combate({tipo:'selvagem',eq:[cria(165,27,{iv:20,s:1})],mus:'selvagem',entra:false,lenda:1});MUNDO.tiraNpc('chvB');if(v=='perdeu')return MUNDO.derrota();
  if(v!='captou'){curaT();return fala(n,'It\'s under the workbench. It isn\'t frightened. It\'s deciding. Talk to me when you want to try again.')}
  f.chv=3;await fala(n,'It went with you. Just like that. Forty years of locks, and the thing I learned this week is that some doors only want asking.');await MUNDO.refaz();grava()};
+
+/* ===== Dois treinadores muito fortes, depois do campeão: Francisca (Fairy, Psychic, Normal) e Gustavo (Fire, Dragon, Fighting). Uma desforra por dia ===== */
+const FORTE=(k,nome,id,mapa,x,z,ry,eq,T)=>{maisG(mapa,()=>[pes(k,id,nome,x,z,ry,()=>CENAS_[k](),{se:()=>!!f_().campeao})]);
+ CENAS_[k]=async()=>{const f=f_(),top=J.eq.length?Math.max(...J.eq.map(m=>m.l)):70,L=Math.max(70,Math.min(82,top+1)),fd=k+'D',fn=k+'N';
+  if(f[fd]==hojeA())return fala(nome,T.amanha[(f[fn]||0)%T.amanha.length]);
+  await fala(nome,f[fn]?T.outra:T.antes);if(await fala(nome,T.pergunta,{esc:['Not now','Battle']})!=1)return fala(nome,T.nao);
+  const v=await luta(nome,id,eq.map(([n,d])=>[n,L+d]),{mus:'elite',arena:T.arena,ia:.92,iv:28,din:12000,fim:T.fim});if(!v)return;f[fd]=hojeA();f[fn]=(f[fn]||0)+1;curaT();
+  await fala(nome,f[fn]==1?T.ganhou:T.ganhouN);grava()}};
+FORTE('frc','Francisca',908,'tagira',-3,0,.4,[[82,0],[29,0],[55,1],[62,1],[169,2],[159,3]],{arena:'campo',
+ antes:'You\'re the new Champion. I watched the final from the cheap seats. You win loudly. I prefer to win quietly.',outra:'Back again. Good. I changed nothing. I didn\'t need to.',
+ pergunta:'Six of mine against six of yours. No hurry, no shouting. Shall we?',nao:'Whenever you like. I\'m not going anywhere. The view is good from here.',
+ fim:'There. Quietly.',ganhou:'Well. That was louder than I planned. Come back tomorrow. I\'d like to see whether it was luck.',ganhouN:'Again. I\'m starting to think it isn\'t luck. Tomorrow, then.',
+ amanha:['One battle a day. The others need their sleep, and so do I.','Tomorrow. Constelo is counting the stars on its back, and it loses its place if it\'s interrupted.','Go and listen to the fado. I\'ll be here in the morning.']});
+FORTE('gst','Gustavo',915,'ribera',2,2,-.5,[[75,0],[116,0],[167,1],[166,1],[165,2],[6,3]],{arena:'campo',
+ antes:'Champion! In MY city! I failed three exams this year because I was training. Worth it. Probably.',outra:'You came back! I skipped a lecture for this. Two lectures. Don\'t tell anyone.',
+ pergunta:'Fire, fists and dragons. That\'s the whole plan. Want to see it?',nao:'Fine! I\'ll be here! Studying! Kidding. Training.',
+ fim:'YES! Somebody write that down! I have a pen. I\'ll write it down.',ganhou:'Okay. OKAY. That hurt in a good way. Tomorrow, same place. I\'ll bring more fire.',ganhouN:'How do you keep doing that? Tomorrow. I mean it this time.',
+ amanha:['Tomorrow! My team\'s resting and I have an exam. I\'m not going to the exam, but I have one.','One a day. Reptyre melted my notes again. I think it was on purpose.','Come back tomorrow. I\'m working on a new shout.']});
