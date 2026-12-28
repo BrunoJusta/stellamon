@@ -90,3 +90,18 @@ estrela:m=>{arFora(m,{chao:'ouro',piso:'marmore',r:7,linha:'#ffe27a',relva:['#8a
 sonho:m=>arFora(m,{chao:'sonho',piso:'sonho',linha:'#ffe0ff',relva:['#6a3ac0','#d8a0ff'],k:['x','w'],montes:['#8a6ad8','#a07ae8','#7a5ac8']}),
 abismo:m=>{arFora(m,{chao:'xisto',piso:'xisto',r:6,linha:'#9fd4ff',k:['k'],n:4,montes:['#14222e','#1a2c3a','#10202a']});agua(m,0,-34,0,-7,'#16384a',-.5)},
 ilha:m=>{arFora(m,{chao:'musgo',relva:['#3f8a4a','#9fe07a'],k:['f','h','k'],montes:['#4f9a6a','#5fae78','#7fc48a']});agua(m,0,-26,0,-12,'#2590c0',-.5)}});
+
+/* Fern Woods: chão lilás, copas vermelhas, rosa e violeta, fetos roxos e cogumelos gigantes que brilham */
+CHAOS.lilas=mancha_('#6a77a2',['#7683ae','#5f6c98','#7e8ab4'],240,40,140,['#4f5e96','#8e9ccc','#a58cc0'],4200,[1,2.6]);CHAOS.lilasC=mancha_('#9aa6d2',['#a6b2dc','#8e9ac8','#aebae0'],240,40,130,['#8490c0','#c2ccea','#b0a6d6'],3600);
+CEUS.fetos=['#7f8fd8','#ecdcee','#b4a6cc','#7c7098','#ffe8dc',2.8,'#d8d2ea',.95];
+{const copaF=(c0,c1,tr)=>()=>{const o=copa([[0,3.1,0,1.05],[.7,2.6,.3,.8],[-.7,2.6,.15,.82],[0,2.5,-.6,.8],[.1,3.8,0,.72],[0,2.45,.65,.7]],c0,c1,330,.42);cil(o,.13,.24,2.1,1,tr);return geo3(o)},
+ cogu=(ch,pt,pe)=>()=>{const o=copa([[0,.1,0,.05]],pe,pe,1,.01);cil(o,.24,.36,2.5,1.25,pe,0,0,10);const g=new T.SphereGeometry(1.5,18,9,0,6.3,0,1.62);g.scale(1,.6,1);g.translate(0,2.35,0);o.t0(g,ch);const a=new T.CylinderGeometry(1.46,1.3,.1,18);a.translate(0,2.3,0);o.t0(a,pt);for(let i=0;i<9;i++){const b=i*.7,r=.5+(i%3)*.33,h=new T.IcosahedronGeometry(.13+(i%2)*.05,1);h.scale(1,.5,1);h.translate(Math.sin(b)*r,2.35+Math.sqrt(Math.max(0,1-r*r/2.25))*.9,Math.cos(b)*r);o.t0(h,pt)}
+  cil(o,.1,.14,.8,.4,pe,.7,.4,8);const g2=new T.SphereGeometry(.5,12,7,0,6.3,0,1.62);g2.scale(1,.62,1);g2.translate(.7,.74,.4);o.t0(g2,ch);return geo3(o)};
+ Object.assign(FEITIO,{fr:copaF('#c2524e','#f0907a','#4a2f52'),fp:copaF('#c8502e','#f08a52','#4a2f52'),fv:copaF('#7e4690','#c088c4','#4a2f52'),fm:()=>pinha('#8a4a98','#cc8cc6'),fo:()=>pinha('#c2553a','#f09a5a'),
+  ft:()=>geo3(copa([[0,.5,0,.4],[.3,.4,.1,.3],[-.3,.42,0,.3]],'#8a4a92','#e0a0c8',150,.36)),
+  fb:()=>geo3(copa([[0,.34,0,.44],[.3,.28,.1,.3],[-.3,.28,0,.3]],'#7a4488','#c88ac0',110,.28)),
+  fh:()=>geo3(copa([[0,.38,0,.42],[.35,.3,.05,.32],[-.35,.3,0,.33]],'#a04a5a','#e89088',90,.25,[['#c8d4ff','#f0e0ff','#ffd0c0'],20,.115])),
+  gw:cogu('#6ab0e6','#d6f0ff','#e2e4f2'),gv:cogu('#6cc8a8','#dcf8ea','#e4ece4'),gp:cogu('#e07aa8','#ffdcec','#f2e4ec')})}
+const HALO={gw:'#5fd0ff',gv:'#6affb0',gp:'#ff8ad0'};let HALO_T=null,HALO_G=null;
+function halos(p,L,c){HALO_T??=tex(128,128,(x,w)=>{const g=x.createRadialGradient(w/2,w/2,0,w/2,w/2,w/2);g.addColorStop(0,'rgba(255,255,255,.9)');g.addColorStop(.35,'rgba(255,255,255,.32)');g.addColorStop(1,'rgba(255,255,255,0)');x.fillStyle=g;x.fillRect(0,0,w,w)});
+ const mt=new T.MeshBasicMaterial({map:HALO_T,color:c,blending:T.AdditiveBlending,depthWrite:false,transparent:true,opacity:.5,fog:false}),pg=HALO_G??=new T.PlaneGeometry(1,1);L.forEach(a=>{const s=new T.Mesh(pg,mt),k=a[2]||1;s.position.set(a[0],2.3*k,a[1]+.6*k);s.rotation.x=-.95;s.scale.setScalar(6*k);s.userData.vivo=1;s.renderOrder=3;p.add(s)})}

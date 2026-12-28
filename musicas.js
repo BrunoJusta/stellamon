@@ -1,11 +1,11 @@
 /* musicas: troca os temas feitos por código pelos ficheiros em mus/, um por zona. O que não tiver ficheiro continua a tocar por código. */
 const MUSF=(()=>{
 const F=new Set('r1 r2 r3 r4 r5 r6 r7 r8 r9 r10 r11 cume viavitoria santuario abismo vianela vianela_calma barcela ribera dourin trasmonte serra mondela ondaria obela tagira almenda algaria liga interior elite campeao selvagem treinador andre mestre ordem careto lenda titulo ternura sombra festa noite epilogo venceu'.split(' '));
-const AL={vianelaQ:'vianela_calma',vitoria:'venceu',caminho:'r1',mar:'r8',cura:'interior',ginasio:'interior'},GEN=new Set(['caminho','serra','mar','dourin','algaria','campeao']),IDS={vitoria:'viavitoria',monte:'serra',nineisles:'r8',estadio:'liga'};
+const AL={vianelaQ:'vianela_calma',gruta:'abismo',monte:'serra',vitoria:'venceu',caminho:'r1',mar:'r8',cura:'interior',ginasio:'interior'},GEN=new Set(['caminho','serra','mar','dourin','algaria','campeao']),IDS={vitoria:'viavitoria',monte:'serra',nineisles:'r8',estadio:'liga'};
 const VO=[0,.33,.66,1],BAT_=new Set(['selvagem','treinador','andre','mestre','ordem','careto','lenda','elite','campeao']);
 let cur=null,k=null,du=1,pos={},pend=null,tk=null,mapa=0;
 const vol=()=>VO[OPC.mus??2]*.5*du;
-const fich=p=>{if(!p)return null;if(mapa&&MAPA&&p===MAPA.mus){if(MAPA.dentro)return MAPA.mus=='elite'?'liga':'interior';const i=IDS[MAPA.id]||(F.has(MAPA.base)?MAPA.base:IDS[MAPA.base])||MAPA.id;if((GEN.has(p)||MAPA.id=='r7')&&F.has(i))return i}const a=AL[p]||p;return F.has(a)?a:null};
+const fich=p=>{if(!p)return null;if(mapa&&MAPA&&p===MAPA.mus){if(MAPA.dentro)return MAPA.mus=='elite'?'liga':'interior';const i=IDS[MAPA.id]||(F.has(MAPA.base)?MAPA.base:IDS[MAPA.base])||MAPA.id;if((GEN.has(p)||p=='gruta'&&(MAPA.id=='r7'||MAPA.base&&!(MAPA.base=='r10'&&J.fl.calada)))&&F.has(i))return i}const a=AL[p]||p;return F.has(a)?a:null};
 const some=(a,t=.6)=>{if(!a)return;const v0=a.volume,t0=performance.now();a._f&&clearInterval(a._f);a._f=setInterval(()=>{const q=(performance.now()-t0)/(t*1000);if(q>=1){clearInterval(a._f);a.pause();a.src='';return}a.volume=v0*(1-q)},50)};
 const entra=(a,t=.5)=>{const t0=performance.now();a.volume=0;a._f&&clearInterval(a._f);a._f=setInterval(()=>{const q=Math.min(1,(performance.now()-t0)/(t*1000));a.volume=vol()*q;if(q>=1){clearInterval(a._f);a._f=null}},50)};
 const novo=(n,de=0)=>{const a=new Audio('mus/'+n+'.mp3');a.preload='auto';a._n=n;if(de)a.addEventListener('loadedmetadata',()=>{try{if(de<a.duration-8)a.currentTime=de}catch(e){}},{once:true});const p=a.play();if(p)p.catch(()=>{pend=n});return a};

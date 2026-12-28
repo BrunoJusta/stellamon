@@ -136,7 +136,7 @@ function prepara(){if(typeof MAPA=='undefined'||!MAPA)return;const N=typeof J!='
    if(m.emissive&&m.emissive.getHexString()=='ffd77a')lamp.push([o,m]);
    if(m.map&&m.map.source===vidT.source){def(m,'V2_JANELA');jan.push(m)}})});
  /* noite: candeeiros acesos com poça de luz, janelas iluminadas */
- {const f=MAPA._f?.[0];if(typeof BAT=='undefined'||!BAT)U.m.value.set(['relva','musgo','serra'].includes(f)?1:0,f=='neve'?1:0,0,0)}
+ {const f=MAPA._f?.[0];if(typeof BAT=='undefined'||!BAT)U.m.value.set(['relva','musgo','serra','lilas'].includes(f)?1:0,f=='neve'?1:0,0,0)}
  MAPA._v2n?.forEach(e=>{e.parent?.remove(e)});MAPA._v2n=[];
  for(const [o,m] of lamp){m.emissiveIntensity=N?6:.5;if(!N)continue;const P=o.geometry.attributes.position,v=new T.Vector3,cl=[];for(let i=0;i<P.count;i++){v.fromBufferAttribute(P,i).applyMatrix4(o.matrixWorld);let c=cl.find(c=>Math.hypot(c.x/c.n-v.x,c.z/c.n-v.z)<.7);if(!c)cl.push(c={x:0,y:0,z:0,n:0});c.x+=v.x;c.y+=v.y;c.z+=v.z;c.n++}
   for(const c of cl){const p=new T.Vector3(c.x/c.n,c.y/c.n,c.z/c.n);const d=new T.Mesh(new T.CircleGeometry(3.8,28),new T.MeshBasicMaterial({map:halo(),color:'#ffb45e',transparent:true,opacity:.95,blending:T.AdditiveBlending,depthWrite:false,fog:false,polygonOffset:true,polygonOffsetFactor:-6,polygonOffsetUnits:-6}));d.rotation.x=-Math.PI/2;d.position.set(p.x,p.y-2.97,p.z);d.renderOrder=3;MAPA.c.add(d);MAPA._v2n.push(d)}}

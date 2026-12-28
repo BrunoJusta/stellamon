@@ -18,7 +18,7 @@ function troco(d){TROCOS.push(d);const R0=rngT(d.id),N=d.pernas||5,P=[[0,0]];let
   LIN.forEach((l,i)=>{const sh=fita(l,i?.85:1.25,R);sh._org=1;m.cam(sh,o.cam||'terra')});m.duro=(x,z)=>LIN.some((l,i)=>l.some(p=>Math.hypot(x-p[0],z-p[1])<(i?1.2:1.6)));
   /* erva alta ao lado do caminho, em cada perna a subir */
   for(let i=0;i<P.length-1;i+=2){const[a,b]=[P[i],P[i+1]],l=R()<.5?-1:1,zc=(a[1]+b[1])/2,c=l*2.9;m.alta(a[0]+Math.min(c-1.5,c+1.5),zc-4.4,a[0]+Math.max(c-1.5,c+1.5),zc+4.4,d.tab,4);if(R()<.6)m.alta(a[0]-l*2.9-1.4,zc-6+R()*3,a[0]-l*2.9+1.4,zc-1+R()*3,d.tab,3)}
-  if(d.agua){const i=d.agua.perna*2,a=P[i]||P[2],l=d.agua.lado||1;m.charco(a[0]+l*1.6,a[1]-9.5,a[0]+l*4.3,a[1]-3.5,d.agua.tab,3)}
+  if(d.agua){const i=d.agua.perna*2,a=P[i]||P[2],l=d.agua.lado||1;m.charco(a[0]+l*1.6,a[1]-9.5,a[0]+l*4.3,a[1]-3.5,d.agua.tab,3,o.ac?.[0],o.ac?.[1])}
   /* árvores e arbustos junto às margens, sem tapar o caminho nem a erva */
   const K=o.arv||[0,1],L=[];for(let i=0;i<P.length-1;i++){const[a,b]=[P[i],P[i+1]],n=Math.max(2,Math.round(Math.hypot(b[0]-a[0],b[1]-a[1])/5));for(let j=0;j<n;j++){const t=(j+.5)/n,px=a[0]+(b[0]-a[0])*t,pz=a[1]+(b[1]-a[1])*t,ver=a[0]==b[0],l=R()<.5?-1:1,q=3.6+R()*.7,tx=ver?px+l*q:px,tz=ver?pz:pz+l*q;if(m.erva.some(e=>tx>e.x0-.8&&tx<e.x1+.8&&tz>e.z0-.8&&tz<e.z1+.8))continue;if(R()<.55)L.push([tx,tz,.9+R()*.3,K[Math.floor(R()*K.length)]])}}
   m.arvs(L);
@@ -30,7 +30,7 @@ function troco(d){TROCOS.push(d);const R0=rngT(d.id),N=d.pernas||5,P=[[0,0]];let
   {const bd=typeof BAIRROS!='undefined'&&Object.values(BAIRROS).find(b=>b.via==d.id);if(bd){const a=P[P.length-2],ant=P[P.length-3]||[a[0]-1,a[1]],l=a[0]>=ant[0]?1:-1,ex=a[0]+l*12,ez=a[1]-1,L=curva([[a[0],a[1]],[a[0]+l*6,a[1]-1.6],[ex,ez]],2);for(const[x,z]of L)m.area(x,z,2.8);const sh=fita(L,1,R);sh._org=1;m.cam(sh,o.cam||'terra');LIN.push(L);m.placa(a[0]+l*3,a[1]+2.4,bd.seta);m.vai(l>0?ex-.6:ex-2.4,ez-2.8,l>0?ex+2.4:ex+.6,ez+2.8,bd.id,0,-1.2,PI);bd._volta=[a[0]+l*8.4,ez,l>0?-PI/2:PI/2];bd._porta=[ex,ez]}}
   m.vai(-H,3.2,H,5.4,d.de[0],d.de[1],d.de[2],d.de[3]);m.vai(fim[0]-H,fim[1]-5.4,fim[0]+H,fim[1]-3.2,d.para[0],d.para[1],d.para[2],d.para[3]);
   const xs=P.map(p=>p[0]),zs=P.map(p=>p[1]),bx0=Math.min(...xs,des?des.c[0]:0)-22,bx1=Math.max(...xs,des?des.c[0]:0)+22,bz0=Math.min(...zs)-22,bz1=18;
-  m.mata(bx0,bz0,bx1,bz1,...(o.mata||[]));m.relva(...(o.relva||[4200]));m.sp=[0,-1.2];if(o.montes!==0)m.montes(o.montes,bz0-6);return m.acaba()};
+  if(o.ce)m.ce=o.ce;m.arb=o.arb;m.mata(bx0,bz0,bx1,bz1,...(o.mata||[]));m.relva(...(o.relva||[4200]));m.sp=[0,-1.2];if(o.montes!==0)m.montes(o.montes,bz0-6);return m.acaba()};
  /* treinadores: de pé ao lado do caminho, virados para ele; as equipas saem das criaturas da própria zona */
  GENTE[d.id]=()=>{const R=rngT(d.id+'g'),T_=TAB[d.tab]||[],[l0,l1]=d.niv,o=[];(d.gente||[]).forEach((g,i)=>{const ip=Math.min(P.length-2,1+i*2+(i>1?1:0)),a=P[ip],b=P[ip+1],t=.35+R()*.3,px=a[0]+(b[0]-a[0])*t,pz=a[1]+(b[1]-a[1])*t,ver=a[0]==b[0],l=i%2?1:-1,x=ver?px+l*2.3:px,z=ver?pz:pz+l*2.3,ry=ver?(l>0?-PI/2:PI/2):(l>0?PI:0);
    const n=g.n||2,eq=[],C_=T_.filter(r=>r[3]>=6&&!r[5]),U=C_.length?C_:T_;for(let j=0;j<n&&U.length;j++){const r=U[Math.floor(R()*U.length)];eq.push([g.eq?.[j]||r[0],Math.max(r[1],Math.min(l1,l0+Math.floor((i+j)/2)+(d.forte||0)))])}
@@ -78,7 +78,7 @@ function trocoFeito(d){TROCOS.push(d);d._fim=d.fim;d._ent=[0,-1.2];d._sai=[d.fim
  MAPAS[d.id]=()=>{const R=rngT(d.id+'m'),o=typeof d.o=='function'?d.o():d.o,m=new Mapa(d.id,{nome:d.nome,mus:o.mus,luz:o.luz||'dia',cx:d.fim[0]/2,cz:d.fim[1]/2,base:d.base,sub:d.sub});m.fundo(...(o.fundo||[]));
   d.feito(m,R);m.duro=(x,z)=>(m._lin||[]).some(([L,w])=>L.some(p=>Math.hypot(x-p[0],z-p[1])<w))||(m._pt||[]).some(c=>x>c[0]&&x<c[2]&&z>c[1]-.4&&z<c[3]+.4);
   const H=4.2,f=d.fim;m.vai(-H,3.2,H,5.4,d.de[0],d.de[1],d.de[2],d.de[3]);m.vai(f[0]-H,f[1]-5.4,f[0]+H,f[1]-3.2,d.para[0],d.para[1],d.para[2],d.para[3]);
-  m.mata(...d.lim,...(d.mata||o.mata||[]));m.relva(...(o.relva||[4200]));m.sp=[0,-1.2];if(o.montes!==0)m.montes(o.montes,d.lim[1]-6);return m.acaba()};
+  if(o.ce)m.ce=o.ce;m.arb=o.arb;m.mata(...d.lim,...(d.mata||o.mata||[]));m.relva(...(o.relva||[4200]));m.sp=[0,-1.2];if(o.montes!==0)m.montes(o.montes,d.lim[1]-6);return m.acaba()};
  GENTE[d.id]=()=>{const T_=TAB[d.tab]||[],[l0,l1]=d.niv,C_=T_.filter(r=>r[3]>=6&&!r[5]),U=C_.length?C_:T_,R=rngT(d.id+'g');return[...(d.gente||[]).map((g,i)=>{const eq=[];for(let j=0;j<(g.n||2)&&U.length;j++){const r=U[Math.floor(R()*U.length)];eq.push([r[0],Math.max(r[1],Math.min(l1,l0+Math.floor((i+j)/2)))])}return{k:d.id+'_t'+i,id:g.id,n:g.nome,x:g.pos[0],z:g.pos[1],ry:g.pos[2],f:()=>fala(g.nome,g.depois),tr:tr(d.id+'_'+i,g.antes,eq,g.fim,{ve:4.6,ia:.82})}}),...(d.outros||[]).map(f=>f())]};return d}
 
 /* River Road, primeiro troço: pinhal fechado, com o caminho de areia a serpentear e carreiros para bolsas de erva escondidas */
@@ -172,7 +172,7 @@ troco({id:'r6c',base:'r6',nome:'River Trail',sub:'Watermill Bend',tab:'r6',niv:[
 ligaRota('r6','mondela',['r6b','r6c'],[-43.6,6,PI/2],[21.4,3,-PI/2]);
 
 /* ---------- Fern Woods ---------- */
-const O_R7={mus:'gruta',fundo:['musgo'],arv:['f','k','m','w',0],mata:[[1,2,'f','f',0],1.9],relva:[4800,'#2f7a3c','#7fc85a'],montes:['#3f7a55','#4f8a5f','#5f9a70']};
+const O_R7={mus:'gruta',cam:'lilasC',luz:'fetos',fundo:['lilas'],arv:['fr','fv','fm','fo','gw','gv','gp','w','k'],mata:[['fr','fr','fr','fv','fv','fm','fm','fp','fo','fr','fv','fm','ft','ft','ft','ft','ft','fr','fv','gw','gp'],1.9],arb:['fh','fb'],ce:['#8a4a8e','#e6a0c4'],ac:['#8f9ee0','#b9c2e2'],relva:[4800,'#566aa6','#93a2d4'],montes:['#8a6a80','#9a7890','#7a6a9a']};
 troco({id:'r7b',base:'r7',nome:'Fern Woods',sub:'The Clearing',tab:'r7',niv:[32,36],o:O_R7,placa:'Fern Woods. The path is the part with fewer ferns.',pernas:5,itens:[['guia3',1],['canja',1],['figa',1,1]],desvio:{perna:2,tab:'r7arvore',item:'rebucado',placa:'The old tree. It was here before the road. It will be here after.'},
  gente:[{id:908,nome:'Mushroom Hunter Aurélio',antes:'Step where I step. Half of these are dinner and half are a funeral. I know which is which. Mostly.',fim:"You stepped on a good one. I'll let it go.",depois:'The red ones with spots? Never. The brown ones? Also never. Just buy mushrooms.',n:3},
   {id:912,nome:'Lost Girl Clarinha',antes:"I'm not lost. I know exactly where I am. I'm in the woods. Battle me and stop looking worried!",fim:'Okay. A little lost.',depois:'The sea is that way. I can smell it. I think. Is that the sea?',n:2},

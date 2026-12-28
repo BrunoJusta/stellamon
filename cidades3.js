@@ -193,7 +193,7 @@ function estilo(id,tipo,O={}){const d=TROCOS.find(t=>t.id==id);if(!d)return;cons
   const erva=(x0,z0,x1,z1,n)=>{m.alta(x0,z0,x1,z1,d.tab,n);if(G)m.erva.at(-1).semErva=1};
   /* erva alta (nas grutas, zonas de cascalho sem erva): os cantos das salas que o caminho não atravessa */
   let nc=0;for(const[x,z,i]of salas)for(const[sx,sz]of[[-1,-1],[1,-1],[-1,1],[1,1]]){const x0=sx<0?x-rx+.5:x+hw+.4,x1=sx<0?x-hw-.4:x+rx-.5,z0=sz<0?z-rz+.5:z+hw+.4,z1=sz<0?z-hw-.4:z+rz-.5;if(x1-x0<1.6||z1-z0<1.2)continue;const cxm=(x0+x1)/2,czm=(z0+z1)/2;if(naPerna(cxm,czm,.2))continue;if(O.canto&&O.canto(m,{x0,z0,x1,z1,x:cxm,z:czm,n:nc++},R))continue;if(R()<(G?.55:.8))erva(x0,z0,x1,z1,G?3:4)}
-  if(d.agua){const i=d.agua.perna*2,a=P[i]||P[2],l=d.agua.lado||1;m.area(a[0]+l*1.2-(l<0?3.6:0),a[1]-10,a[0]+l*1.2+(l>0?3.6:0),a[1]-3);m.charco(a[0]+l*1.6,a[1]-9.5,a[0]+l*4.3,a[1]-3.5,d.agua.tab,3,G?'#8fd6ee':undefined)}
+  if(d.agua){const i=d.agua.perna*2,a=P[i]||P[2],l=d.agua.lado||1;m.area(a[0]+l*1.2-(l<0?3.6:0),a[1]-10,a[0]+l*1.2+(l>0?3.6:0),a[1]-3);m.charco(a[0]+l*1.6,a[1]-9.5,a[0]+l*4.3,a[1]-3.5,d.agua.tab,3,G?'#8fd6ee':o.ac?.[0],G?undefined:o.ac?.[1])}
   if(tipo=='pontes'){/* ribeiros a atravessar as pernas a subir, com ponte de madeira */
    for(let i=0;i<P.length-1;i+=2){if(i==0&&P.length>4)continue;const a=P[i],b=P[i+1],zc=(a[1]+b[1])/2;agua(m,-90,zc-1.8,90,zc+1.8,'#3f9ad0',-.32);ponteM(m,a[0]-hw+.2,zc-2.3,a[0]+hw-.2,zc+2.3,.09,1);for(let k=0;k<7;k++){const x=a[0]+(R()<.5?-1:1)*(hw+2+R()*14);mesh(new T.IcosahedronGeometry(.45+R()*.4,0),cor('#8a8f98'),x,-.2,zc+(R()-.5)*2.4,m.g)}}}
   if(tipo=='lago'){/* lagos ao lado das salas, com margem de areia, ilhéu, ponte e um objeto no ilhéu */
@@ -216,7 +216,7 @@ function estilo(id,tipo,O={}){const d=TROCOS.find(t=>t.id==id);if(!d)return;cons
   m.placa(1.9,-2.2,O.placa||d.placa||d.nome);if(d.placaFim)m.placa(fim[0]-1.9,fim[1]+3,d.placaFim);
   (d.itens||[]).forEach(([k,q,esc],i)=>{const p=P[Math.min(P.length-2,2+i*2)],l=i%2?1:-1;m.item(p[0]+l*3.5,p[1]+l*3.3,k,q||1,esc||0)});
   m.vai(-4.6,3.2,4.6,5.4,d.de[0],d.de[1],d.de[2],d.de[3]);m.vai(fim[0]-4.6,fim[1]-5.4,fim[0]+4.6,fim[1]-3.2,d.para[0],d.para[1],d.para[2],d.para[3]);
-  if(!G){const xs=P.map(p=>p[0]),zs=P.map(p=>p[1]),mt=o.mata||[];m.mata(Math.min(...xs)-26,Math.min(...zs)-22,Math.max(...xs)+26,18,mt[0]||[0,1],tipo=='clareiras'?1.75:(mt[1]||2.15),tipo=='clareiras'?10:7,.9);
+  if(!G){const xs=P.map(p=>p[0]),zs=P.map(p=>p[1]),mt=o.mata||[];if(o.ce)m.ce=o.ce;m.arb=o.arb;m.mata(Math.min(...xs)-26,Math.min(...zs)-22,Math.max(...xs)+26,18,mt[0]||[0,1],tipo=='clareiras'?1.75:(mt[1]||2.15),tipo=='clareiras'?10:7,.9);
    const S=[...(m._semArv||[]),...(m._ag||[]).map(a=>[-999,a[0]-.5,999,a[1]+.5])];for(const k in m.arv)m.arv[k]=m.arv[k].filter(a=>!S.some(r=>a[0]>r[0]&&a[0]<r[2]&&a[1]>r[1]&&a[1]<r[3])||m.livre(a[0],a[1]));
    m.relva(...(o.relva||[4200]));if(o.montes!==0)m.montes(o.montes,Math.min(...zs)-28)}
   m.sp=[0,-1.2];return m.acaba()}}
