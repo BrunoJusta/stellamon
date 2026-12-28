@@ -1,5 +1,5 @@
 /* modelos, esqueleto, rostos e materiais */
-var T=THREE,V=(x,y,z)=>new T.Vector3(x,y,z),un=(b,A)=>{const s=atob(b),u=new Uint8Array(s.length);for(let i=0;i<s.length;i++)u[i]=s.charCodeAt(i);return new A(u.buffer)};
+var T=THREE,V=(x,y,z)=>new T.Vector3(x,y,z),un=(b,A)=>{if(typeof b!='string')return b;const s=atob(b),u=new Uint8Array(s.length);for(let i=0;i<s.length;i++)u[i]=s.charCodeAt(i);return new A(u.buffer)};
 const RIG={904:[[.085,.68,0],[.14,1.03,0],[1.1,0]],901:[[.085,.68,0],[.14,1.03,0],[1.08,0]],902:[[.07,.4,0],[.12,1.0,0],[1.05,0]],903:[[.09,.7,0],[.135,.99,0],[1.05,0]]};
 const ss=(a,b,x)=>{x=Math.min(1,Math.max(0,(x-a)/(b-a)));return x*x*(3-2*x)};
 function modelo(id,pose={},rig){const o=MODELS['e'+id]||MODELS[id],g=new T.BufferGeometry,P=Float32Array.from(un(o.p,Int16Array),v=>v/16000),N=Float32Array.from(un(o.n,Int8Array),v=>v/127),C=Float32Array.from(un(o.c,Uint8Array),v=>(v/255)**2),M=o.m?un(o.m,Uint8Array):null,W=o.w?un(o.w,Uint8Array):null,R0=P.slice();

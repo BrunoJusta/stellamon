@@ -28,3 +28,31 @@ ROSTO[930]={y:1.31,iris:'#6f8fa8',iris2:'#3d566a',sob:'#9a7450',cab:[.49,.26,.1]
 for(let i=931;i<935;i++)ROSTO[i]={...ROSTO[917]};
 ROSTO[935]={y:1.31,iris:'#6a4a34',iris2:'#3a2619',sob:'#2e221c',cab:[.047,.025,.017],esp:.012,ang:.04,boca:'canto',pele:'#cf9a78',lash:'#2a1e19',oc:[.48,.48,.53]};
 for(let i=905;i<936;i++)RIG[i]=[[.085,.68,0],[.14,1.03,0],[1.08,0]];
+
+/* variantes de pessoas: o mesmo modelo com outro tom de pele (e, na estudante, outra roupa). VARG[id]=[modelo base, trocas de cor [r,g,b,R,G,B], escala] */
+/* a estudante: parte da menina, mas os dois totós passam a um rabo de cavalo atrás e ganha a capa negra pelas costas */
+function estudanteF(o){const K=16000,P0=un(o.p,Int16Array),N0=un(o.n,Int8Array),C0=un(o.c,Uint8Array),M0=un(o.m,Uint8Array),W0=un(o.w,Uint8Array),I0=un(o.i,Uint16Array),n=C0.length/3;
+ const P=Array.from(P0,v=>v/K),N=Array.from(N0),C=Array.from(C0),M=Array.from(M0),W=Array.from(W0),I=[];
+ const pele=i=>Math.abs(C[i*3]-192)<30&&Math.abs(C[i*3+1]-128)<30&&Math.abs(C[i*3+2]-88)<30,ama=i=>C[i*3]>230&&C[i*3+1]>150&&C[i*3+2]<130;
+ const mv=new Uint8Array(n);for(let i=0;i<n;i++){const x=P[i*3],y=P[i*3+1];if(Math.abs(x)>.172&&y>1.085&&!pele(i)&&!ama(i))mv[i]=x>0?1:2}
+ const novo=(p,nn,c,w,m)=>{P.push(...p);N.push(...nn);C.push(...c);W.push(...w);M.push(...m);return P.length/3-1};
+ const med=(L)=>{const s=[0,0,0];L.forEach(i=>{s[0]+=P[i*3];s[1]+=P[i*3+1];s[2]+=P[i*3+2]});return s.map(v=>v/Math.max(1,L.length))};
+ /* triângulos na costura entre a cabeça e cada totó: fecha-se a cabeça de um lado e o totó do outro */
+ const B={1:[new Set,new Set],2:[new Set,new Set]},cost=[];for(let t=0;t<I0.length;t+=3){const a=I0[t],b=I0[t+1],c=I0[t+2],s=[mv[a],mv[b],mv[c]],lado=Math.max(...s);if(s[0]==s[1]&&s[1]==s[2]){I.push(a,b,c);continue}cost.push([a,b,c,lado]);for(const v of[a,b,c])B[lado][mv[v]?1:0].add(v)}
+ const hc=[40,32,24],hw=[0,0,0,255],hm=[M[0],M[1],M[2],255],cap={};for(const l of[1,2]){const u=med([...B[l][0]]),m=med([...B[l][1]]);cap[l]=[novo(u,[l==1?127:-127,0,0],hc,hw,hm),novo(m,[l==1?-127:127,0,0],hc,hw,hm)];mv[cap[l][1]]=l}
+ for(const[a,b,c,l]of cost){const T=[a,b,c],nu=T.filter(v=>!mv[v]).length;if(nu==2)I.push(...T.map(v=>mv[v]?cap[l][0]:v));else if(nu==1)I.push(...T.map(v=>mv[v]?v:cap[l][1]))}
+ /* roda cada totó para trás da cabeça: o de um lado fica em cima, o do outro continua-o para baixo */
+ for(let i=0;i<P.length/3;i++){const l=mv[i];if(!l)continue;const x=P[i*3],y=P[i*3+1],z=P[i*3+2],nx=N[i*3],nz=N[i*3+2];if(l==1){const xl=x-.165;P[i*3]=z*.8;P[i*3+2]=-.175-xl*.95;P[i*3+1]=y-.05;N[i*3]=nz;N[i*3+2]=-nx}else{const xl=-(x+.165);P[i*3]=-z*.62;P[i*3+2]=-.2-xl*.75;P[i*3+1]=y-.31;N[i*3]=-nz;N[i*3+2]=nx}C[i*3]=40;C[i*3+1]=32;C[i*3+2]=24}
+ /* capa: um pano preto pelas costas, dos ombros até abaixo do joelho, a abrir para baixo */
+ {const R=7,Q=11,pr=[26,26,34],id=[];for(let r=0;r<R;r++){const y=1.14-r*(.74/(R-1)),rad=.185+r*.021;for(let q=0;q<Q;q++){const a=(18+q*(144/(Q-1)))*Math.PI/180,x=Math.cos(a)*rad*1.12,z=-.03-Math.sin(a)*rad*.92;id.push(novo([x,y,z],[Math.round(Math.cos(a)*100),10,Math.round(-Math.sin(a)*100)],pr,[0,0,0,0],[M[0],M[1],M[2],255]))}}
+  for(let r=0;r<R-1;r++)for(let q=0;q<Q-1;q++){const a=id[r*Q+q],b=id[r*Q+q+1],c=id[(r+1)*Q+q],d=id[(r+1)*Q+q+1];I.push(a,b,c,b,d,c,a,c,b,b,c,d)}}
+ return{p:Int16Array.from(P,v=>Math.round(v*K)),n:Int8Array.from(N),c:Uint8Array.from(C),m:Uint8Array.from(M),w:Uint8Array.from(W),i:Uint16Array.from(I)}}
+const VARG={};{const hx=c=>'#'+c.map(v=>v.toString(16).padStart(2,'0')).join(''),D=[110,72,50],Mm=[150,98,66],L=[236,190,156],SK={908:[240,200,168],911:[224,168,128],912:[192,128,88],913:[232,176,136],914:[192,128,88],915:[232,192,152],916:[208,152,120]},
+ nova=(id,base,tom,extra=[],esc,fn)=>{VARG[id]=[base,[...(tom?[[...SK[base],...tom]]:[]),...extra],esc??(base==911||base==912?.78:1),fn];ROSTO[id]={...ROSTO[base],...(tom?{pele:hx(tom)}:{})};RIG[id]=RIG[base]};
+ nova(940,908,D);nova(941,908,Mm);nova(942,911,D);nova(943,911,Mm);nova(944,912,D);nova(945,912,L);nova(946,913,D);nova(947,913,Mm);nova(948,914,D);nova(949,914,L);nova(950,915,D);nova(951,915,Mm);nova(952,916,D);nova(953,916,Mm);
+ /* estudante: o traje preto com gola branca, à escala de adulta */
+ const TR=[[248,184,48,34,34,42],[248,192,96,34,34,42],[224,56,40,30,30,36],[216,56,40,30,30,36]];nova(954,912,null,TR,.97,estudanteF);nova(955,912,L,TR,.97,estudanteF);nova(956,912,D,TR,.97,estudanteF)}
+const VARS={908:[940,941],911:[942,943],912:[944,945],913:[946,947],914:[948,949],915:[950,951],916:[952,953]},VFIX=/^(Traveler|Dona Aurora|Grandmother|Dad|Little André|André's Grandpa|Mr\. Joaquim|Healer|Shopkeeper|Rita|André|\?\?\?)$/,VFEM=/Leonor|Inês|Marta|Sofia|Beatriz|Mariana|Carolina|Joana|Matilde|Helena|Clara|Teresa/;
+function varN(n){if(n._v||!VARS[n.id]||VFIX.test(n.n||'')||(typeof MAPA!='undefined'&&MAPA&&MAPA.id=='sonho'))return n;n._v=1;let h=7;for(const c of (n.n||'')+'|'+(n.k||''))h=(h*31+c.charCodeAt(0))>>>0;
+ if(n.id==915&&(VFEM.test(n.n||'')||(!/Hugo|Vasco|Vicente|Filipe|Groom|Dancer/.test(n.n||'')&&(h>>4)%2))){n.id=[954,955,956][h%3];return n}
+ const q=h%4;if(q>1)n.id=VARS[n.id][q-2];return n}
