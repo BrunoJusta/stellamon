@@ -456,3 +456,235 @@ GENTE.cumeB=()=>[{k:'cuB0',id:911,n:'Rope Maker Belmiro',x:-6.4,z:4.6,ry:PI/2,f:
 {const novo=()=>{try{return !!(f_().cab&&!f_().nevao)}catch(e){return false}},M1=MAPAS.monte,M2=MAPAS.cume,din=(p,o)=>{for(const k in o)Object.defineProperty(p,k,{get:()=>novo()?o[k][1]:o[k][0],enumerable:true,configurable:true})};
  MAPAS.monte=()=>{const m=M1();const p=m.portas.find(q=>q.m=='cume');if(p){p.m0='cume';din(p,{m:['cume','cumeA']})}return m};
  MAPAS.cume=()=>{const m=M2();const p=m.portas.find(q=>q.m=='monte');if(p){p.m0='monte';din(p,{m:['monte','cumeB'],sx:[p.sx,-18.6],sz:[p.sz,-58]})}return m}}
+
+/* ===== TRÊS VILAS A MEIO DO CAMINHO: Vimara (rota 4), Aveira (rota 7) e Alcoba (rota 8). Cada uma tem uma missão; em jogo novo a saída só abre depois dela. Quem já tem o crachá seguinte passa livremente ===== */
+const VILAS={};
+const vAberta=c=>!!(f_()[c.flag]>=c.fim||J.ins>=c.ins||(typeof TESTE!='undefined'&&TESTE));
+const vRefaz=async id=>{const j=MUNDO.jg;await MUNDO.esquece(id);await MUNDO.vai(id,j.x,j.z,j.ry,{rapido:1,semMus:1})};
+/* marca de coisa a ver: um brilho a rodar por cima, que se apaga depois de vista */
+const brilhoQ=(m,x,z,c,feito,y=1.05)=>{const es=mesh(new T.OctahedronGeometry(.16),new T.MeshBasicMaterial({color:c}),x,y,z,m.c);es.scale.set(.7,1.2,.25);es.userData.vivo=1;m.sinc.push(dt=>{const f=feito();es.visible=!f;es.rotation.y+=dt*2.4;es.position.y=y+Math.sin(performance.now()/380+x)*.08;if(!f&&Math.random()<dt*5)part(x+(Math.random()-.5)*.5,.5,z+(Math.random()-.5)*.3,{vy:1.1,f:0,s:.3,s1:.7,c,a:.7,v:1.2})})};
+function vila(c){VILAS[c.id]=c;const Z=TROCOS.find(t=>t.id==c.ult),ts=Z.para.slice(1);Z.para=[c.id,0,15.6,PI];Z.placaFim=c.placaAntes;
+ const R=troco({id:c.rid,base:c.base,nome:c.rnome,sub:c.rsub,tab:c.tab,niv:Z.niv,o:c.o,placa:c.rplaca,placaFim:c.rplacaFim,pernas:2,itens:c.ritens,gente:c.rgente});R.de=[c.id,0,-15.6,0];R.para=[c.terra,...ts];
+ const t0=MAPAS[c.terra];MAPAS[c.terra]=()=>{const m=t0();for(const p of m.portas){let pm;try{pm=p.m}catch(e){}if(pm==c.ult)Object.assign(p,{m:c.rid,sx:R._sai[0],sz:R._sai[1],ry:0})}return m};
+ MAPAS[c.id]=()=>{const m=new Mapa(c.id,{nome:c.nome,mus:c.mus,luz:c.luz||'dia'});m.fundo(c.chao||'relva');m.area(-20,-11,20,12).area(-3,-18,3,-10).area(-3,11,3,18);
+  m.cam(ret(-20,-.8,20,2),c.piso||'pedra').cam(ret(-1.4,-20,1.4,20),c.piso||'pedra').cam(cir(0,.6,c.praca||5),c.piso||'pedra');m.duro=(x,z)=>z>-1&&z<2.2||Math.abs(x)<1.6||Math.hypot(x,z-.6)<(c.praca||5)+.2;if(c.ce)m.ce=c.ce;
+  cura_(m,...(c.cura||[-11.6,-6]));loja_(m,...(c.loja||[11.4,-6]));c.deco(m);
+  m.vai(-3,17.2,3,21,c.ult,Z._sai[0],Z._sai[1],0);m.vai(-3,-21,3,-17.2,c.rid,0,-1.2,PI);
+  m.mata(-36,-34,38,30,c.mata||[0,1],2.8);m.relva(...(c.relva||[3600]));m.sp=[0,14];if(c.montes)m.montes(c.montes,-38);return m.acaba()};
+ GENTE[c.id]=()=>c.gente();
+ BLOQ[c.id]=p=>{let pm;try{pm=p.m}catch(e){}return pm==c.rid&&!vAberta(c)?()=>c.bloq():null};
+ SITIO[c.id]=c.nome;DITO[c.id]=c.dito;NPOS[c.id]=c.np;MUNDO.VP[c.id]=[0,12]}
+
+/* ---------- VIMARA (Guimarães): o rei que anda de noite ---------- */
+const VIM=[[0,.6,'The pedestal is empty, and the stone is still warm. A trail of granite crumbs leads away from it, north-east, toward the castle.'],[-7.6,4.4,'Two grooves in the paving, one stride apart. Whatever made them is very heavy and takes small, careful steps. Statues don\'t take steps.'],[13.2,-5.2,'The castle door is ajar. The bolt was drawn from the inside. On the step, somebody has swept the dust into one neat little pile.']];
+const vimN=()=>VIM.filter((_,i)=>f_()['vim'+i]).length,VIMC={id:'vimara',flag:'vim',fim:3,ins:3};
+vila({...VIMC,nome:'Vimara',ult:'r4c',terra:'trasmonte',rid:'r4d',base:'r4',rnome:'Granite Lane',rsub:'The Old Wall',tab:'r4',o:O_R4,mus:'barcela',luz:'tarde',chao:'serra',np:[868,188],loja:[12.4,8.6],
+ dito:'A granite town under a castle. Everyone will tell you that Stella was born here. Everyone is very sure.',
+ placaAntes:'Vimara. The gate shuts at dusk. So does everything else.',rplaca:'Granite Lane. North: Trasmonte. The wall on your left is older than the road.',rplacaFim:'Trasmonte. Knock before entering. Then knock louder.',
+ ritens:[['canja',1],['guia3',1]],rgente:[{id:913,nome:'Wall Mender Olegário',antes:'One stone falls out every winter. I put it back every spring. Battle me while the mortar dries.',fim:'Solid. Unlike my wall.',depois:'Forty springs, forty stones. The wall and I are even.'}],
+ relva:[3800,'#7a7a35','#cdb85a'],mata:['c','c','p',1],montes:['#8a7a55','#a08a5a','#7a8a70'],
+ deco(m){const f=f_(),G='#a9a296';
+  /* castelo a nordeste: torre de menagem com ameias, dois torreões e a muralha da vila */
+  torre(m,10.4,-9.6,1.5,6.4,G);torre(m,17.6,-9.6,1.5,6.4,G);muralha(m,10.4,-10.1,17.6,-9.1,4.2,G);cx(4.4,8.6,3.6,std({map:tx('lj',lajeT),color:G}),14,4.3,-11.4,m.g);for(let i=0;i<5;i++)cx(.62,.7,.5,cor(G),12.2+i*.9,8.95,-9.7,m.g);
+  cx(1.3,2.3,.14,cor('#5a3d28'),13.2,1.15,-8.52,m.g);m.bloco(8.8,-13,19.4,-8.6);
+  for(const[x,c]of[[11.4,'#b8262e'],[16.6,'#2f7a44']]){cx(.08,3,.08,cor('#6a5a48'),x,7.8,-9.6,m.g);const b=cx(.9,.6,.04,cor(c),x+.5,8.9,-9.6,m.g);b.userData.vivo=1;m.sinc.push(()=>{b.rotation.y=Math.sin(performance.now()/500+x)*.25})}
+  muralha(m,-20.4,-11.6,-4.2,-10.6,3.2,G);muralha(m,4.2,-11.6,8.6,-10.6,3.2,G);torre(m,-4.4,-11,1.1,4.4,G,0);torre(m,4.4,-11,1.1,4.4,G,0);m.bloco(-21,-12.2,-3.4,-10.2);m.bloco(3.4,-12.2,9,-10.2);
+  /* pedestal no meio da praça */
+  m.sinc.push(()=>{for(const k of['vimS','vimW']){const a=MUNDO.npc(k)?.a;if(a&&a.u&&!a._pedra){a._pedra=1;a.u.uC.value.set('#8f8b84')}}});
+  mesh(new T.CylinderGeometry(1.15,1.3,.7,8),cor('#8f887c'),0,.35,.6,m.g);mesh(new T.CylinderGeometry(.9,1,.3,8),cor('#a9a296'),0,.85,.6,m.g);m.roda(0,.6,1.35,1);
+  [[-12.6,8.6,'#b8262e'],[-5.8,-7.4,'#b8262e'],[-17,-6.8,'#2f7a44'],[6.4,8.8,'#b8262e'],[-6.6,9,'#2f7a44']].forEach(([x,z,c])=>m.casa(x,z,{w:4,d:3.4,parede:'#c9c2b4',por:c,telh:'#8a4a34'}));
+  mesh(new T.CylinderGeometry(1,1.1,.5,18),cor('#9a938a'),-8.4,.25,5.2,m.g);m.roda(-8.4,5.2,1.1,.6);
+  m.arvs([[-18.6,-9,1.1,'c'],[18.6,10.6,1.1,'c'],[-18,10.4,1.1,'c'],[18.8,3.4,1,'c'],[-3.4,9.6,1,'t'],[3.6,-8.6,.9,'k'],[-17.6,4.6,1,'p']]);
+  m.placa(2.6,10.6,'Vimara. "Stella was born here." The sign is older than the wall it hangs on.');m.placa(-2.4,3,'The First King. "He drew his blade once, to draw a border, and never needed it again."');m.placa(2.6,-9,'North gate: Granite Lane, to Trasmonte.');m.placa(8.2,-7.2,'The Castle. The bell at the top is rung at dawn. It used to come with a song.');
+  m.item(18.6,-6.6,'guia3',3);m.item(-18.8,8,'canja',2);
+  if(f.vim==1)VIM.forEach((q,i)=>{brilhoQ(m,q[0],q[1],'#ffd45a',()=>f_()['vim'+i],i?1.05:1.6);m.ativ.push({x:q[0],z:q[1]+(i?0:1.5),f:async()=>{await fala('',q[2]);if(!f_()['vim'+i]){f_()['vim'+i]=1;som.fx('item');aviso(`${vimN()} of 3 clues`,'sim');if(vimN()==3)await fala('','Crumbs, careful steps and a bolt drawn from the inside. Captain Mumadona will want to hear this.');grava()}}})});
+  if(f.vim==2){brilhoQ(m,13.2,-7.6,'#ffd45a',()=>f_().vim>2,2.6);m.ativ.push({x:13.2,z:-7.6,f:()=>CENAS_.vimSino()})}},
+ gente(){const f=f_(),o=[pes('vimC',912,'Captain Mumadona',2.6,-6.6,-.4,()=>CENAS_.vimara(),{q:()=>(f_().vim||0)<3}),
+   pes('vim1',908,'Stonecutter',-10,-2.4,.6,f.vim>=3?'I carved a little broom into the base of the pedestal. Seemed only right.':'I\'d know our king anywhere. A Henrilord in granite, a little moss on the left shoulder, and a look like he\'s waiting for someone to finish talking.'),
+   pes('vim2',915,'Old Lady',9.8,4.4,-1.2,f.vim>=3?'I leave a saucer of gravel on the step now. It\'s gone by morning.':'Yesterday he was outside the bakery. The day before, in my vegetable patch. He never steps on the beans. A very polite statue.'),
+   pes('vim3',911,'Boy',-4.6,6.4,1,f.vim>=3?'I said he blinked. I SAID. Nobody listens to me.':'I saw him blink. Nobody believes me. Statues can blink if they want to.'),
+   pes('vim4',916,'Bell Ringer',15.8,-5.6,-1.6,f.vim>=3?'I ring it twice now. Once for the town, once for him.':'I ring the bell at dawn. There was a tune that went with it. I had it for fifty years, and then one morning I didn\'t.')];
+  if(f.vim>=3)o.push({k:'vimS',id:114,n:'Henrilord',x:0,z:.6,ry:0,f:()=>fala('','Henrilord stands on the pedestal with its blade pointed at the ground, grey with sixty years of granite dust. One eye opens, looks you over, and closes again.')});
+  else o.push({k:'vimS',id:114,n:'Statue',x:4.6,z:4.6,ry:-.6,f:()=>fala('',f.vim?'A stone Henrilord, grey from crest to heel, with moss on one shoulder. It is standing in a flower bed. It does not blink while you are looking.':'The statue of the First King, a Henrilord in grey stone, standing in a flower bed. A sign around its neck reads: "Found here this morning. Please do not move. AGAIN."')});
+  return o},
+ bloq:()=>fala('Captain Mumadona','The north gate stays shut. Somebody moves our king every night, and nobody leaves Vimara until I know who. Come and talk to me if you have eyes in your head.')});
+CENAS_.vimara=async()=>{const f=f_(),n='Captain Mumadona';
+ if(f.vim>=3)return fala(n,'Gate\'s open, Trainer. He was on his pedestal at sunrise. First time in a month.');
+ if(!f.vim){await fala(n,'You. You\'re not from here, so you can\'t be in on it. Good.');await fala(n,'Every morning the statue of the First King is somewhere new. The bakery. The well. A flower bed. It weighs more than the bakery. Nobody hears a thing.');await fala(n,'I\'ve shut the north gate until it stops. Look around. The empty pedestal, the paving by the fountain, the castle door. There\'s a glint over anything my guards thought was odd. Tell me what you see.');f.vim=1;grava();return vRefaz('vimara')}
+ if(f.vim==1&&vimN()<3)return fala(n,`The pedestal, the fountain, the castle door. You've looked at ${vimN()} of 3.`);
+ if(f.vim==1){await CENA(async()=>{await fala(n,'Crumbs, small steps, and a door bolted from the inside. Thieves don\'t sweep. We wait for dark.');await cortina(1,.4);await legenda('That night you waited behind the fountain. A little after two, the flower bed got up.',3400);MUNDO.tiraNpc('vimS');const s=await MUNDO.poeNpc({k:'vimW',id:114,n:'Henrilord',x:4.6,z:4.6,ry:PI});await cortina(0,.4);som.cria(114);
+   await anda(s.a,13.2,-6.4,2.2);await legenda('It pushed the castle door shut. It swept the step with its tail. Then it stood in the middle of the street and looked at every house in turn.',4200);await fala(n,'That\'s no statue. That\'s a Henrilord. A live one, under all that dust.');
+   await fala(n,'My grandmother said the real king went away to be mended, sixty years ago, and never came back. I thought she was confused. This one must have climbed onto the empty pedestal so that we wouldn\'t be sad.');await fala('Justa','Sixty years. Why is it getting lost now?');
+   await fala(n,'The bell ringer used to sing it home at dawn. He lost the tune the day everyone lost theirs. So it tidies the town all night, and then it stops wherever the morning finds it.');await fala('Justa','Does the bell still ring?');await fala(n,'A bell doesn\'t need a tune. Top of the castle. The door\'s the one it just closed. Go on.');MUNDO.tiraNpc('vimW')});f.vim=2;grava();return vRefaz('vimara')}
+ return fala(n,'The castle door, Trainer. Ring the bell.')};
+CENAS_.vimSino=async()=>{const f=f_();if(f.vim!=2)return;await CENA(async()=>{const j=jus();await legenda('You climbed the stairs and pulled the rope. The bell rang once over the roofs.',3200);som.fx('ok');MUNDO.tiraNpc('vimS');const s=await MUNDO.poeNpc({k:'vimW',id:114,n:'Henrilord',x:4.6,z:4.6,ry:PI});som.cria(114);await anda(s.a,6,2,2.4);await anda(s.a,1.6,.6,2.4);
+  await legenda('Henrilord turned its head toward the sound. It walked straight to the square, climbed onto the pedestal, and went back to being a king.',4200);await fala('Captain Mumadona','Home. Sixty years it has looked after us, and all it needed was somebody to ring.');await fala('Captain Mumadona','The gate is open. Take this. And Trainer, if you pass through a town that looks lost, find its bell.');MUNDO.tiraNpc('vimW')});
+ f.vim=3;await MUNDO.recebe('rebucado',1);await MUNDO.recebe('canja',3);grava();return vRefaz('vimara')};
+
+/* ---------- AVEIRA (Aveiro): os canais e a estrada tapada ---------- */
+const AVE=[[-15.6,9,'Just salt. A great deal of salt.'],[-12.2,7.6,'Something moves inside the mound. A small Shrimpy sneezes, looks at you, and digs itself in deeper.'],[-17.6,7.4,'Your hand closes on something cold. An iron crank, with a tooth mark on the handle.']];
+const AVEC={id:'aveira',flag:'ave',fim:3,ins:6};
+vila({...AVEC,nome:'Aveira',ult:'r7c',terra:'ondaria',rid:'r7d',base:'r8',rnome:'Dune Boardwalk',rsub:'The Striped Houses',tab:'r8',o:O_R8,mus:'ondaria',luz:'mar',chao:'areia',piso:'calc',np:[566,502],praca:2.5,cura:[-11.6,-8.6],loja:[11.4,-8.6],
+ dito:'A town of canals, painted boats and white hills of salt. The houses wear stripes so that fishermen can find the right one in the fog.',
+ placaAntes:'Aveira. Mind the canals. The boats have right of way, and so does everything in the water.',rplaca:'Dune Boardwalk. West: Cape Ondaria. Stay on the boards. The dunes move.',rplacaFim:'Cape Ondaria. The biggest waves in the world, weather permitting.',
+ ritens:[['canja',1],['cafe',1]],rgente:[{id:912,nome:'Boat Painter Rosalina',antes:'Every prow in Aveira has a picture on it. Yours would be a Trainer losing. Hold still.',fim:'I\'ll paint you winning. Smaller.',depois:'Red, yellow, blue, and something rude under the waterline. That\'s tradition.'}],
+ relva:[1800,'#8fa04a','#d8d080'],mata:['m','k','t',2],
+ deco(m){const f=f_(),seco=(f.ave||0)<3,C=seco?'#9fc4c2':'#2f9fc8';
+  /* dois canais de ponta a ponta, com muretes de pedra, e pontes de pedra onde as ruas passam */
+  const PED=cor('#d9d2c2'),PE2=cor('#bdb5a3');for(const[z0,z1]of[[-4.6,-2.6],[3.4,5.8]]){lagoM(m,-21,z0,21,z1,C);for(const z of[z0-.1,z1+.1])cx(42,.2,.22,PED,0,.1,z,m.g);
+   for(const[bx,bw]of[[0,4.2],[-13,2.6],[13,2.6]]){const zc=(z0+z1)/2,L=z1-z0+1.2;cx(bw,.22,L,PED,bx,.16,zc,m.g);cx(bw-.5,.12,L-1,PE2,bx,.3,zc,m.g);for(const sx of[-1,1]){cx(.24,.62,L,PED,bx+sx*(bw/2+.02),.42,zc,m.g);for(const ez of[-1,1])cx(.36,.86,.36,PE2,bx+sx*(bw/2+.02),.5,zc+ez*(L/2-.12),m.g);m.bloco(bx+sx*(bw/2+.12)-.14,z0-.5,bx+sx*(bw/2+.12)+.14,z1+.5)}
+    const ar=mesh(new T.TorusGeometry((z1-z0)/2-.1,.14,6,14,PI),PE2,bx,.0,zc,m.g);ar.rotation.y=PI/2;ar.scale.set(1,.42,bw*3.2)}
+   for(const[x0,x1]of[[-20.6,-14.4],[-11.6,-2.2],[2.2,11.6],[14.4,20.6]])m.bloco(x0,z0-.1,x1,z1+.1)}
+  /* moliceiros: casco preto fino, proa alta em crescente, painel pintado e faixa de cor */
+  {const pf=new T.Shape;pf.moveTo(-1.55,.62);pf.quadraticCurveTo(-1.3,.02,-.6,0);pf.lineTo(.7,0);pf.quadraticCurveTo(1.5,.05,1.75,1.25);pf.quadraticCurveTo(1.62,1.34,1.5,1.2);pf.quadraticCurveTo(1.36,.5,.9,.36);pf.lineTo(-.9,.36);pf.quadraticCurveTo(-1.3,.4,-1.42,.7);pf.closePath();
+   const gH=new T.ExtrudeGeometry(pf,{depth:.62,bevelEnabled:true,bevelSize:.05,bevelThickness:.05,bevelSegments:1,curveSegments:8});gH.translate(0,0,-.31);
+   for(const[x,z,c,ry]of[[-7.4,4.6,'#e0382a',0],[8,4.6,'#f2b61e',PI],[-17.4,-3.6,'#2f6fe0',PI],[7.4,-3.6,'#e0382a',0],[17.6,4.6,'#2f9a5a',0]]){const g=new T.Group;g.position.set(x,seco?-.1:-.04,z);g.rotation.set(seco?.1:0,ry,0);m.g.add(g);mesh(gH,cor('#22222a',{roughness:.6}),0,0,0,g);
+    cx(1.9,.07,.74,cor(c),0,.38,0,g);cx(1.7,.05,.5,cor('#c9a56a'),0,.2,0,g);for(const s of[-1,1]){cx(.5,.34,.02,cor('#fffaf0'),1.1,.62,s*.37,g);cx(.3,.2,.025,cor(c),1.1,.62,s*.375,g);cx(1.6,.07,.02,cor(c),-.1,.3,s*.37,g)}cx(.5,.05,.56,cor('#8a5d3b'),-.3,.34,0,g);cx(.5,.05,.56,cor('#8a5d3b'),.45,.34,0,g)}}
+  /* casas às riscas, como as da praia */
+  [[-6.6,9.4,'#e58a8a'],[6.8,9.4,'#f0c04a'],[12,9.4,'#6ab890'],[17,9.4,'#7fa6d8'],[-5.4,-8.6,'#7fa6d8'],[-17.4,-8.6,'#e58a8a'],[5.4,-8.6,'#6ab890'],[17.4,-8.6,'#f0c04a']].forEach(([x,z,c])=>m.casa(x,z,{w:3.6,d:3.2,riscas:c,por:c,flor:0,telh:'#d88a3a'}));
+  /* salinas: montes brancos e a comporta */
+  for(const[x,z,s]of[[-15.6,9,1.1],[-12.2,7.6,.9],[-17.6,7.4,1],[-18.8,10,.7]]){mesh(new T.ConeGeometry(1*s,1.5*s,12),cor('#fbfbf6',{roughness:.9}),x,.75*s,z+.9,m.g);m.roda(x,z+.9,.9*s,1)}
+  cx(.3,1.8,.3,cor('#6a4a34'),18.4,.9,-2.5,m.g);cx(.3,1.8,.3,cor('#6a4a34'),19.6,.9,-2.5,m.g);cx(1.5,.9,.14,cor('#7a5a3c'),19,seco?.5:1.5,-2.5,m.g);mesh(new T.TorusGeometry(.3,.06,8,14),cor('#4a4a52'),19,1.9,-2.3,m.g);m.roda(19,-2.2,.5,1);
+  m.arvs([[-18.6,-9,1,'m'],[18.6,10.6,1,'m'],[3.6,-8.8,.9,'k'],[-3.6,9.8,.9,'t'],[18.8,7.6,.9,'t']]);
+  m.placa(2.6,10.6,'Aveira. Count the bridges on the way in. Count them again on the way out. It never matches.');m.placa(2.6,-9,'North gate: Dune Boardwalk, to Cape Ondaria.');m.placa(16.8,-1.6,'Sluice gate. Opens the salt pans to the canals. Turn the wheel gently. It is older than you.');
+  m.item(19.4,-6,'guia3',3);m.item(-19.4,1,'cafe',2);
+  if(f.ave==1)AVE.forEach((q,i)=>{brilhoQ(m,q[0],q[1]+.9,'#7fe6ff',()=>f_()['ave'+i],2);m.ativ.push({x:q[0],z:q[1]+2,f:async()=>{await fala('',q[2]);if(!f_()['ave'+i]){f_()['ave'+i]=1;som.fx('item');if(i==2){f_().ave=2;await fala('','You got the sluice crank. Marnoto Júlio said the wheel is at the east end of the north canal.');grava();return vRefaz('aveira')}grava()}}})});
+  if(f.ave==2)brilhoQ(m,19,-1.4,'#7fe6ff',()=>f_().ave>2,2.6);
+  m.ativ.push({x:19,z:-1.3,f:()=>CENAS_.aveComporta()})},
+ gente(){const f=f_(),t=(f.ave||0)<3,x0=vAberta(AVEC)&&t?5.2:0,o=[pes('aveM',914,'Marnoto Júlio',-10.2,6.8,.8,()=>CENAS_.aveira(),{q:()=>(f_().ave||0)<3}),
+   pes('ave1',915,'Boatwoman',-8,.6,1.2,t?'I haven\'t poled a boat in a week. The canal\'s so low that the hull sits on the mud and sulks.':'Listen to that. Water under the hull. I\'d forgotten it makes a sound.'),
+   pes('ave2',911,'Boy',6.6,7,-1,t?'They\'re not sad, they\'re THIRSTY. I tried to give one my juice. It looked at me like I was the problem.':'They waved at me from the canal. With the whole tail.'),
+   pes('ave3',916,'Sweet Seller',9.6,-6,-.6,'Soft eggs in a wafer shell shaped like a boat. Don\'t ask what\'s in the middle. It\'s eggs. It\'s all eggs.')];
+  if(t)[[x0-.9,-13.4,85,.4],[x0+.8,-13.8,85,-.5],[x0,-14.8,86,0],[x0+1.4,-15.2,88,-1],[x0-1.3,-15.4,85,1]].forEach(([x,z,id,ry],i)=>o.push({k:'aveB'+i,id,n:B[id][0],x,z,ry,f:()=>CENAS_.aveOlha()}));
+  return o},
+ bloq:()=>CENAS_.aveOlha()});
+CENAS_.aveOlha=async()=>{const f=f_();await fala('','A heap of Wodrip, a Wodive and one very small Shrimpy, lying right across the road. They aren\'t angry. Their skin is dry and white at the edges, and they keep turning to look at the canal.');if(!f.aveV){f.aveV=1;await fala('Justa','They didn\'t come here to block anyone. They came here because it\'s the only shade next to water that isn\'t all salt.');grava()}if((f.ave||0)<1)await fala('','Somebody in town must know what happened to the canals.')};
+CENAS_.aveira=async()=>{const f=f_(),n='Marnoto Júlio';
+ if(f.ave>=3)return fala(n,'Tide in, tide out, and everybody back where they belong. I oil the wheel every morning now. And I\'ve hung the crank on a nail. A high one.');
+ if(!f.ave){await fala(n,'You\'ve seen the road, then. They\'re not being difficult. I am. Well. My sluice is.');await fala(n,'The gate between the salt pans and the canals has been stuck shut for a week. No fresh tide comes in. The canals are half mud and twice as salty as the sea, so they climbed out and lay down in the first shade they found.');await fala(n,'I had the crank for the wheel right here on my belt. Then I didn\'t. I set it down by one of my salt mounds, and something small has been digging in them ever since. Would you look? My back doesn\'t bend that way any more.');f.ave=1;grava();return vRefaz('aveira')}
+ if(f.ave==1)return fala(n,'Three mounds, there, with the blue glint. It\'s in one of them. Mind your fingers.');
+ return fala(n,'That\'s the one. The wheel\'s at the east end of the north canal. Turn it slowly, and stand back from the edge.')};
+CENAS_.aveComporta=async()=>{const f=f_();if(f.ave>=3)return fala('','The sluice gate is open. The tide comes and goes as it likes.');if(f.ave!=2)return fala('','A sluice gate with an iron wheel. The square hole in the middle is missing its crank.');
+ await CENA(async()=>{await legenda('You fitted the crank and leaned on it. The wheel complained for a full turn. Then the gate lifted, and the tide came in.',3800);som.fx('Water');for(let i=0;i<26;i++)part(19-Math.random()*12,.3,-2.6+Math.random()*.8,{vy:1.6,f:0,s:.4,s1:1,c:'#bfeeff',a:.7,v:1.4});
+  await legenda('At the north gate, five heads came up at once. The road emptied in less time than it takes to say so.',3400);som.cria(85);await fala('Marnoto Júlio','Hear that? That\'s Aveira breathing in. A week I\'ve been holding my breath with it.');await fala('Marnoto Júlio','Road\'s yours, Trainer. Take these. And if a Shrimpy ever offers you an iron crank, say thank you and bring it straight back.')});
+ f.ave=3;await MUNDO.recebe('rebucado',1);await MUNDO.recebe('canja',3);grava();return vRefaz('aveira')};
+
+/* ---------- ALCOBA (Alcobaça): os dois que esperam ---------- */
+const ALC=[[-15.4,7.4],[-9.2,9.6],[-17.6,10]];
+const alcN=()=>ALC.filter((_,i)=>f_()['alc'+i]).length,ALCC={id:'alcoba',flag:'alc',fim:3,ins:7};
+vila({...ALCC,nome:'Alcoba',ult:'r8c',terra:'obela',rid:'r8d',base:'r8',rnome:'Monks\' Walk',rsub:'The Orchard Wall',tab:'r8',o:O_R8,mus:'obela',chao:'relva',np:[574,567],
+ dito:'A quiet town around a very large monastery. Two stone figures have faced each other across its cloister for longer than anyone has kept count.',
+ placaAntes:'Alcoba. Silence in the cloister, please. The kitchen is another matter.',rplaca:'Monks\' Walk. South: Obela. The orchard on your right belongs to the monastery. So do the apples.',rplacaFim:"Obela. It's always the Middle Ages here on weekends.",
+ ritens:[['canja',1],['broa',1]],rgente:[{id:914,nome:'Brother Cellarer',antes:'I am under a vow of silence. It ends at lunch. It is lunch. BATTLE ME.',fim:'Back to silence. Gladly.',depois:'I talk for one hour a day. I used most of it on you.'}],
+ relva:[4200],mata:[0,1,2],montes:['#9aa860','#b0b870','#8fa060'],
+ deco(m){const f=f_(),G='#e2d8c0',t=(f.alc||0)<3;
+  /* fachada do mosteiro a norte, de um lado ao outro, com a porta para a estrada ao meio */
+  for(const s of[-1,1]){cx(13.6,6.4,3,std({map:tx('lj',lajeT),color:G}),s*10.6,3.2,-12,m.g);for(let i=0;i<4;i++){cx(.9,2.2,.1,cor('#6a7a94'),s*(6+i*3),3.6,-10.46,m.g);mesh(new T.CylinderGeometry(.45,.45,.1,12,1,false,0,PI),cor('#6a7a94'),s*(6+i*3),4.7,-10.46,m.g).rotation.x=PI/2}torre(m,s*4.2,-11.4,1.2,8.6,G);m.bloco(s>0?3.2:-17.6,-13.6,s>0?17.6:-3.2,-10.3)}
+  cx(8.4,1.2,3,std({map:tx('lj',lajeT),color:G}),0,7.4,-12,m.g);mesh(new T.ConeGeometry(.5,1.6,4),cor('#8a4a34'),-4.2,9.6,-11.4,m.g);mesh(new T.ConeGeometry(.5,1.6,4),cor('#8a4a34'),4.2,9.6,-11.4,m.g);
+  /* claustro a oeste: canteiro com flores brancas e os dois plintos, frente a frente */
+  (m._semArv??=[]).push([-22,3,-5,17]);for(const[x,z]of[[-13.6,6.6],[-13.6,8.8]]){cx(1.5,.36,1.5,cor('#cfc6b2'),x,.18,z,m.g);m.roda(x,z,.95,1)}
+  cerca(m,-19.4,5,-7.6,5,'#cfc6b2');for(let i=0;i<16;i++){const a=i*2.4,x=-13.6+Math.cos(a)*(2.4+i%3*.8),z=7.7+Math.sin(a)*2.6;mesh(new T.IcosahedronGeometry(.1,1),cor('#ffffff'),x,.22,z,m.g);cx(.03,.2,.03,cor('#4f9a4a'),x,.1,z,m.g)}
+  [[12.6,9.2,'#2f6fe0'],[7.4,9.2,'#c8452f'],[-5.8,-7.4,'#2f6fe0'],[17.2,-6.8,'#c8452f'],[17.4,4.6,'#2f6fe0']].forEach(([x,z,c])=>m.casa(x,z,{w:4,d:3.4,parede:'#fffaf0',por:c,telh:'#c8452f'}));
+  m.arvs([[18.6,10.6,1.1,0],[-18.6,-8.8,1.1,1],[3.6,9.8,1,2],[18.8,-.4,1,0],[-3.6,-8.6,.9,'k'],[-4.4,9.8,.9,'h']]);
+  m.placa(2.6,10.6,'Alcoba. The monastery kitchen has a river running through it. The fish swim in by themselves.');m.placa(2.6,-9,'South gate, through the monastery: Monks\' Walk, to Obela.');m.placa(-9.6,3.8,'The Cloister. Two plinths, foot to foot, "so that on the last day the first thing each of them sees is the other".');
+  m.item(18.6,7.6,'guia3',3);m.item(-18.8,-6.6,'canja',2);
+  if(f.alc==1)ALC.forEach((q,i)=>{brilhoQ(m,q[0],q[1],'#ffffff',()=>f_()['alc'+i]);m.ativ.push({x:q[0],z:q[1],f:async()=>{if(f_()['alc'+i])return fala('','Only leaves here now.');f_()['alc'+i]=1;som.fx('item');await fala('',['A white flower, open, with the dew still on it.','A second white flower. It was growing in a crack in the wall, where nobody would have planted it.','The third white flower. Something has kept the weeds away from it very carefully.'][alcN()-1]);aviso(`${alcN()} of 3 white flowers`,'sim');if(alcN()==3)await fala('','Three white flowers. Inesvéu is waiting on her plinth.');grava()}})})},
+ gente(){const f=f_(),t=(f.alc||0)<3,px=vAberta(ALCC)&&t?4.6:0,o=[pes('alcB',914,'Brother Bernardo',-9.4,2.6,.9,()=>CENAS_.alcoba(),{q:()=>(f_().alc||0)<3}),
+   pes('alc1',915,'Cook',9.6,4.6,-1.1,t?'I cook for ninety monks and one stone lady. She never eats. I leave a plate anyway. It\'s manners.':'Two plates now. They don\'t eat those either. I\'ve never been happier to waste food.'),
+   pes('alc2',911,'Novice',5.6,-6.4,.5,t?'He hasn\'t moved from that gate in a month. I walk round him. I say good morning. I think he nods. It might be the wind.':'They stand so close that you can\'t get a broom between them. I\'ve stopped trying.'),
+   pes('alc3',916,'Pilgrim',-6.4,7,1.4,'I\'m walking to the end of the land. Everyone tells me it\'s that way. Everyone points somewhere different.'),
+   {k:'alcI',id:195,n:'Inesvéu',x:-13.6,z:6.6,ry:0,f:()=>CENAS_.alcInes()},{k:'alcP',id:196,n:'Pedrocru',x:t?px:-13.6,z:t?-13:8.8,ry:t?0:PI,f:()=>CENAS_.alcPedro()}];return o},
+ bloq:()=>CENAS_.alcPedro()});
+CENAS_.alcoba=async()=>{const f=f_(),n='Brother Bernardo';
+ if(f.alc>=3)return fala(n,'Foot to foot again. I\'ve told the abbot that if anyone moves that plinth a second time, he can carry it back himself.');
+ if(!f.alc){await fala(n,'You want the south gate. So does everybody. He won\'t let a soul through, and it\'s our fault.');await fala(n,'Inesvéu and Pedrocru have stood in this cloister, facing each other, since before the monastery had a roof. Then the people in blue capes came down the coast. We were frightened. We asked him to guard the gate. He went at once.');
+  await fala(n,'The capes are long gone. He is still at his post, because nobody he trusts has told him it\'s over. And she won\'t leave her plinth, because she promised to be exactly there when he came back. So they each wait, forty paces apart, round one corner.');await fala(n,'He won\'t listen to me. He\'d listen to her. She used to send him the white flowers from the cloister, three at a time. They still grow here, if you know where to look.');f.alc=1;grava();return vRefaz('alcoba')}
+ if(f.alc==1)return fala(n,alcN()<3?`White flowers, in the cloister garden, where the glint is. You have ${alcN()} of 3. Take them to her first. They mean nothing from anyone else.`:'Take them to her. They mean nothing from anyone else.');
+ return fala(n,'She gave you the veil thread? Then go to the gate. And stand to one side. He is not small.')};
+CENAS_.alcInes=async()=>{const f=f_();if(f.alc>=3)return fala('','Inesvéu and Pedrocru stand foot to foot. Neither of them looks at you. They are busy.');
+ if(f.alc==1&&alcN()==3){await CENA(async()=>{som.cria(195);await legenda('Inesvéu looked at the three white flowers for a long time. Then she drew one thread from her veil and wound it round the stems.',4000);await fala('Justa','For him?');await legenda('She did not nod. She turned, very slightly, to face the corner he had gone round.',3200)});f.alc=2;grava();return fala('','You got the flowers tied with a veil thread. Pedrocru is at the south gate.')}
+ if(f.alc==2)return fala('','Inesvéu is looking at the corner. She has been looking at it for a month.');
+ return fala('','Inesvéu stands on her plinth, facing an empty one. There is dust on her veil, except where she has turned her head, again and again, toward the gate.')};
+CENAS_.alcPedro=async()=>{const f=f_();if(f.alc>=3)return fala('','Pedrocru stands foot to foot with Inesvéu. His sword arm is down.');
+ if(f.alc!=2){await fala('','Pedrocru stands across the gate with his sword arm level. He isn\'t threatening anyone. He was asked to guard, and nobody he trusts has told him to stop.');if(!f.alc)await fala('','One of the monks in the square might know why.');return}
+ await CENA(async()=>{const p=A_('alcP'),i=A_('alcI');som.cria(196);await legenda('Pedrocru looked at the flowers. He looked at the thread. The sword arm came down, a little at a time, as if it had forgotten how.',4200);
+  if(p){await anda(p,0,-2,3);await anda(p,-6,3,3);await anda(p,-6.6,8.8,3);await anda(p,-12.4,8.8,3);if(i)p.vira(i.x,i.z)}await legenda('He walked through the square without looking at anyone, round the corner, and onto his plinth. They stood foot to foot.',3800);som.cria(195);
+  await legenda('Nothing else happened. It was the most that had happened in Alcoba in a month.',3000);await fala('Brother Bernardo','There. Now it\'s a cloister again.');await fala('Brother Bernardo','The gate is yours. Take this from the kitchen. And if somebody you love goes round a corner, Trainer, send word. Don\'t make them guess.')});
+ f.alc=3;await MUNDO.recebe('rebucado',1);await MUNDO.recebe('broa',3);grava();return vRefaz('alcoba')};
+
+/* ===== PÓS-JOGO: duas rotas novas por terra (Vianela > Monsara e Ondaria > Cova) e duas ilhas novas ao largo das Nove Ilhas ===== */
+const SAIDAS={};
+{const a1=Mapa.prototype.acaba;Mapa.prototype.acaba=function(...a){const L=SAIDAS[this.id];if(L&&!this._saidas){this._saidas=1;for(const d of L){if(d.se&&!d.se())continue;const n0=this.portas.length;try{try{abreBairro(this,d)}catch(e){if(!d.lado)throw e;abreBairro(this,{...d,lado:null,get _volta(){return d._volta},set _volta(v){d._volta=v},set _porta(v){d._porta=v}})}const p=this.portas[n0];if(p&&d.chega){const c=d.chega();Object.assign(p,{sx:c[0],sz:c[1],ry:c[2]})}}catch(e){console.warn('saida',this.id,d.id,e.message)}}}return a1.apply(this,a)}}
+function rotaPos(c){const A={id:c.ids[0],seta:c.setaA,lado:c.ladoA,em:c.emA,se:()=>!!(typeof J!='undefined'&&J&&J.fl&&J.fl.campeao)},Bz={id:c.ids.at(-1),seta:c.setaB,lado:c.ladoB,em:c.emB,se:()=>!!(typeof J!='undefined'&&J&&J.fl&&J.fl.campeao)};
+ const T_=c.troços.map((t,i)=>troco({id:c.ids[i],base:c.base,nome:c.nome,tab:c.tab,niv:c.niv,forte:2,o:c.o,pernas:4,...t}));
+ T_.forEach((t,i)=>{if(i)t.de=[T_[i-1].id,T_[i-1]._sai[0],T_[i-1]._sai[1],0];if(i<T_.length-1)t.para=[T_[i+1].id,0,-1.2,PI]});
+ const volta=(terra,d)=>{if(!d._volta&&typeof J!='undefined'&&J&&J.fl){try{MAPAS[terra]()}catch(e){}}return[terra,...(d._volta||[0,0,0])]};
+ Object.defineProperty(T_[0],'de',{get:()=>volta(c.a,A)});Object.defineProperty(T_.at(-1),'para',{get:()=>volta(c.b,Bz)});
+ Bz.chega=()=>[T_.at(-1)._sai[0],T_.at(-1)._sai[1],0];(SAIDAS[c.a]??=[]).push(A);(SAIDAS[c.b]??=[]).push(Bz)}
+Object.assign(TAB,{serraN:[[10,58,60,10,0],[23,58,60,9,0],[16,58,61,8,-1],[178,59,61,7,-1],[143,59,61,6,1],[20,59,62,6],[199,58,60,6,0],[200,60,63,3,0],[26,59,61,6,-1,'n']],
+ romaria:[[106,58,60,9],[107,59,61,7],[117,58,60,8,1],[60,59,61,7],[169,59,62,4,-1],[43,58,60,7],[194,60,62,4,0,'n'],[195,60,63,3],[196,60,63,3]]});
+rotaPos({a:'vianela',b:'monsara',ids:['vm_a','vm_b'],base:'r1',nome:'Northern Ridge',tab:'serraN',niv:[60,63],o:O_R1,setaA:'Northern Ridge. North-east, over the hills, to Monsara.',setaB:'Northern Ridge. South-west, over the hills, to Vianela.',ladoA:'N',ladoB:'O',
+ troços:[{sub:'The Shepherds\' Climb',placa:'Northern Ridge. The old shepherds\' way from Vianela to the border. Nobody had walked it in years.',itens:[['guia3',3],['canja',2]],gente:[
+   {id:913,nome:'Shepherd Lourenço',antes:'This path was closed my whole life. Then one morning the brambles just weren\'t here. Battle me before they change their minds.',fim:'The brambles would have gone easier on me.',depois:'My grandfather drove his flock over this ridge every spring. I thought he made it up.'},
+   {id:911,nome:'Hiker Matilde',antes:'I can see Vianela from here. And my house. And my washing, which I left out. Quick, before it rains.',fim:'It\'s raining on my washing, isn\'t it.',depois:'You can see the sea from the next bend. Stop there. Everybody stops there.'}]},
+  {sub:'The Watchtower',placa:'The Watchtower. Monsara\'s walls are the white line on the next hill.',placaFim:'Monsara. Walls first, questions later.',itens:[['canja',3],['rebucado',1,1]],gente:[
+   {id:914,nome:'Border Guard Anselmo',antes:'Nobody has come up this side in my whole career. I have a form for it somewhere. Battle while I look.',fim:'I\'ll put "passed".',depois:'Monsara\'s through there. Tell them the south post is still manned. They forget.'},
+   {id:912,nome:'Bell Founder Custódia',antes:'I\'m carrying a bell to Monsara on my back. I\'d love to put it down. Give me a reason.',fim:'Good reason.',depois:'It rings a little when I walk. That\'s how the hills know I\'m coming.'}]}]});
+rotaPos({a:'ondaria',b:'cova',ids:['oc_a','oc_b'],base:'r6',nome:'Pilgrims\' Way',tab:'romaria',niv:[60,63],o:O_R6,setaA:'Pilgrims\' Way. East, inland, to Cova.',setaB:'Pilgrims\' Way. West, to the sea and Cape Ondaria.',ladoA:'N',ladoB:'O',
+ troços:[{sub:'The Pine Hills',placa:'Pilgrims\' Way. From the sea to Cova, on foot. People have always walked it. The path only showed up again this year.',itens:[['guia3',3],['cafe',2]],gente:[
+   {id:916,nome:'Pilgrim Fernanda',antes:'I\'m walking to Cova with a candle as tall as I am. It\'s heavy. Hold it. No, battle me. THEN hold it.',fim:'You can hold the candle now.',depois:'My grandmother walked this barefoot. I\'m wearing two pairs of socks. Times change.'},
+   {id:911,nome:'Water Seller Tiago',antes:'Water! Cold water for pilgrims! Free if you beat me, double if you don\'t.',fim:'Free it is.',depois:'Everybody\'s thirsty by the second hill. It\'s the best job on the whole road.'}]},
+  {sub:'The Candle Road',placa:'The Candle Road. At night the whole hillside is a line of small lights, walking.',placaFim:'Cova. Stone walls, an old tree, and nobody in a hurry.',itens:[['canja',3],['rebucado',1,1]],gente:[
+   {id:913,nome:'Candle Maker\'s Son',antes:'My mother makes the candles. I carry them. Nobody asked me which job I wanted. Battle?',fim:'I should have asked for the other job.',depois:'She says the flames light themselves. I\'ve watched all night. She\'s right, and I hate it.'},
+   {id:914,nome:'Old Pilgrim Joaquim',antes:'Forty times I\'ve walked to Cova. Forty times I\'ve met a young person in a hurry. Slow down. Battle an old man.',fim:'Forty-one.',depois:'The tree is older than the road. The road is older than the walking. Go gently.'}]}]});
+/* ---------- duas ilhas novas: Faiola (uma vila pequena) e Corva Rock (só selvagem), cada uma com a sua rota de mar a partir das Nove Ilhas ---------- */
+Object.assign(TAB,{mar5:[[104,58,61,10,0],[122,58,61,8,0],[101,59,62,6,0],[197,58,60,8,0],[198,60,63,5,0],[105,61,63,3,0]],mar6:[[105,60,63,9,0],[123,60,63,7,0],[99,60,63,6,0],[94,59,62,6,0],[198,61,64,6,0],[9,62,64,2,0]],
+ faiola:[[58,58,60,9],[70,58,60,10],[141,59,61,6],[186,59,62,6],[21,58,60,6],[142,61,63,3]],
+ corva:[[71,61,64,8],[59,61,64,8,1],[167,61,64,7,1],[140,62,65,3],[138,62,65,3],[194,62,64,5,0,'n'],[51,61,63,7],[6,63,65,2]],corvaL:[[105,62,65,8],[97,62,65,7],[142,62,64,6,-1],[155,63,66,3],[175,64,66,1]]});
+marR({id:'mar5',nome:'Whale Road',sub:'Open Sea',cor:'#1c7fb4',de:['nineisles',50,30.4,PI],para:['faiola',0,30.4,PI],placa:'Whale Road. North: Faiola, the harbour island. The big ones pass here in spring. Wave back.',
+ ilhas:[[-8,-16,4.6],[9,-34,5],[-8,-52,4.6],[8,-70,4.8]],itens:[[1,'canja',3],[2,'cafe',2]],gente:[
+ {i:0,id:911,nome:'Whale Watcher Duarte',eq:[[104,63],[122,63],[105,64]],antes:'I\'ve been watching that patch of sea since breakfast. It hasn\'t done anything. You\'ll do.',fim:'And THAT\'S when the big one surfaced, I bet.',depois:'Don\'t tell me if you see one. I want to see it first.'},
+ {i:1,id:912,nome:'Yacht Skipper Leonor',dx:1.4,eq:[[198,64],[101,64],[9,65]],antes:'Three weeks alone across open water. You\'re the first person I\'ve seen. I\'ve forgotten small talk. Battle?',fim:'I\'ve forgotten how to win, too.',depois:'There\'s a wall in Faiola harbour. You paint your boat\'s name on it or the sea takes offence.'},
+ {i:3,id:914,nome:'Old Harpooner Baltazar',eq:[[105,65],[123,65],[155,65],[198,66]],antes:'I hunted them once. Now I count them, and I\'m prouder of the counting. Show me what you travel with.',fim:'Good crew.',depois:'Forty-one this spring. I name every one. They don\'t come when called.'}]});
+marR({id:'mar6',nome:'The Far Swell',sub:'Open Sea',cor:'#176a9a',soltas:22,de:['nineisles',-50,30.4,PI],para:['corva',0,30.4,PI],placa:'The Far Swell. North: Corva Rock. No harbour, no shop, no people. Bring what you need.',
+ ilhas:[[8,-17,4.4],[-9,-35,4.8],[8,-53,4.4],[-7,-71,5]],itens:[[0,'guia3',3],[3,'canja',4]],gente:[
+ {i:1,id:912,nome:'Bird Counter Graça',eq:[[186,64],[161,64],[192,65]],antes:'Nine thousand four hundred and... you made me lose count. That\'s a battle.',fim:'One. Two. Three...',depois:'They all nest on Corva. Nobody lives there, so nobody bothers them. I only count from the boat.'},
+ {i:2,id:915,nome:'Storm Sailor Rui',dx:1.5,eq:[[105,65],[99,65],[123,66]],antes:'The swell out here is twice the height of my boat. I love it. Come on, before the next one.',fim:'Bigger than the swell.',depois:'Corva has one beach the size of a blanket. Aim for it.'},
+ {i:3,id:914,nome:'Lighthouse Inspector Hélio',eq:[[9,66],[155,66],[105,66],[198,67]],antes:'There\'s no lighthouse on Corva. I come every year to check that there still isn\'t. Battle me. It\'s a long trip.',fim:'Still no lighthouse. One fine Trainer, though.',depois:'Some places are better left dark. I\'ll put that in the report.'}]});
+{const a=MAPAS.nineisles;MAPAS.nineisles=()=>{const m=a();if(f_().campeao){m.vai(42,31.8,60,34.4,'mar5',0,-4,PI);m.vai(-60,31.8,-42,34.4,'mar6',0,-4,PI);for(const s of[-1,1]){for(const x of[45.4,54.6])rochaM(m,s*x,33.2,2.3,x>50?1:3);rochaM(m,s*41,32.6,1.8,2);
+   for(let i=0;i<5;i++){const b=mesh(new T.SphereGeometry(.32,12,10),cor(i%2?'#ffffff':s>0?'#2f9a5a':'#8a5ad0',{roughness:.5}),s*(22+i*5.2),-.42,27+i*.8,m.c);b.castShadow=false}}
+  m.placa(6.4,17.6,'More sea roads. Green buoys, far east: Whale Road, to Faiola. Purple buoys, far west: The Far Swell, to Corva Rock.')}return m}}
+const beiraMar=(m)=>{let k=0;for(let x=-60;x<=60;x+=2.3){if(Math.abs(x)<41)continue;rochaM(m,x,33+Math.sin(x)*.8,1.5+(k%3)*.4,k++)}for(const s of[-1,1]){for(let z=20;z<=36;z+=2.2)rochaM(m,s*(43+Math.sin(z)*.8),z,1.5+(k%3)*.4,k++);for(const x of[-40.6,40.6])rochaM(m,x,35.6,2.2,k++)}};
+MAPAS.faiola=()=>{const m=new Mapa('faiola',{nome:'Faiola',mus:'mar',luz:'mar',cz:0});m.fundo('relva');m.area(-18,-10,18,14).area(-4,12,4,20);m.mar(-60,19.4,60,34.6);agua(m,-90,22.4,90,46,'#1f8fc0',-.5,1);
+ m.cam(ret(-1.4,-9,1.4,21),'pedra').cam(ret(-16,1,16,3.6),'pedra').cam(cir(0,2.3,3.4),'pedra');m.duro=(x,z)=>Math.abs(x)<1.6&&z>-9.4||z>.8&&z<3.8||Math.hypot(x,z-2.3)<3.6;
+ cura_(m,-11.4,-3.6);loja_(m,11.4,-3.6);
+ /* casas brancas com cantos de basalto e portas de cor */
+ [[-12.6,9.4,'#2f6fe0'],[-6.8,9.4,'#c8452f'],[6.8,9.4,'#2f9a5a'],[12.6,9.4,'#f2b61e'],[-5.6,-6.4,'#2f6fe0'],[5.6,-6.4,'#c8452f']].forEach(([x,z,c])=>{m.casa(x,z,{w:3.8,d:3.2,pisos:1,parede:'#fffdf6',por:c,telh:'#b8452f'});for(const s of[-1,1])cx(.22,2.6,.22,cor('#2a2c32'),x+s*1.92,1.3,z+1.62,m.g)});
+ /* muro do porto, pintado por quem passa: um quadrado por barco */
+ cx(30,.9,.5,cor('#3a3d44'),0,.45,15.4,m.g);m.bloco(-15,15.1,-4.2,15.7);m.bloco(4.2,15.1,15,15.7);{const C=['#e0382a','#f2b61e','#2f6fe0','#2f9a5a','#ffffff','#e58a8a','#8a5ad0','#f08a3a'];for(let i=0;i<22;i++){const x=-14.4+i*1.33;if(Math.abs(x)<4.4)continue;cx(1,.62,.04,cor(C[(i*5+3)%8]),x,.5,15.67,m.g);cx(.4,.2,.05,cor(C[(i*3+1)%8]),x,.5,15.69,m.g)}}
+ /* farol pequeno */
+ torre(m,15.4,-7.6,1.1,6.2,'#fffdf6',0);mesh(new T.CylinderGeometry(.7,.9,1,12),cor('#c8452f'),15.4,6.9,-7.6,m.g);mesh(new T.ConeGeometry(.9,.8,12),cor('#2a2c32'),15.4,7.8,-7.6,m.g);
+ m.alta(-17.6,4.6,-9.4,7.2,'faiola',4);m.alta(8.8,-9.6,13,-8,'faiola',3);
+ m.arvs([[-17,-8.6,1.1,'h'],[-14,-9.2,1,'h'],[-17.4,-1,1,'h'],[17,3,1.1,'h'],[17.4,12.6,1.1,'h'],[-17.2,12.6,1.1,'h'],[-3,18.6,1,'h'],[3,18.6,1,'h'],[9,-4.6,1,'h'],[-8.6,-8.8,1,'h'],[3.4,-8.8,1,0]]);
+ m.placa(2.6,16.6,'Faiola. Every boat that crosses the ocean stops here. Paint your name on the wall, or the sea takes offence.');m.placa(2.6,-7.6,'The lighthouse path. Closed in high wind, which is most days.');m.placa(-9.8,14,'The Harbour Wall. One square per boat. Please do not paint over the Coddle.');
+ m.item(16.6,9.6,'guia3',4);m.item(-16.6,-6.6,'canja',4);m.item(16.8,-9.6,'rebucado',1,1);beiraMar(m);
+ m.vai(-40,31.8,40,34.4,'mar5',0,-MAR_L+4,0);m.mata(-34,-44,34,21.4,[0,2,'h','h'],2.4);m.relva(4600,'#2f7a4a','#8fe07a');m.sp=[0,16];m.montes(['#3f8a5a','#4f9a6a','#357a50'],-46);return m.acaba()};
+GENTE.faiola=()=>[pes('fa1',914,'Harbour Master',3.4,13.4,-2.4,'Every boat signs the wall before it leaves. The one that didn\'t is the one nobody talks about.'),
+ pes('fa2',915,'Café Owner',-7.4,4.6,.9,'Sailors leave letters here for other sailors. Some have been waiting twenty years. I dust them on Thursdays.'),
+ pes('fa3',911,'Girl',6.4,5.4,-1,'I painted a Coddle on the wall. It has legs. My dad says they don\'t have legs. Mine does.'),
+ pes('fa4',912,'Sailor',-3.6,-3.4,.6,'I only stopped for water. That was eleven years ago. The blue flowers get you.'),
+ pes('fa5',916,'Lighthouse Keeper',12.6,-4.6,-.8,'On a clear day you can see Corva Rock. On an unclear day you can hear it. It\'s mostly wings.'),
+ {k:'fa_t',id:913,n:'Regatta Champion Íris',x:-12.4,z:2.4,ry:PI/2,f:()=>fala('Regatta Champion Íris','First across the ocean, last to the café. Every year.'),tr:tr('fa_t','I\'ve crossed this ocean nine times. I\'ve lost to it eight. You look easier.',[[198,66],[105,66],[9,67],[155,67],[142,67]],'Nine losses. I\'m in good company.',{ve:4.6,ia:.88,arena:'mar'})}];
+MAPAS.corva=()=>{const m=new Mapa('corva',{nome:'Corva Rock',mus:'mar',luz:'mar',cz:-4});m.fundo('musgo');m.area(-19,-22,19,15).area(-4,13,4,20);m.mar(-8,-19,8,-9);m.mar(-60,19.4,60,34.6);agua(m,-90,22.4,90,46,'#1a7fb0',-.5,1);
+ m.cam(ret(-1.2,-6,1.2,21),'terra');m.duro=(x,z)=>Math.abs(x)<1.4&&z>-6.4||Math.hypot(x/8.6,(z+14)/5.4)<1;
+ /* lago da cratera */
+ {const s=new T.Shape;for(let i=0;i<40;i++){const a=i/40*6.283,r=1+Math.sin(a*3)*.06;s[i?'lineTo':'moveTo'](Math.cos(a)*8.4*r,Math.sin(a)*5.2*r)}const q=mesh(new T.ShapeGeometry(s),std({color:'#2a7ac0',roughness:.08,metalness:.15}),0,.05,-14,m.g);q.rotation.x=-PI/2;for(let i=0;i<26;i++){const a=i/26*6.283;if(Math.abs(a-1.57)<.3)continue;mesh(new T.IcosahedronGeometry(.6+.2*(i%3),1),cor(i%2?'#3a3d44':'#4c5058'),Math.cos(a)*9.2,.2,-14+Math.sin(a)*5.9,m.g)}}
+ for(const[x,z,h]of[[-16,-19,3.4],[16,-19.4,3],[-18,-6,2.6],[18,-4,2.8],[-12,12,2],[13,11.6,2.2],[-7,-3,1.6],[9,2,1.8]])rochaM(m,x,z,h,Math.abs(x)|0);
+ m.alta(-17.6,2,-4,9.4,'corva',5);m.alta(4,3.6,17.6,10,'corva',5);m.alta(-17.6,-8,-10.4,-1,'corva',4);m.alta(10.6,-9,17.6,-2,'corva',4);m.onda(-7,-17.4,7,-10.6,'corvaL',5);
+ m.arvs([[-14,13,1,'f'],[14.6,13.2,1,'f'],[-3,18.6,.9,'k'],[3,18.6,.9,'k'],[-17,-13,1,'f'],[17,-13,1,'f'],[-9.6,-22,1,'k'],[9.6,-22,1,'k'],[5,-5,.9,'f'],[-5,-6,.9,'f']]);
+ m.placa(2.4,16.4,'Corva Rock. No harbour, no houses, no shop. Everything here was here first.');m.placa(2.4,-7.6,'The crater. The water is fresh, and deeper than the island is tall.');
+ m.item(-17.4,-20.4,'rebucado',1,1);m.item(17.2,-20.6,'guia3',5);m.item(-16.8,11,'canja',5);m.item(17,-.6,'cafe',3,1);beiraMar(m);
+ m.vai(-40,31.8,40,34.4,'mar6',0,-MAR_L+4,0);m.mata(-34,-46,34,21.4,['f','k','f'],3);m.relva(5200,'#2f6a4a','#7fd08a');m.tempo('brilhos');m.sp=[0,16];m.montes(['#3a4a52','#4a5a60','#30404a'],-48);return m.acaba()};
+GENTE.corva=()=>[{k:'co_t',id:914,n:'Hermit Zacarias',x:-3.4,z:4.6,ry:PI/2,f:()=>fala('Hermit Zacarias','I came here to be alone. Then you came. Then you left. It worked out.'),tr:tr('co_t','Forty years, no visitors. I\'ve had a lot of time to train. And to talk to the rocks. They say hello.',[[140,67],[138,67],[167,67],[59,68],[6,68]],'The rocks are impressed. I can tell.',{ve:4.6,ia:.9,arena:'mar'})}];
+Object.assign(SITIO,{faiola:'Faiola',corva:'Corva Rock'});Object.assign(DITO,{faiola:'The harbour island. White houses, blue flowers, and a wall painted by every boat that ever crossed the ocean.',corva:'A wild rock at the edge of the charts. Nobody lives here except everything else.'});
+Object.assign(NPOS,{faiola:[120,205],corva:[262,170],mar5:[150,220],mar6:[230,195]});Object.assign(MUNDO.VP,{faiola:[0,12],corva:[0,12]});
