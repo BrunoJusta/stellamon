@@ -688,3 +688,101 @@ MAPAS.corva=()=>{const m=new Mapa('corva',{nome:'Corva Rock',mus:'mar',luz:'mar'
 GENTE.corva=()=>[{k:'co_t',id:914,n:'Hermit Zacarias',x:-3.4,z:4.6,ry:PI/2,f:()=>fala('Hermit Zacarias','I came here to be alone. Then you came. Then you left. It worked out.'),tr:tr('co_t','Forty years, no visitors. I\'ve had a lot of time to train. And to talk to the rocks. They say hello.',[[140,67],[138,67],[167,67],[59,68],[6,68]],'The rocks are impressed. I can tell.',{ve:4.6,ia:.9,arena:'mar'})}];
 Object.assign(SITIO,{faiola:'Faiola',corva:'Corva Rock'});Object.assign(DITO,{faiola:'The harbour island. White houses, blue flowers, and a wall painted by every boat that ever crossed the ocean.',corva:'A wild rock at the edge of the charts. Nobody lives here except everything else.'});
 Object.assign(NPOS,{faiola:[120,205],corva:[262,170],mar5:[150,220],mar6:[230,195]});Object.assign(MUNDO.VP,{faiola:[0,12],corva:[0,12]});
+
+/* ===== CINCO ALDEIAS DE PASSAGEM, a meio de cinco rotas (entre o troço 2 e o 3). Sem missão: gente que fala da terra, uma criatura mascote à solta e a estátua dela na praça ===== */
+function aldeia(c){VILAS[c.id]={id:c.id,ult:c.b,rid:c.c};const Zb=TROCOS.find(t=>t.id==c.b),Zc=TROCOS.find(t=>t.id==c.c);Zb.para=[c.id,0,12.4,PI];Zc.de=[c.id,0,-12.4,0];if(c.placaAntes)Zb.placaFim=c.placaAntes;
+ MAPAS[c.id]=()=>{const o=typeof c.o=='function'?c.o():c.o,m=new Mapa(c.id,{nome:c.nome,mus:o.mus,luz:o.luz||'dia',base:c.base});m.fundo(c.chao||(o.fundo||[])[0]||'relva');m.area(-14,-8,14,9).area(-3,-15,3,-7).area(-3,8,3,15);
+  m.cam(ret(-1.3,-17,1.3,17),c.piso||'terra').cam(ret(-12,-.9,12,.9),c.piso||'terra').cam(cir(0,0,3.8),c.piso2||'pedra');m.duro=(x,z)=>Math.abs(x)<1.5||Math.abs(z)<1.1&&Math.abs(x)<12.2||Math.hypot(x,z)<4;if(o.ce)m.ce=o.ce;
+  /* a estátua da mascote, em pedra, no meio da praça */
+  {const g=m.g,P1=cor(c.pedra||'#b9b2a4'),P2=cor('#8f887c');mesh(new T.CylinderGeometry(1.25,1.4,.4,10),P2,0,.2,0,g);mesh(new T.CylinderGeometry(.95,1.05,.7,10),P1,0,.75,0,g);m.roda(0,0,1.45,2);const ME=std({color:c.metal||'#8a9a92',roughness:.5,metalness:.45});
+   pele(c.masc).then(e=>{e.o.traverse(q=>{if(q.isMesh){q.material=ME;q.customDepthMaterial=undefined;q.castShadow=true}});e.o.position.set(0,1.1,0);e.o.scale.multiplyScalar(c.esc||1.7);(m.c||m.g).add(e.o)}).catch(()=>{})}
+  m.placa(2.4,2.6,c.placaE);c.deco(m);
+  m.vai(-3,14.2,3,18,c.b,Zb._sai[0],Zb._sai[1],0);m.vai(-3,-18,3,-14.2,c.c,0,-1.2,PI);
+  m.mata(-30,-32,30,28,...(o.mata||[]));m.relva(...(o.relva||[3000]));m.sp=[0,11];if(o.montes)m.montes(o.montes,-36);return m.acaba()};
+ GENTE[c.id]=()=>[...c.gente.map((g,i)=>pes(c.id+'_p'+i,g[0],g[1],g[2],g[3],g[4],g[5])),{k:c.id+'_m',id:c.masc,n:B[c.masc][0],x:c.mx,z:c.mz,ry:c.mry||0,f:()=>{som.cria(c.masc);return fala('',c.mfala)}}];
+ SITIO[c.id]=c.nome;DITO[c.id]=c.dito;NPOS[c.id]=c.np;MUNDO.VP[c.id]=[0,10]}
+const casasA=(m,L,o)=>L.forEach(([x,z,por,ex])=>m.casa(x,z,{w:3.6,d:3.1,pisos:1,...o,por:por||o.por,...(ex||{})}));
+
+/* Estela: a aldeia do mar e das masseiras, no caminho de Barcela para Ribera */
+aldeia({id:'estela',nome:'Estela',b:'r2b',c:'r2c',base:'r2',o:O_R2,chao:'areia',piso:'terra',np:[640,234],masc:187,esc:1.5,metal:'#7f9a96',mx:6.4,mz:2.6,mry:-1,
+ dito:'A village between the dunes and the sea. They farm in fields dug down into the sand, and they will tell you the whole region was named after them.',
+ placaAntes:'Estela. Mind the wind. It was here first.',placaE:'Sargaruga of Estela. "It came in with the seaweed one winter and has pulled the carts ever since."',
+ mfala:'Sargaruga is chewing seaweed, slowly, with its eyes shut. It smells like low tide. It seems very pleased with everything.',
+ deco(m){casasA(m,[[-9.4,-4.8,'#2f8a5a'],[9.4,-4.8,'#2f6fe0'],[-9.6,5.6,'#2f6fe0'],[-5.2,-5,'#c8452f']],{parede:'#fffdf6',telh:'#c8452f'});
+  /* masseiras: campos cavados na areia, com o valado à volta e as couves em filas */
+  for(const[x,z]of[[8.6,5.4],[11.2,2.4]]){cx(4.4,.5,.5,cor('#e9d6a4'),x,.25,z-1.5,m.g);cx(4.4,.5,.5,cor('#e9d6a4'),x,.25,z+1.5,m.g);cx(.5,.5,3.5,cor('#e9d6a4'),x-2.2,.25,z,m.g);cx(.5,.5,3.5,cor('#e9d6a4'),x+2.2,.25,z,m.g);cx(3.8,.04,2.5,cor('#6a4a30'),x,.03,z,m.g);for(let i=0;i<8;i++)mesh(new T.IcosahedronGeometry(.17,1),cor(i%2?'#4f9a4a':'#6ab85a'),x-1.4+(i%4)*.93,.16,z-.6+Math.floor(i/4)*1.2,m.g);m.bloco(x-2.3,z-1.7,x+2.3,z+1.7)}
+  moinho(m,-11.4,1.6+3.6);
+  /* sargaço a secar em montes baixos */
+  for(const[x,z]of[[4.6,-4.4],[6.2,-5.2],[5.4,-6.2]]){mesh(new T.SphereGeometry(.7,10,6,0,6.3,0,1.57),cor('#4a5a2f',{roughness:1}),x,0,z,m.g).scale.y=.5;m.roda(x,z,.6,.4)}
+  m.arvs([[-13,-7,1,'m'],[13,8,1,'m'],[12.6,-7.2,.9,'t'],[-12.8,8.2,.9,'t'],[3.6,7.4,.9,'k']]);
+  m.placa(2.4,10.6,'Estela. "Stella" is how people from away say it. We let them.');m.placa(9.6,8.2,'Masseiras. Dig down to where the sand is wet, pile what you dug around the edge, and the wind can\'t find your cabbages.');m.item(12.6,-2,'canja',1);m.item(-12.6,-1.6,'guia3',1,1)},
+ gente:[[915,'Farmer',6,5.4,-1.2,'My grandfather dug this field by hand, down to the wet sand. The banks keep the sea wind off. Sweetest cabbages in Stella, and they grow in a hole.'],
+  [914,'Seaweed Gatherer',3.4,-3.6,.6,'After a storm the whole beach turns green. We rake it up, dry it, and dig it into the fields. The sea feeds the land here. It always has.'],
+  [911,'Boy',-4.4,3.4,1,'The region is called Stella because of US. My teacher says nobody knows that for sure. My teacher isn\'t from here.'],
+  [916,'Old Lady',-7.2,-2.6,.8,'On a clear night you can count more stars from our dunes than anywhere on the coast. That\'s the name. Estela. It isn\'t complicated.']]});
+
+/* Pinhela: a aldeia do cais do rio, a meio dos socalcos */
+aldeia({id:'pinhela',nome:'Pinhela',b:'r3b',c:'r3c',base:'r3',o:O_R3,np:[702,268],masc:32,esc:3.4,metal:'#7a6a9a',mx:-5.6,mz:2.8,mry:1,
+ dito:'A river village at the foot of the terraces. The station wall is covered in blue tiles that tell the story of the harvest, one picture per week.',
+ placaAntes:'Pinhela. The train stops here whether you want it to or not.',placaE:'Buva of Pinhela. "The first bunch of every harvest is left here. It is always gone by morning."',
+ mfala:'Buva is rolling down the street, very slowly, on purpose. It leaves a faint purple line behind it.',
+ deco(m){casasA(m,[[9.4,-4.8,'#7a2f4a'],[-9.6,5.6,'#2f5fb0'],[9.4,5.6,'#7a2f4a']],{parede:'#fbf3e2',telh:'#b5552c'});
+  /* a estação: fachada toda em azulejo */
+  m.casa(-8.6,-4.8,{w:6.2,d:3.2,pisos:1,az:1,por:'#2f5fb0',telh:'#8a4a34'});cx(7,.12,1.2,cor('#cfc6b2'),-8.6,.06,-2.4,m.g);
+  /* cestos de uvas e pipas */
+  for(const[x,z]of[[4.6,-4.2],[5.6,-4.6]]){const p=mesh(new T.CylinderGeometry(.5,.5,1.1,12),cor('#7a5236'),x,.5,z,m.g);p.rotation.z=PI/2;m.roda(x,z,.6,.6)}
+  for(const[x,z]of[[-4.4,5.2],[-3.6,5.8]]){mesh(new T.CylinderGeometry(.42,.34,.4,10),cor('#b98a4a'),x,.2,z,m.g);for(let i=0;i<5;i++)mesh(new T.IcosahedronGeometry(.13,1),cor('#5a2f7a'),x+Math.cos(i*1.3)*.2,.44,z+Math.sin(i*1.3)*.2,m.g)}
+  m.arvs([[-13,-7,1,3],[13,8,1,3],[12.6,-7.2,1,2],[-12.8,8.2,1,3],[4.2,7.6,.9,2]]);
+  m.placa(2.4,10.6,'Pinhela. One river, one station, one bridge. The wine does the rest.');m.placa(-4.6,-2.4,'Pinhela Station. Twenty-four tile panels: the pruning, the picking, the treading, the boats.');m.item(12.6,2,'canja',1);m.item(-12.6,-1.6,'cafe',1,1)},
+ gente:[[914,'Station Master',-5.4,-2.2,.4,'Every panel on that wall is a week of the harvest. People miss their train reading them. I\'ve stopped apologizing.'],
+  [915,'Grape Treader',6.6,-2.6,-.8,'We tread the grapes to an accordion. When the songs went quiet, we trod in silence for a week. The wine came out sad. You can taste it.'],
+  [911,'Girl',3.6,4,-1.2,'The boats used to carry the barrels down to Ribera. Now they carry tourists. The tourists are louder than the barrels.'],
+  [916,'Old Man',-7,3.4,1,'Up there, every wall was built by hand, stone on stone, no mortar. Count the terraces. Then thank somebody.']]});
+
+/* Piodela: a aldeia de xisto na encosta, a caminho de Mondela */
+aldeia({id:'piodela',nome:'Piodela',b:'r6b',c:'r6c',base:'r6',o:O_R6,piso:'pedra',np:[706,432],masc:83,esc:3,metal:'#6a7078',pedra:'#6a6460',mx:5.8,mz:-2.6,mry:-1.4,
+ dito:'A village of dark stone folded into the hillside. Every door and window is painted the same blue, because the only shop only ever stocked one colour.',
+ placaAntes:'Piodela. If you can\'t see it, you\'re looking straight at it.',placaE:'Ameep of Piodela. "The flock goes up in spring and comes down in autumn. The village counts the year by it."',
+ mfala:'Ameep looks at you, looks at the statue, and looks at you again. It would like you to notice the resemblance.',
+ deco(m){casasA(m,[[-9.4,-4.8],[9.4,-4.8],[-9.6,5.6],[9.4,5.6],[-5.2,-5]],{parede:'#5c5650',por:'#2f6fe0',telh:'#3a3a42',flor:0});
+  for(const[x,z,w]of[[-7,2.2,8],[7.4,2.2,8],[-7,-1.8,6]])cx(w,.5,.4,cor('#4a4540'),x,.25,z+(z>0?.2:-.2)+(z>0?1.6:-.6),m.g);
+  mesh(new T.CylinderGeometry(.6,.7,.6,12),cor('#4a4540'),4.4,.3,4.6,m.g);m.roda(4.4,4.6,.7,.6);
+  m.arvs([[-13,-7,1,'p'],[13,8,1,'p'],[12.6,-7.2,1,'p'],[-12.8,8.2,1,'k'],[3.8,7.6,.9,'f']]);
+  m.placa(2.4,10.6,'Piodela. Stone walls, stone roofs, stone streets. The doors are blue.');m.item(12.6,2,'canja',1);m.item(-12.6,1.6,'guia3',1,1)},
+ gente:[[914,'Slater',-5.6,-2.6,.5,'Walls, roofs, steps, the bench you\'ll sit on. All the same stone, split by hand. From across the valley you can\'t see the village at all. That was the idea.'],
+  [915,'Shopkeeper',6.4,3.6,-1,'My great-grandfather ordered blue paint once. It was all they sent. Nobody has asked for another colour since. I wouldn\'t know where to get one.'],
+  [911,'Shepherd Boy',-4.2,3.6,1.2,'The Ameep go up the mountain when the snow melts. I go with them. They know the way better than I do, but I carry the lunch.'],
+  [916,'Old Lady',7.6,-2.4,-.6,'When the lights go on at night, the whole hillside looks like someone spilled stars down it. People drive two hours to look. We just live here.']]});
+
+/* Mertela: a aldeia branca da planície, com ninhos nas chaminés */
+aldeia({id:'mertela',nome:'Mertela',b:'r10b',c:'r10c',base:'r10',o:O_R10,piso:'pedra',np:[652,724],masc:49,esc:1.9,metal:'#8a8f98',mx:-6,mz:-2.8,mry:.8,
+ dito:'A white village in the plains, with a blue stripe round every house and a nest on every chimney.',
+ placaAntes:'Mertela. Shade is on the left side of the street until noon. Then it moves.',placaE:'Storker of Mertela. "A nest on the chimney means the house will stand another year. No nest, no promises."',
+ mfala:'Storker stands on one leg and watches the road. It has been doing this since before you arrived, and it will be doing it after you leave.',
+ deco(m){const L=[[-9.4,-4.8],[9.4,-4.8],[-9.6,5.6],[9.4,5.6]];casasA(m,L,{parede:'#ffffff',por:'#2f6fe0',telh:'#c8452f'});
+  for(const[x,z]of L){cx(3.66,.42,.05,cor('#2f6fe0'),x,.24,z+1.58,m.g);cx(.5,1.5,.5,cor('#ffffff'),x+1,3.4,z,m.g);mesh(new T.CylinderGeometry(.62,.4,.3,10),cor('#8a6a40',{roughness:1}),x+1,4.3,z,m.g)}
+  mesh(new T.CylinderGeometry(.8,.9,.8,16),cor('#fffaf0'),-4.6,.4,4.6,m.g);m.roda(-4.6,4.6,.95,1);
+  m.arvs([[-13,-7,1,'s'],[13,8,1,'s'],[12.6,-7.2,1,'e'],[-12.8,8.2,1,'s'],[4,7.6,.9,'e']]);
+  m.placa(2.4,10.6,'Mertela. White against the heat, blue against the flies. That is what they say about the stripe.');m.item(12.6,2,'canja',2);m.item(-12.6,1.6,'cafe',1,1)},
+ gente:[[915,'Whitewasher',-6.4,3.6,.9,'Every spring we paint every wall, lime and a brush on a long pole. White keeps the house cool. The blue stripe keeps the bad luck at ankle height.'],
+  [914,'Old Man',6.6,-2.6,-.8,'Same pair on my chimney for eleven years. They leave in autumn and come back to the day. I have never lit a fire in that hearth, and I never will.'],
+  [911,'Girl',4,3.6,-1.2,'They clack their beaks instead of singing. When the songs went, they didn\'t even notice. Clack, clack, clack. It was kind of nice.'],
+  [916,'Baker',-6.8,-2.4,.6,'Bread here is made to last a week. On day five you put it in soup. On day seven it IS the soup.']]});
+
+/* Luzia: a aldeia dos potes de barro, na estrada do sal */
+aldeia({id:'luzia',nome:'Luzia',b:'r11b',c:'r11c',base:'r11',o:O_R11,chao:'areia',piso:'calc',np:[716,892],masc:171,esc:3.4,metal:'#9a7a8a',mx:5.6,mz:2.8,mry:-1,
+ dito:'A fishing village on the lagoon. They catch with clay pots on a rope, and every chimney in the street is carved like lace.',
+ placaAntes:'Luzia. Clay pots on the left are drying. Clay pots on the right are occupied.',placaE:'Polvinho of Luzia. "Leave it an empty pot and it will move in by morning. That is the whole trick, and we are not ashamed of it."',
+ mfala:'Polvinho is sitting in a clay pot that is slightly too small for it. It has decorated the rim with shells. It will not be coming out.',
+ deco(m){const L=[[-9.4,-4.8,'#2f6fe0'],[9.4,-4.8,'#f2b61e'],[-9.6,5.6,'#2f9a5a'],[9.4,5.6,'#2f6fe0']];casasA(m,L,{parede:'#ffffff',telh:'#e8e2d6'});
+  /* chaminés rendilhadas */
+  for(const[x,z]of L){cx(.5,1.1,.5,cor('#ffffff'),x-1,3.2,z,m.g);for(let i=0;i<3;i++)cx(.56-i*.12,.18,.56-i*.12,cor(i%2?'#e8e2d6':'#ffffff'),x-1,3.85+i*.18,z,m.g);mesh(new T.ConeGeometry(.2,.3,6),cor('#ffffff'),x-1,4.5,z,m.g)}
+  /* potes de barro empilhados */
+  for(const[x,z,n]of[[4.4,-4.4,6],[-4.6,5,5],[6,5.6,4]]){for(let i=0;i<n;i++){const p=mesh(new T.SphereGeometry(.26,10,8),cor('#c8683a',{roughness:.9}),x+(i%3)*.5-(i>2?.25:0),.24+(i>2?.42:0),z+(i%2)*.1,m.g);p.scale.y=1.15}m.roda(x+.5,z,.9,.6)}
+  cx(2.4,.3,.9,cor('#2f6fe0'),-5.6,.15,-4.4,m.g);cx(2.3,.08,.8,cor('#ffffff'),-5.6,.32,-4.4,m.g);m.roda(-5.6,-4.4,1.2,.5);
+  m.arvs([[-13,-7,1,'m'],[13,8,1,'m'],[12.6,-7.2,.9,'t'],[-12.8,8.2,1,'m'],[3.8,7.6,.9,'k']]);
+  m.placa(2.4,10.6,'Luzia. Population: four hundred people and a number of Polvinho we have agreed not to count.');m.item(12.6,2,'canja',2);m.item(-12.6,1.6,'guia3',2,1)},
+ gente:[[914,'Pot Fisher',3.4,-3.4,-.5,'Two hundred pots on one rope. No bait, no hook. You sink them in the evening and they move in overnight, happy as anything. We take a few and thank the rest.'],
+  [915,'Chimney Carver',-6.4,3.2,.9,'A plain chimney means you were in a hurry. A lace one means you had a good year. Mine took nine days. I had a very good year.'],
+  [911,'Boy',4.4,4,-1.2,'One of them stole my sandal and took it into a pot. I can see it in there. It\'s wearing it like a hat.'],
+  [916,'Old Fisherman',-6.6,-2.2,.6,'When the tide goes out, the lagoon is a mile of mud and the boats lie down for a nap. So do we. You plan your day around the water here, not the clock.']]});
