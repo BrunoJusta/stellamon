@@ -44,8 +44,23 @@ function estudanteF(o){const K=16000,P0=un(o.p,Int16Array),N0=un(o.n,Int8Array),
  /* roda cada totó para trás da cabeça: o de um lado fica em cima, o do outro continua-o para baixo */
  for(let i=0;i<P.length/3;i++){const l=mv[i];if(!l)continue;const x=P[i*3],y=P[i*3+1],z=P[i*3+2],nx=N[i*3],nz=N[i*3+2];if(l==1){const xl=x-.165;P[i*3]=z*.8;P[i*3+2]=-.175-xl*.95;P[i*3+1]=y-.05;N[i*3]=nz;N[i*3+2]=-nx}else{const xl=-(x+.165);P[i*3]=-z*.62;P[i*3+2]=-.2-xl*.75;P[i*3+1]=y-.31;N[i*3]=-nz;N[i*3+2]=nx}C[i*3]=40;C[i*3+1]=32;C[i*3+2]=24}
  /* capa: um pano preto pelas costas, dos ombros até abaixo do joelho, a abrir para baixo */
- {const R=7,Q=11,pr=[26,26,34],id=[];for(let r=0;r<R;r++){const y=1.14-r*(.74/(R-1)),rad=.185+r*.021;for(let q=0;q<Q;q++){const a=(18+q*(144/(Q-1)))*Math.PI/180,x=Math.cos(a)*rad*1.12,z=-.03-Math.sin(a)*rad*.92;id.push(novo([x,y,z],[Math.round(Math.cos(a)*100),10,Math.round(-Math.sin(a)*100)],pr,[0,0,0,0],[M[0],M[1],M[2],255]))}}
-  for(let r=0;r<R-1;r++)for(let q=0;q<Q-1;q++){const a=id[r*Q+q],b=id[r*Q+q+1],c=id[(r+1)*Q+q],d=id[(r+1)*Q+q+1];I.push(a,b,c,b,d,c,a,c,b,b,c,d)}}
+ {const R=13,Q=17,pr=[26,26,34],id=[],id2=[];for(let r=0;r<R;r++){const y=1.15-r*(1.09/(R-1)),k=Math.min(1,(1.15-y)/.17),rad=.17+k*.175+r*.008;for(let q=0;q<Q;q++){const a=(-28+q*(236/(Q-1)))*Math.PI/180,x=Math.cos(a)*rad*1.06,z=-.02-Math.sin(a)*rad*.9;id.push(novo([x,y,z],[Math.round(Math.cos(a)*100),10,Math.round(-Math.sin(a)*100)],pr,[0,0,0,0],[M[0],M[1],M[2],255]));id2.push(novo([x,y,z],[Math.round(-Math.cos(a)*100),-10,Math.round(Math.sin(a)*100)],[20,20,26],[0,0,0,0],[M[0],M[1],M[2],255]))}}
+  for(let r=0;r<R-1;r++)for(let q=0;q<Q-1;q++){const a=id[r*Q+q],b=id[r*Q+q+1],c=id[(r+1)*Q+q],d=id[(r+1)*Q+q+1],a2=id2[r*Q+q],b2=id2[r*Q+q+1],c2=id2[(r+1)*Q+q],d2=id2[(r+1)*Q+q+1];I.push(a2,b2,c2,b2,d2,c2,a,c,b,b,c,d)}} /* traje académico: casaco preto de manga comprida, camisa branca e gravata, saia pelo joelho, meias pretas */
+ {const set=(i,c)=>{C[i*3]=c[0];C[i*3+1]=c[1];C[i*3+2]=c[2]},n1=C0.length/3,br=i=>C[i*3]>215&&C[i*3+1]>215&&C[i*3+2]>190;
+  for(let i=0;i<n1;i++){if(mv[i])continue;const x=Math.abs(P[i*3]),y=P[i*3+1],z=P[i*3+2];
+   if(pele(i)&&x>.2&&x<.325&&y>.63&&y<1.02){set(i,[30,30,36]);continue}
+   if(br(i)){if(y<.52)set(i,y>.4?[26,26,32]:[46,42,50]);continue}
+   if(ama(i)||(C[i*3]>170&&C[i*3+1]>120&&C[i*3+2]<140&&!pele(i))){const v=(y-.94)*.5;
+    if(z>.02&&y>.94&&y<1.13&&x<v){set(i,x<.024?[22,22,26]:[246,246,246])}
+    else if(z>.02&&y>.9&&y<1.13&&x<v+.045)set(i,[58,58,66]);
+    else set(i,y<.64?[26,26,32]:[36,36,44])}}
+  /* gravata e botões por cima, para se lerem mesmo com poucos vértices */
+  const fz=(yb,xb=0)=>{let m=-9;for(let i=0;i<n1;i++)if(Math.abs(P[i*3]-xb)<.035&&Math.abs(P[i*3+1]-yb)<.03)m=Math.max(m,P[i*3+2]);return m};
+  const bola=(cx,cy,cz,rx,ry,rz,c)=>{const U=8,V=5,b=P.length/3;for(let v=0;v<=V;v++){const t=v/V*Math.PI;for(let u=0;u<=U;u++){const f=u/U*2*Math.PI,x=Math.cos(f)*Math.sin(t),y=Math.cos(t),z=Math.sin(f)*Math.sin(t);novo([cx+x*rx,cy+y*ry,cz+z*rz],[Math.round(x*120),Math.round(y*120),Math.round(z*120)],c,[0,0,0,0],[M[0],M[1],M[2],255])}}for(let v=0;v<V;v++)for(let u=0;u<U;u++){const a=b+v*(U+1)+u,d=a+U+1;I.push(a,a+1,d,a+1,d+1,d)}};
+  bola(0,1.075,fz(1.075)+.004,.05,.03,.014,[246,246,246]);bola(0,1.0,fz(1.0)+.002,.07,.075,.012,[246,246,246]);
+  bola(0,1.07,fz(1.07)+.012,.022,.02,.014,[22,22,26]);bola(0,.995,fz(1.0)+.01,.02,.075,.012,[22,22,26]);
+  for(const s of[-1,1])bola(s*.066,1.0,fz(1.0)+.008,.022,.085,.012,[58,58,66]);
+  for(const yb of[.86,.78,.7])bola(0,yb,fz(yb)+.002,.014,.014,.01,[70,70,78])}
  return{p:Int16Array.from(P,v=>Math.round(v*K)),n:Int8Array.from(N),c:Uint8Array.from(C),m:Uint8Array.from(M),w:Uint8Array.from(W),i:Uint16Array.from(I)}}
 const VARG={};{const hx=c=>'#'+c.map(v=>v.toString(16).padStart(2,'0')).join(''),D=[110,72,50],Mm=[150,98,66],L=[236,190,156],SK={908:[240,200,168],911:[224,168,128],912:[192,128,88],913:[232,176,136],914:[192,128,88],915:[232,192,152],916:[208,152,120]},
  nova=(id,base,tom,extra=[],esc,fn)=>{VARG[id]=[base,[...(tom?[[...SK[base],...tom]]:[]),...extra],esc??(base==911||base==912?.78:1),fn];ROSTO[id]={...ROSTO[base],...(tom?{pele:hx(tom)}:{})};RIG[id]=RIG[base]};
