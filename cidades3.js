@@ -201,8 +201,15 @@ function estilo(id,tipo,O={}){const d=TROCOS.find(t=>t.id==id);if(!d)return;cons
     m.cam(cir(ix,iz,2.6),areia);m.area(ix,iz,2.3);const bx0=s>0?x+rx-.4:ix+1.8,bx1=s>0?ix-1.8:x-rx+.4;m.area(bx0,iz-1.1,bx1,iz+1.1);ponteM(m,bx0,iz-1.1,bx1,iz+1.1,.16);m.arvs([[ix+.9,iz-1,1,'m']]);m.item(ix-.6,iz+.6,j?'canja':'guia3',2,1);m.mar(x0,z0,x1,z1)})}
   if(G){/* paredes de rocha: estalagmites altas a toda a volta e cristais nos cantos */
    const cr=O.rocha||['#6f6a66','#7c756e','#5f5b58'];let k=0;const b=[Math.min(...W.map(a=>a[0]))-3,Math.min(...W.map(a=>a[1]))-3,Math.max(...W.map(a=>a[2]))+3,Math.max(...W.map(a=>a[3]))+3];
-   for(let x=b[0];x<=b[2];x+=1.55)for(let z=b[1];z<=b[3];z+=1.55){const px=x+(R()-.5)*.7,pz=z+(R()-.5)*.7,dd=m.dist(px,pz);if(dd<.55||dd>4.4)continue;if(m.portas.some(p=>p.x0!=null&&px>p.x0-1&&px<p.x1+1&&pz>p.z0-1&&pz<p.z1+1))continue;menir(m,px,pz,(dd<1.9?2.2:3.4)+R()*1.8,cr[k++%cr.length])}
-   for(const[x,z]of salas)if(R()<.7){const sx=R()<.5?-1:1;m.arvs([[x+sx*(rx-1),z-(rz-1),1+R()*.4,O.cristal||'k']])}}
+   for(let x=b[0];x<=b[2];x+=1.55)for(let z=b[1];z<=b[3];z+=1.55){const px=x+(R()-.5)*.7,pz=z+(R()-.5)*.7,dd=m.dist(px,pz);if(dd<.55||dd>4.4)continue;/* as duas bocas da gruta ficam abertas, sem rochas à frente */if((Math.abs(px)<hw+.5&&pz>5.4)||(Math.abs(px-fim[0])<hw+.5&&pz<fim[1]-5.4))continue;menir(m,px,pz,(dd<1.9?2.2:3.4)+R()*1.8,cr[k++%cr.length])}
+   for(const[x,z]of salas)if(R()<.7){const sx=R()<.5?-1:1;m.arvs([[x+sx*(rx-1),z-(rz-1),1+R()*.4,O.cristal||'k']])}
+   /* bocas da gruta: o chão continua para fora e vê-se a claridade do dia ao fundo */
+   const luzB=O.luz=='grutaF'?'#eaf6ff':'#fff0cf';
+   for(const[bx,bz,sg]of[[0,6,1],[fim[0],fim[1]-6,-1]]){m.cam(ret(bx-hw+.5,Math.min(bz,bz+sg*7),bx+hw-.5,Math.max(bz,bz+sg*7)),piso);
+    const g1=new T.Mesh(new T.PlaneGeometry(hw*2+1.6,6.5),new T.MeshBasicMaterial({color:luzB,transparent:true,opacity:.92,fog:false,side:T.DoubleSide}));g1.position.set(bx,3.1,bz+sg*5.6);g1.userData.vivo=1;m.g.add(g1);
+    const cv=document.createElement('canvas');cv.width=cv.height=64;const c2=cv.getContext('2d'),gr=c2.createRadialGradient(32,32,2,32,32,32);gr.addColorStop(0,'rgba(255,255,255,.75)');gr.addColorStop(1,'rgba(255,255,255,0)');c2.fillStyle=gr;c2.fillRect(0,0,64,64);
+    const g2=new T.Mesh(new T.PlaneGeometry(hw*2+3,9),new T.MeshBasicMaterial({map:new T.CanvasTexture(cv),color:luzB,transparent:true,depthWrite:false,fog:false}));g2.rotation.x=-PI/2;g2.position.set(bx,.07,bz+sg*2.2);g2.userData.vivo=1;m.g.add(g2);
+    for(const sx of[-1,1])menir(m,bx+sx*(hw+1.1),bz+sg*4.6,4.6,cr[0])}}
   /* árvores junto às margens (não nas grutas) */
   if(!G){const K=o.arv||[0,1],L=[];for(const[x,z]of salas)for(const[sx,sz]of[[-1,-1],[1,-1],[-1,1],[1,1]])if(R()<.6){const tx=x+sx*(rx-1.1),tz=z+sz*(rz-1.1);if(!naPerna(tx,tz,.8)&&!m.erva.some(e=>tx>e.x0-.7&&tx<e.x1+.7&&tz>e.z0-.7&&tz<e.z1+.7))L.push([tx,tz,.9+R()*.3,K[Math.floor(R()*K.length)]])}m.arvs(L)}
   O.extra?.(m,{P,salas,hw,rx,rz,R,naPerna,fim,erva,d});
