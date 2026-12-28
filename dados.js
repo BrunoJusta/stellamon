@@ -308,7 +308,9 @@ const B={
 191:['Papavolt',['Electric','Flying'],[45,52,40,50,42,70],170,56,'careta','fanfarra'],
 192:['Trovafigo',['Electric','Flying'],[78,104,70,88,72,112],60,172,'careta','fanfarra'],
 193:['Altifada',['Fairy','Electric'],[72,48,66,98,88,84],75,158,'careta','fanfarra'],
-194:['Almave',['Ghost','Flying'],[76,62,70,104,90,98],45,200,'careta','fanfarra']};
+194:['Almave',['Ghost','Flying'],[76,62,70,104,90,98],45,200,'careta','fanfarra'],
+195:['Inesvéu',['Ghost','Fairy'],[85,55,80,115,110,85],30,230,'careta','calma'],
+196:['Pedrocru',['Rock','Dark'],[90,120,105,60,80,75],30,230,'rosnadela','couraca']};
 const LIN=[[1,2,3],[4,5,6],[7,8,9],[10,11,12],[13,14,15],[16,17,18],[19,20],[21,22],[23,24],[26,27],[28,29],[30,31],[32,33],[34,35],[36,37],[38,39],[38,40],[41,42],[43,44],[45,46],[47,48],[47,49],[50,51],[52,53],[54,55],[56,57],[58,59],[61,62],[64,65],[68,69],[70,71],[72,73],[74,75],[76,77,78],[79,80],[81,82],[83,84],[85,86,87],[88,89],[88,90],[93,94],[96,97],[98,99],[100,101],[102,103],[104,105],[106,107,108],[109,110],[111,112],[113,114],[115,116],[117,118],[119,120,121],[122,123],[127,128],[129,130],[137,138],[139,140],[141,142],[143,144,145],[152,153],[154,155],[156,157],[158,159],[173,174],[178,179],[180,181],[182,183],[184,185],[188,189],[191,192]],EVO={},EVO2={},FASE={};
 LIN.forEach(l=>l.forEach((n,i)=>{FASE[n]=i;if(l[i+1])(EVO[n]?EVO2:EVO)[n]=[l[i+1],l.length==3?(l[0]==10?[8,14]:l[0]==16?[14,30]:l[0]==119?[15,30]:l[0]==13?[9,15]:l[0]==143?[28,46]:[16,34])[i]:18+(n%5)]}));
 const aprende=n=>{const b=B[n],fs=b[2][1]>=b[2][3]?1:2,o=[];for(const t of b[1])for(const l of AP[t])o.push([l[0],l[fs]]);if(!b[1].includes('Normal'))o.push([1,'encontrao']);o.push([3,b[5]],[10,b[6]]);const v={};return o.sort((a,c)=>a[0]-c[0]).filter(q=>!v[q[1]]&&(v[q[1]]=1))};
@@ -353,7 +355,7 @@ const xpN=l=>Math.round(.82*l**3);
 const conta=(m)=>{const b=B[m.n][2],i=m.iv,f=(q,k)=>Math.floor((2*b[k]+i[k])*m.l/100),n=(s,v)=>Math.floor(v*(m.na?.[0]==s?1.1:m.na?.[1]==s?.9:1));return{hp:f(0,0)+m.l+10,at:n('at',f(0,1)+5),de:n('de',f(0,2)+5),sa:n('sa',f(0,3)+5),sd:n('sd',f(0,4)+5),ve:n('ve',f(0,5)+5)}};
 /* género: 'm' ou 'f', metade para cada lado. as seis lendas não têm. Louratag, Oriiduck e Woofin têm forma própria de fêmea, no desenho e no modelo.
    NOM dá a alcunha ou o nome da espécie. SV junta shiny (bit 1) e forma de fêmea (bit 2) num só número, que é o que os desenhos e os modelos recebem */
-const SEMSX=new Set([146,147,148,149,150,151]),FEMF={15:1,22:1,87:1},sexoDe=n=>SEMSX.has(n)?null:Math.random()<.5?'m':'f',
+const SEMSX=new Set([146,147,148,149,150,151]),FEMF={15:1,22:1,87:1},SXFIXO={195:'f',196:'m'},sexoDe=n=>SEMSX.has(n)?null:SXFIXO[n]||(Math.random()<.5?'m':'f'),
  NOM=m=>m.ap||B[m.n][0],SV=(m,n)=>m?((m.s?1:0)|(m.sx=='f'&&FEMF[n??m.n]?2:0)):0,
  SXI=(m,st='')=>m&&m.sx?`<span role="img" aria-label="${m.sx=='f'?'female':'male'}" style="display:inline-grid;place-items:center;width:.86em;height:.86em;border-radius:50%;background:#fff;vertical-align:-.08em;margin-left:.3em;flex:none;${st}"><svg aria-hidden="true" width="72%" height="72%" viewBox="0 0 256 256" fill="${m.sx=='f'?'#e0457a':'#2f7fe0'}">${IC[m.sx=='f'?'gender-female':'gender-male']}</svg></span>`:'',
  SEG=(m,st='')=>m&&m.seg&&IT[m.seg]?`<span role="img" aria-label="holding ${IT[m.seg][0]}" style="display:inline-block;width:1em;height:1em;vertical-align:-.14em;margin-left:.3em;flex:none;${st}">${ph(IT[m.seg][1],'100%','#fff','width:100%;height:100%')}</span>`:'',
