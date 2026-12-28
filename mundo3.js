@@ -205,7 +205,7 @@ troco({id:'r9c',base:'r9',nome:'Windmill Road',sub:"The King's Highway",tab:'r9'
  gente:[{id:915,nome:'Law Student Ricardina',antes:"Article nine of the road code says travelers must yield to faster travelers. I'm faster. I move that we battle.",fim:'Motion denied. By you. Rudely.',depois:"I'm appealing this. To whom, I don't know yet.",n:3},
   {id:916,nome:'Tram Driver Hermínia',antes:"Thirty years on the twenty-eight line. Brakes, bell, hill, repeat. On my day off I want something that doesn't run on rails.",fim:"That didn't run on rails. That ran me over.",depois:'Sit on the left side going up. Better view. Worse company.',n:3},
   {id:911,nome:'Messenger Dário',antes:"I have a letter for the capital, and it's urgent. It's been urgent for three days. One battle won't make it worse.",fim:'It made it worse.',depois:'If anyone asks, the road was flooded. All three days.',n:3}]});
-ligaRota('r9','tagira',['r9b','r9c'],[47.6,17.4,-PI/2],[-26.4,6,PI/2]);
+ligaRota('r9','tagira',['r9b','r9c'],[47.6,17.4,-PI/2],[-55.4,6,PI/2]);
 
 /* ---------- Golden Plains ---------- */
 const O_R10=()=>{const Q=cala();return{mus:Q?'gruta':'almenda',luz:Q?'nevao':'seco',fundo:[Q?'cinza':'ouro'],arv:Q?['q','k']:['s','e','k'],mata:[Q?['q','q','k']:['s','s','s','e'],3.4],relva:[3800,Q?'#5a524a':'#b8902e',Q?'#8a7a68':'#f0d878'],montes:Q?['#6a6460','#5a5450','#7a7068']:['#d8b860','#c8a650','#e6cc7a']}};

@@ -67,7 +67,7 @@ const aguaV2=(cor1,tipo,sh,prof,rt,rb)=>{const base=new T.Color(cor1),raso=base.
   s.vertexShader='varying vec2 vW;\n'+s.vertexShader.replace('#include <begin_vertex>','#include <begin_vertex>\nvW=(modelMatrix*vec4(position,1.)).xz;');
   s.fragmentShader='varying vec2 vW;uniform float uTm,uTipo,uProf;uniform vec4 uSh,uRb;uniform vec3 uRaso,uFundo;uniform sampler2D uRt;\n'+s.fragmentShader.replace('#include <color_fragment>',`#include <color_fragment>
  vec2 p=vW;float t=uTm;float d;
- if(uTipo>.5){vec2 q=(p-uSh.xy)/uSh.zw;float r=pow(pow(abs(q.x),4.)+pow(abs(q.y),4.),.25);d=(1.-r)*min(uSh.z,uSh.w);}else d=min(p.y-uSh.x,uSh.y-p.y);
+ if(uTipo>.5){vec2 q=(p-uSh.xy)/uSh.zw;float r=pow(pow(abs(q.x),4.)+pow(abs(q.y),4.),.25);d=(1.-r)*min(uSh.z,uSh.w);}else d=min(p.y-uSh.x-uSh.z*(.5+.3*sin(p.x*.43+uSh.x*1.3)+.2*sin(p.x*1.07+uSh.x*2.1)),uSh.y-uSh.w*(.5+.3*sin(p.x*.43+uSh.y*1.3)+.2*sin(p.x*1.07+uSh.y*2.1))-p.y);
  d+=(v2n(p*1.3+vec2(t*.2,0.))-.5)*.22*(uProf/2.4);
  vec2 w=p+vec2(v2n(p*.7+t*.11),v2n(p*.7+31.-t*.09))*1.1;
  vec2 g=floor(w*.85),fr=fract(w*.85);float f1=9.,f2=9.;
@@ -129,7 +129,7 @@ function prepara(){if(typeof MAPA=='undefined'||!MAPA)return;const N=typeof J!='
  MAPA.c.updateMatrixWorld(true);MAPA.c.traverse(o=>{if(!o.isMesh)return;const ms=Array.isArray(o.material)?o.material:[o.material];
   ms.forEach((m,i)=>{if(!m?.isMeshStandardMaterial)return;
    if(Object.hasOwn(m,'customProgramCacheKey')&&m.customProgramCacheKey()=='agua'){bx.setFromObject(o);const c=bx.getCenter(new T.Vector3),z=bx.getSize(new T.Vector3);const ch=o.geometry.type=='ShapeGeometry';
-    const [rt,rb]=ch?[null,null]:obst(o,bx);const n=aguaV2(m.color,ch?1:0,ch?new T.Vector4(c.x,c.z,z.x/2*.97,z.z/2*.97):new T.Vector4(bx.min.z,bx.max.z,0,0),ch?.8:2.4,rt,rb);if(Array.isArray(o.material))o.material[i]=n;else o.material=n;return}
+    const [rt,rb]=ch?[null,null]:obst(o,bx);const n=aguaV2(m.color,ch?1:0,ch?new T.Vector4(c.x,c.z,z.x/2*.97,z.z/2*.97):new T.Vector4(bx.min.z,bx.max.z,o.userData.marg||0,o.userData.marg||0),ch?.8:2.4,rt,rb);if(Array.isArray(o.material))o.material[i]=n;else o.material=n;return}
    if(Object.hasOwn(m,'customProgramCacheKey')&&m.customProgramCacheKey()=='agua2')return;
    if(o.isInstancedMesh&&m.vertexColors&&m.side==T.DoubleSide){def(m,'V2_CHAO');if(!o.geometry.attributes.aL)def(m,'V2_ERVA')}
    else if(m.map&&m.roughness>=.92&&!m.vertexColors)def(m,'V2_CHAO');
