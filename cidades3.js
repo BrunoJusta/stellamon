@@ -826,3 +826,45 @@ casaDe('pinhela',9.4,-4.8,'casaPi','Treader\'s House','dourin','#7a2f4a','A pair
 casaDe('piodela',-9.4,-4.8,'casaPd','Slater\'s House','caminho','#2f6fe0','The walls are stone, the floor is stone, the shelf is stone. The cushion is also quite firm.',916,'Slater\'s Mother','Cool in summer, warm in winter, and it will still be standing when your grandchildren have grandchildren. You don\'t get that from brick.',3.1);
 casaDe('mertela',9.4,-4.8,'casaMe','Whitewasher\'s House','almenda','#2f6fe0','A bucket of lime and a brush on a pole twice as tall as the door. It has to be carried in sideways.',914,'Whitewasher\'s Husband','You know it\'s spring when your wife is on the roof with a brush and the whole street smells of lime. I hold the ladder. It\'s a good marriage.',3.1);
 casaDe('luzia',-9.4,-4.8,'casaLu','Pot Fisher\'s House','algaria','#2f6fe0','A clay pot on the kitchen table with a note: "Occupied. Do not move. He knows where we live."',913,'Pot Fisher\'s Wife','One moved into the flour jar last winter. We bought a new flour jar. It seemed rude to argue.',3.1);
+
+/* ===== TRASMONTE: o Cabeçouro que perdeu a máscara =====
+   Depois do ginásio. Um Cabeçouro shiny sem máscara esconde a cara na vila; a máscara está meio enterrada na neve do Snow Pass.
+   Devolvida a máscara, ele junta-se à equipa. Passos: f.cab 0 (por começar) 1 (procurar) 2 (máscara na mão) 3 (feito) */
+function cabecouroNu(o){const K=16000,P0=un(o.p,Int16Array),N0=un(o.n,Int8Array),C0=un(o.c,Uint8Array),M0=un(o.m,Uint8Array),W0=un(o.w,Uint8Array),I0=un(o.i,Uint16Array);
+ const P=Array.from(P0,v=>v/K),N=Array.from(N0),C=Array.from(C0),M=Array.from(M0),W=Array.from(W0),I=[],sh=EXTRA.s[190],mt=[M[0],M[1],M[2],255];
+ /* o corpo fica, já nas cores shiny; a máscara, os cornos e a coleira saem */
+ for(let i=0;i<C.length/3;i++){let m=1e9,j=0;for(let k=0;k<sh.length;k++){const c=sh[k],d=(c[0]-C[i*3])**2+(c[1]-C[i*3+1])**2+(c[2]-C[i*3+2])**2;if(d<m){m=d;j=k}}const c=sh[j];for(let k=0;k<3;k++)C[i*3+k]=cl(c[3+k]+(C[i*3+k]-c[k])*.8,0,255)}
+ for(let t=0;t<I0.length;t+=3){const a=I0[t],b=I0[t+1],c=I0[t+2];if(Math.max(P[a*3+1],P[b*3+1],P[c*3+1])>.3)continue;I.push(a,b,c)}
+ const eli=(cx,cy,cz,rx,ry,rz,cor,o={})=>{const U=o.u||12,V=o.v||8,b=P.length/3,ca=Math.cos(o.rz||0),sa=Math.sin(o.rz||0),cb=Math.cos(o.rx||0),sb=Math.sin(o.rx||0);for(let v=0;v<=V;v++){const t=v/V*Math.PI,st=Math.sin(t),ct=Math.cos(t);for(let u=0;u<=U;u++){const f=u/U*2*Math.PI;let x=Math.cos(f)*st,y=ct,z=Math.sin(f)*st,nx=x/rx,ny=y/ry,nz=z/rz;x*=rx;y*=ry*(o.pico&&y>0?1+o.pico*(1-st):1);z*=rz;
+    let x1=x*ca-y*sa,y1=x*sa+y*ca;x=x1;y=y1;x1=nx*ca-ny*sa;y1=nx*sa+ny*ca;nx=x1;ny=y1;let y2=y*cb-z*sb,z2=y*sb+z*cb;y=y2;z=z2;y2=ny*cb-nz*sb;z2=ny*sb+nz*cb;ny=y2;nz=z2;const L=Math.hypot(nx,ny,nz)||1;
+    P.push(cx+x,cy+y,cz+z);N.push(Math.round(nx/L*127),Math.round(ny/L*127),Math.round(nz/L*127));C.push(...cor);W.push(0,0,0,255);M.push(...mt)}}
+   for(let v=0;v<V;v++)for(let u=0;u<U;u++){const a=b+v*(U+1)+u,c=a+U+1;I.push(a,a+1,c,a+1,c+1,c)}};
+ const G=[96,96,96],GE=[82,82,82],CL=[204,204,204],RO=[192,172,168],ES=[36,36,36];
+ eli(0,.345,0,.105,.07,.095,G);                         /* pescoço */
+ eli(0,.56,.01,.25,.215,.215,G,{u:18,v:12});             /* cabeça */
+ eli(0,.5,.185,.115,.07,.07,CL,{u:14});                  /* focinho */
+ for(const s of[-1,1]){eli(s*.045,.512,.25,.02,.012,.012,ES,{u:8,v:5,rz:s*.5});            /* narinas */
+  eli(s*.145,.775,.0,.04,.055,.04,CL,{u:8,v:6,rz:-s*.35,pico:.5});                        /* corninhos */
+  eli(s*.36,.6,-.01,.15,.05,.08,GE,{u:10,v:6,rz:s*.16});eli(s*.365,.588,.012,.12,.03,.062,RO,{u:10,v:6,rz:s*.16}); /* orelhas caídas */
+  eli(s*.118,.6,.196,.034,.044,.02,[62,100,200],{u:10,v:6});eli(s*.118,.612,.203,.031,.03,.017,[34,40,82],{u:10,v:6});eli(s*.126,.622,.214,.011,.011,.008,[255,255,255],{u:6,v:4})} /* olhos azuis */
+ eli(-.02,.745,.13,.09,.045,.06,GE,{u:10,v:6,rx:.5});eli(.05,.73,.15,.05,.04,.04,GE,{u:8,v:5,rx:.5}); /* franja */
+ return{p:Int16Array.from(P,v=>Math.round(v*K)),n:Int8Array.from(N),c:Uint8Array.from(C),m:Uint8Array.from(M),w:Uint8Array.from(W),i:Uint16Array.from(I)}}
+/* só a máscara, já nas cores shiny, pousada no chão */
+function cabecouroMasc(o){const K=16000,P0=un(o.p,Int16Array),N0=un(o.n,Int8Array),C0=un(o.c,Uint8Array),M0=un(o.m,Uint8Array),I0=un(o.i,Uint16Array),sh=EXTRA.s[190],P=[],N=[],C=[],M=[],W=[],I=[],mp={};
+ const v=i=>{if(mp[i]!=null)return mp[i];let m=1e9,j=0;for(let k=0;k<sh.length;k++){const c=sh[k],d=(c[0]-C0[i*3])**2+(c[1]-C0[i*3+1])**2+(c[2]-C0[i*3+2])**2;if(d<m){m=d;j=k}}const c=sh[j];P.push(P0[i*3],P0[i*3+1]-Math.round(.355*K),P0[i*3+2]);N.push(N0[i*3],N0[i*3+1],N0[i*3+2]);for(let k=0;k<3;k++)C.push(cl(c[3+k]+(C0[i*3+k]-c[k])*.8,0,255));M.push(M0[i*4],M0[i*4+1],M0[i*4+2],M0[i*4+3]);W.push(0,0,0,0);return mp[i]=P.length/3-1};
+ for(let t=0;t<I0.length;t+=3){const a=I0[t],b=I0[t+1],c=I0[t+2];if(Math.min(P0[a*3+1],P0[b*3+1],P0[c*3+1])<.352*K)continue;I.push(v(a),v(b),v(c))}
+ return{p:Int16Array.from(P),n:Int8Array.from(N),c:Uint8Array.from(C),m:Uint8Array.from(M),w:Uint8Array.from(W),i:Uint16Array.from(I)}}
+VARG[290]=[190,[],1,cabecouroNu];RG[290]=RG[190];EXTRA.t[290]=EXTRA.t[190];VARG[291]=[190,[],1,cabecouroMasc];RG[291]=0;EXTRA.t[291]=EXTRA.t[190]*.7;
+{const G0=GENTE.trasmonte,CX=-6,CZ=8;
+ const juntaCab=async()=>{const lv=cl(Math.max(...J.eq.map(m=>m.l))-3,22,70),d=cria(190,lv,{s:1,iv:20,onde:'Trasmonte'});const nova=J.dx[190]!=2;J.dx[190]=2;if(nova&&J.fl.dex)await mostraDex(d);if(J.eq.length<6)J.eq.push(d);else J.cx.push(d);som.fx('captou');await fala('',J.eq.includes(d)?'Cabeçouro joined your team!':'Your team is full. Cabeçouro was sent to the Box.')};
+ CENAS_.cabFala=async()=>{const f=f_();
+  if(!f.cab){await fala('','A small grey Stellamon is pressed against the wall with both hooves over its face. The bell on its tail is trembling.');await fala('Festival Girl','That\'s a Cabeçouro. I\'ve never seen one that colour. I\'ve never seen one without its head on, either.');await fala('Festival Girl','The wind took its mask on the last night of the festival. Straight over the roofs and up toward Snow Pass. It hasn\'t looked at anybody since.');await fala('Festival Girl','Without the mask it isn\'t brave. Without the mask it\'s just small.');f.cab=1;aviso('Find the lost mask on Snow Pass','sim');grava();return MUNDO.refaz()}
+  if(f.cab==1)return fala('','It peeks at you between its hooves, sees you looking, and hides again.');
+  if(f.cab==2){await CENA(async()=>{const n=MUNDO.npc('cabS'),a=n?.a;await fala('','You hold out the mask. The ringing stops.');if(a){a.ry=(a.ry||0)+PI;await esp(700)}await fala('','It takes the mask in both hooves, turns its back on you, and wriggles for a while.');const x=a?a.x:CX,z=a?a.z:CZ;MUNDO.tiraNpc('cabS');som.fx('abre');part(x,.6,z,{f:3,s:.3,s1:2.4,c:'#fff',v:.4});await MUNDO.poeNpc({k:'cabM',id:190,shiny:1,n:'Cabeçouro',x,z,ry:0});som.cria(190);await esp(600);await fala('','Cabeçouro turns around very slowly, chin up, horns high. It is now the bravest Stellamon in Trasmonte, and it would like everyone to know.');await fala('Festival Girl','There he is. Look at that walk.');await fala('','It stomps up to you, rings its bell once, and stands next to your foot. It is not asking.');MUNDO.tiraNpc('cabM')});await juntaCab();f.cab=3;grava();return MUNDO.refaz()}};
+ GENTE.trasmonte=()=>{const f=f_(),L=G0();if(J.ins<3)return L;
+  if((f.cab||0)<3)L.push({k:'cabS',id:290,n:'Cabeçouro',x:CX,z:CZ,ry:PI,q:()=>!f.cab||f.cab==2,f:()=>CENAS_.cabFala()});
+  L.push({k:'cabG',id:912,n:'Festival Girl',x:CX+1.5,z:CZ+.5,ry:-1.2,q:()=>!f.cab,f:()=>f.cab==3?fala('Festival Girl','It walked past the whole festival with its chin up. I think it was showing you off.'):f.cab==2?fala('Festival Girl','Is that it? It still has the crack down the middle! Go on, give it back.'):f.cab==1?fala('Festival Girl','Snow Pass is east of here, past the gate. Look for horns sticking out of a drift.'):CENAS_.cabFala()});return L};
+ /* a máscara, meio enterrada num monte de neve */
+ const R0=MAPAS.r5,MX=-4.4,MZ=-21.4;MAPAS.r5=()=>{const m=R0();if(typeof J=='undefined'||!J||!J.fl||J.fl.cab!=1)return m;
+  pele(291).then(e=>{e.o.position.set(MX,-.03,MZ);e.o.rotation.set(-.35,.5,.3);(m.c||m.g).add(e.o);m._masc=e.o}).catch(()=>{});m.roda(MX,MZ,.5,1);
+  m.ativ.push({x:MX,z:MZ+.8,f:async()=>{const f=f_();if(f.cab!=1)return;await fala('','Something round is sticking out of a snowdrift. Two horns with a red stripe each, and a crack down the middle.');som.fx('captou');await fala('','A papier-mâché mask, cold but in one piece. The paint hasn\'t even run.');f.cab=2;m._masc?.parent?.remove(m._masc);m._masc=null;aviso('Take the mask back to Trasmonte','sim');grava()}});return m}}
