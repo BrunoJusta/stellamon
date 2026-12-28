@@ -38,9 +38,9 @@ function estudanteF(o){const K=16000,P0=un(o.p,Int16Array),N0=un(o.n,Int8Array),
  const novo=(p,nn,c,w,m)=>{P.push(...p);N.push(...nn);C.push(...c);W.push(...w);M.push(...m);return P.length/3-1};
  const med=(L)=>{const s=[0,0,0];L.forEach(i=>{s[0]+=P[i*3];s[1]+=P[i*3+1];s[2]+=P[i*3+2]});return s.map(v=>v/Math.max(1,L.length))};
  /* triângulos na costura entre a cabeça e cada totó: fecha-se a cabeça de um lado e o totó do outro */
- const B={1:[new Set,new Set],2:[new Set,new Set]},cost=[];for(let t=0;t<I0.length;t+=3){const a=I0[t],b=I0[t+1],c=I0[t+2],s=[mv[a],mv[b],mv[c]],lado=Math.max(...s);if(s[0]==s[1]&&s[1]==s[2]){I.push(a,b,c);continue}cost.push([a,b,c,lado]);for(const v of[a,b,c])B[lado][mv[v]?1:0].add(v)}
+ const B={1:[new Set,new Set],2:[new Set,new Set]},cost=[];for(let t=0;t<I0.length;t+=3){const a=I0[t],b=I0[t+1],c=I0[t+2],s=[mv[a],mv[b],mv[c]],lado=Math.max(...s);if(s[0]==s[1]&&s[1]==s[2]){if(s[0]!=2)I.push(a,b,c);continue}cost.push([a,b,c,lado]);for(const v of[a,b,c])B[lado][mv[v]?1:0].add(v)}
  const hc=[40,32,24],hw=[0,0,0,255],hm=[M[0],M[1],M[2],255],cap={};for(const l of[1,2]){const u=med([...B[l][0]]),m=med([...B[l][1]]);cap[l]=[novo(u,[l==1?127:-127,0,0],hc,hw,hm),novo(m,[l==1?-127:127,0,0],hc,hw,hm)];mv[cap[l][1]]=l}
- for(const[a,b,c,l]of cost){const T=[a,b,c],nu=T.filter(v=>!mv[v]).length;if(nu==2)I.push(...T.map(v=>mv[v]?cap[l][0]:v));else if(nu==1)I.push(...T.map(v=>mv[v]?v:cap[l][1]))}
+ for(const[a,b,c,l]of cost){const T=[a,b,c],nu=T.filter(v=>!mv[v]).length;if(nu==2)I.push(...T.map(v=>mv[v]?cap[l][0]:v));else if(nu==1&&l==1)I.push(...T.map(v=>mv[v]?v:cap[l][1]))}
  /* roda cada totó para trás da cabeça: o de um lado fica em cima, o do outro continua-o para baixo */
  for(let i=0;i<P.length/3;i++){const l=mv[i];if(!l)continue;const x=P[i*3],y=P[i*3+1],z=P[i*3+2],nx=N[i*3],nz=N[i*3+2];if(l==1){const xl=x-.165;P[i*3]=z*.8;P[i*3+2]=-.175-xl*.95;P[i*3+1]=y-.05;N[i*3]=nz;N[i*3+2]=-nx}else{const xl=-(x+.165);P[i*3]=-z*.62;P[i*3+2]=-.2-xl*.75;P[i*3+1]=y-.31;N[i*3]=-nz;N[i*3+2]=nx}C[i*3]=40;C[i*3+1]=32;C[i*3+2]=24}
  /* capa: um pano preto pelas costas, dos ombros até abaixo do joelho, a abrir para baixo */
