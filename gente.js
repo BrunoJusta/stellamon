@@ -54,5 +54,15 @@ const VARG={};{const hx=c=>'#'+c.map(v=>v.toString(16).padStart(2,'0')).join('')
  const TR=[[248,184,48,34,34,42],[248,192,96,34,34,42],[224,56,40,30,30,36],[216,56,40,30,30,36]];nova(954,912,null,TR,.97,estudanteF);nova(955,912,L,TR,.97,estudanteF);nova(956,912,D,TR,.97,estudanteF)}
 const VARS={908:[940,941],911:[942,943],912:[944,945],913:[946,947],914:[948,949],915:[950,951],916:[952,953]},VFIX=/^(Traveler|Dona Aurora|Grandmother|Dad|Little André|André's Grandpa|Mr\. Joaquim|Healer|Shopkeeper|Rita|André|\?\?\?)$/,VFEM=/Leonor|Inês|Marta|Sofia|Beatriz|Mariana|Carolina|Joana|Matilde|Helena|Clara|Teresa/;
 function varN(n){if(n._v||!VARS[n.id]||VFIX.test(n.n||'')||(typeof MAPA!='undefined'&&MAPA&&MAPA.id=='sonho'))return n;n._v=1;let h=7;for(const c of (n.n||'')+'|'+(n.k||''))h=(h*31+c.charCodeAt(0))>>>0;
- if(n.id==915&&(VFEM.test(n.n||'')||(!/Hugo|Vasco|Vicente|Filipe|Groom|Dancer/.test(n.n||'')&&(h>>4)%2))){n.id=[954,955,956][h%3];return n}
+ if(n.id==915&&(VFEM.test(n.n||'')||(!/Hugo|Vasco|Vicente|Filipe|Groom|Dancer/.test(n.n||'')&&(h>>>4)%2))){n.id=[954,955,956][h%3];return n}
  const q=h%4;if(q>1)n.id=VARS[n.id][q-2];return n}
+
+/* companheiros: cerca de 30% da gente das terras que só conversa tem uma criatura da zona ao lado */
+const COMPF=['{c} is sitting next to {n}. It gives you a careful look and decides you are fine.','{c} stays close to {n}. It hasn\'t stopped fidgeting since you walked up.','{c} is asleep on {n}\'s foot. {n} doesn\'t seem to mind.','{c} belongs to {n}. Or {n} belongs to {c}. It is hard to tell from here.','{c} is watching {n} talk, very seriously, as if there will be a test later.'];
+function compN(L){try{if(typeof MAPA=='undefined'||!MAPA||MAPA.dentro||!SITIO[MAPA.id])return L;
+  const pool=[];for(const p of MAPA.portas){let k;try{k=p.m}catch(e){}const t=TAB[k]||TAB[(typeof TROCOS!='undefined'&&TROCOS.find(t=>t.id==k)||{}).tab];if(t)for(const l of t)if(B[l[0]]&&!pool.includes(l[0])&&!B[l[0]][1].includes('Water')&&![114,195,196].includes(l[0])&&!(typeof LEN!='undefined'&&LEN.includes(l[0])))pool.push(l[0])}
+  if(!pool.length)pool.push(16,56,83,52,43,79);const o=[...L],oc=L.map(n=>[n.x,n.z]);
+  for(const n of L){if(!VARS[n.id]||n.tr||n.q||n.se||n.fixo||VFIX.test(n.n||''))continue;let h=11;for(const c of MAPA.id+'|'+n.k)h=(h*33+c.charCodeAt(0))>>>0;h^=h>>>13;h=Math.imul(h,0x5bd1e995)>>>0;h^=h>>>15;h>>>=0;if(h%10>2)continue;
+   const id=pool[(h>>>4)%pool.length],ry=n.ry||0;let ok=null;for(const s of[1,-1]){const x=n.x+Math.cos(ry)*.95*s,z=n.z-Math.sin(ry)*.95*s;if(MAPA.livre(x,z)&&!MAPA.col.some(c=>c.x0!=null?x>c.x0-.3&&x<c.x1+.3&&z>c.z0-.3&&z<c.z1+.3:Math.hypot(x-c.x,z-c.z)<c.r+.35)&&!oc.some(q=>Math.hypot(q[0]-x,q[1]-z)<.9)){ok=[x,z];break}}
+   if(!ok)continue;oc.push(ok);const nm=B[id][0],fr=COMPF[(h>>>9)%COMPF.length].replaceAll('{c}',nm).replaceAll('{n}',n.n||'them');o.push({k:n.k+'_c',id,n:nm,x:ok[0],z:ok[1],ry,f:()=>{som.cria(id);return fala('',fr)}})}
+  return o}catch(e){console.warn('comp',e.message);return L}}
