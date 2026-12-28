@@ -708,10 +708,10 @@ aldeia({id:'estela',nome:'Estela',b:'r2b',c:'r2c',base:'r2',o:O_R2,chao:'areia',
  dito:'A village between the dunes and the sea. They farm in fields dug down into the sand, and they will tell you the whole region was named after them.',
  placaAntes:'Estela. Mind the wind. It was here first.',placaE:'Sargaruga of Estela. "It came in with the seaweed one winter and has pulled the carts ever since."',
  mfala:'Sargaruga is chewing seaweed, slowly, with its eyes shut. It smells like low tide. It seems very pleased with everything.',
- deco(m){casasA(m,[[-9.4,-4.8,'#2f8a5a'],[9.4,-4.8,'#2f6fe0'],[-9.6,5.6,'#2f6fe0'],[-5.2,-5,'#c8452f']],{parede:'#fffdf6',telh:'#c8452f'});
+ deco(m){casasA(m,[[-9.4,-4.8,'#2f8a5a'],[9.4,-4.8,'#2f6fe0'],[-5.2,-5,'#c8452f']],{parede:'#fffdf6',telh:'#c8452f'});
   /* masseiras: campos cavados na areia, com o valado à volta e as couves em filas */
   for(const[x,z]of[[8.6,5.4],[11.2,2.4]]){cx(4.4,.5,.5,cor('#e9d6a4'),x,.25,z-1.5,m.g);cx(4.4,.5,.5,cor('#e9d6a4'),x,.25,z+1.5,m.g);cx(.5,.5,3.5,cor('#e9d6a4'),x-2.2,.25,z,m.g);cx(.5,.5,3.5,cor('#e9d6a4'),x+2.2,.25,z,m.g);cx(3.8,.04,2.5,cor('#6a4a30'),x,.03,z,m.g);for(let i=0;i<8;i++)mesh(new T.IcosahedronGeometry(.17,1),cor(i%2?'#4f9a4a':'#6ab85a'),x-1.4+(i%4)*.93,.16,z-.6+Math.floor(i/4)*1.2,m.g);m.bloco(x-2.3,z-1.7,x+2.3,z+1.7)}
-  moinho(m,-11.4,1.6+3.6);
+  moinho(m,-9.6,5.4);
   /* sargaço a secar em montes baixos */
   for(const[x,z]of[[4.6,-4.4],[6.2,-5.2],[5.4,-6.2]]){mesh(new T.SphereGeometry(.7,10,6,0,6.3,0,1.57),cor('#4a5a2f',{roughness:1}),x,0,z,m.g).scale.y=.5;m.roda(x,z,.6,.4)}
   m.arvs([[-13,-7,1,'m'],[13,8,1,'m'],[12.6,-7.2,.9,'t'],[-12.8,8.2,.9,'t'],[3.6,7.4,.9,'k']]);
