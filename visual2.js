@@ -165,8 +165,18 @@ function liga(){pos();{const gl=ren.getContext();TIPO=ren.capabilities.isWebGL2&
    if(!Array.isArray(a)&&a.isMeshStandardMaterial&&a.vertexColors&&a.roughness==.95&&!a.map){m.userData.vivo=1;if(!a.defines?.V2_ROCHA&&a.defines?.V2_ROCHA!==''){tapa(a)}defM(a,'V2_ROCHA')}});return cozer0(grp)};
  const cam0=Mapa.prototype.cam;Mapa.prototype.cam=function(sh,t='calc',e){cam0.call(this,sh,t,e);if(t=='calc'||t=='pedra'||typeof t!='string')return this;try{
    const pts=sh.getPoints(10),n=pts.length;if(n<3)return this;let A=0;for(let i=0;i<n;i++){const a=pts[i],b=pts[(i+1)%n];A+=a.x*b.y-b.x*a.y}const sg=A>0?1:-1,W=.55,esc=e||3.4,P=[],C=[],Uv=[],nm=i=>{const a=pts[(i-1+n)%n],b=pts[(i+1)%n],dx=b.x-a.x,dy=b.y-a.y,l=Math.hypot(dx,dy)||1;return[dy/l*sg,-dx/l*sg]};
-   for(let i=0;i<n;i++){const j=(i+1)%n,a=pts[i],b=pts[j],na=nm(i),nb=nm(j),q=[[a.x-na[0]*.08,a.y-na[1]*.08,1],[b.x-nb[0]*.08,b.y-nb[1]*.08,1],[b.x+nb[0]*W,b.y+nb[1]*W,0],[a.x-na[0]*.08,a.y-na[1]*.08,1],[b.x+nb[0]*W,b.y+nb[1]*W,0],[a.x+na[0]*W,a.y+na[1]*W,0]];for(const v of q){P.push(v[0],0,-v[1]);C.push(1,1,1,v[2]);Uv.push(v[0]/esc,-v[1]/esc)}}
+   for(let i=0;i<n;i++){const j=(i+1)%n,a=pts[i],b=pts[j],na=nm(i),nb=nm(j),q=[[a.x-na[0]*.08,a.y-na[1]*.08,1],[b.x-nb[0]*.08,b.y-nb[1]*.08,1],[b.x+nb[0]*W,b.y+nb[1]*W,0],[a.x-na[0]*.08,a.y-na[1]*.08,1],[b.x+nb[0]*W,b.y+nb[1]*W,0],[a.x+na[0]*W,a.y+na[1]*W,0]];for(const v of q){P.push(v[0],0,-v[1]);C.push(1,1,1,v[2]*(sh._trilho?.72:1));Uv.push(v[0]/esc,-v[1]/esc)}}
    const g=new T.BufferGeometry;g.setAttribute('position',new T.Float32BufferAttribute(P,3));g.setAttribute('color',new T.Float32BufferAttribute(C,4));g.setAttribute('uv',new T.Float32BufferAttribute(Uv,2));g.computeVertexNormals();const nn=g.attributes.normal;for(let i=0;i<nn.count;i++)nn.setXYZ(i,0,1,0);
+   // As fitas dos trilhos podem vir no sentido contrário ao dos polígonos.
+   if(sh._trilho){
+     const idx=[];
+     for(let i=0;i<P.length/3;i+=3){
+       const j=3*i;
+       const up=(P[j+5]-P[j+2])*(P[j+6]-P[j])-(P[j+3]-P[j])*(P[j+8]-P[j+2]);
+       if(up<0)idx.push(i,i+2,i+1);else idx.push(i,i+1,i+2);
+     }
+     g.setIndex(idx);
+   }
    const mt=new T.MeshStandardMaterial({map:t=='terra'?terT:CHAO(t),roughness:.92,vertexColors:true,transparent:true,depthWrite:false,polygonOffset:true,polygonOffsetFactor:-2,envMapIntensity:.6});defM(mt,'V2_ORLA');const m=new T.Mesh(g,mt);m.position.y=(t=='terra'?.006:.014)+.004;m.receiveShadow=true;m.userData.vivo=1;m.renderOrder=1;this.g.add(m)}catch(err){}return this};
  Mapa.prototype.montes=function(c=['#5f9a5a','#79ac66','#8fbaa0'],z0){const R=this.R,cx0=this.cx||0,P=[],K=[],neve=this._f?.[0]=='neve',a=new T.Color,k=new T.Color,cl=new T.Color('#efe6c4'),rc=new T.Color('#b3ab9a'),br=new T.Color('#f4f8fc');
   for(let i=0;i<16;i++){const r=9+R()*11,x=cx0-75+i*10+R()*5,z=z0-r*.7-R()*26,sy=.42+R()*.22,H=r*sy*1.5,g=new T.SphereGeometry(r,18,9,0,6.284,0,1.5).toNonIndexed(),p=g.attributes.position;a.set(c[i%c.length]);

@@ -48,8 +48,7 @@ e o cálculo das sombras de contacto. Estas sombras precisam de WebGL 2
 e ficam desligadas em dispositivos com ponteiro principal tátil.
 O jogo mantém a redução automática de efeitos em telemóveis mais lentos.
 
-Para atualizar uma instalação anterior, copia index.html, luz.js, visual2.js, arquitetura.js, lugares.js, pecas.js,
-historia.js e mapas.js em conjunto. Mantém o mesmo endereço e perfil do
+Para atualizar, usa o conjunto de ficheiros da mesma versão do repositório. Mantém o mesmo endereço e perfil do
 browser para acederes às gravações anteriores.
 
 ## Arquitetura (versão gráfica 4)
@@ -74,3 +73,13 @@ O módulo `lugares.js` acrescenta hortênsias e revestimento ao chafariz de Vian
 cerâmica ao mercado de Barcela, sacadas e treliças a Ribera e quintas, xisto
 e uma parreira a Dourin. Usa `?semLugares` para comparar apenas esta camada.
 As quintas ao fundo são elementos de cenário.
+
+## Património e trilhos
+
+- `patrimonio.js` modela a Torre dos Clérigos de Ribera.
+- `povoacoes.js` acrescenta elementos locais às fachadas e a monumentos.
+- `trilhos.js` contém os pontos de passagem das rotas 1 a 11. As curvas
+  determinam o desenho do caminho, a faixa de relva baixa e o minimapa.
+  As colisões e as zonas de encontro continuam a ser definidas pelos mapas.
+- `?semTrilhos` repõe os percursos anteriores. `?semPatrimonio` repõe também
+  a torre e as fachadas anteriores. Recarrega o jogo para aplicar a escolha.
