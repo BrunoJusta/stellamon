@@ -870,7 +870,7 @@ VARG[290]=[190,[],1,cabecouroNu];RG[290]=RG[190];EXTRA.t[290]=EXTRA.t[190];VARG[
   m.ativ.push({x:MX,z:MZ+.8,f:async()=>{const f=f_();if(f.cab!=1)return;await fala('','Something round is sticking out of a snowdrift. Two horns with a red stripe each, and a crack down the middle.');som.fx('captou');await fala('','A papier-mâché mask, cold but in one piece. The paint hasn\'t even run.');f.cab=2;m._masc?.parent?.remove(m._masc);m._masc=null;aviso('Take the mask back to Trasmonte','sim');grava()}});return m}}
 
 /* Edgar: saiu da Liga quando o Vasco chegou e ficou em Estela. Uma desforra por dia, depois do campeão */
-FORTE('edg','Edgar',926,'estela',-2.6,2.6,.5,[[18,0],[51,0],[181,0],[110,1],[78,1],[130,2]],{arena:'serra',
+FORTE('edg','Edgar',926,'estela',-2.6,2.6,.5,[[196,0],[51,0],[181,0],[110,1],[78,1],[130,2]],{arena:'serra',
  antes:'They gave my room at the League to a sailor! Fine. I\'ve crossed two deserts and a swamp. I can cross a beach.',outra:'You again! Good. The dunes are lovely, but they don\'t fight back.',
  pergunta:'Loser does the winner\'s laundry! Kidding! Mostly! Battle?',nao:'Then I\'ll go and look at the sea. It\'s the only thing here I haven\'t walked across.',
  fim:'HA! That\'s an adventure!',ganhou:'I\'m putting you in my book. You\'re going to be taller in it.',ganhouN:'Another chapter! At this rate you get your own book.',
