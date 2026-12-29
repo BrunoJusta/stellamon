@@ -68,9 +68,11 @@ const VARG={};{const hx=c=>'#'+c.map(v=>v.toString(16).padStart(2,'0')).join('')
  nova(940,908,D);nova(941,908,Mm);nova(942,911,D);nova(943,911,Mm);nova(944,912,D);nova(945,912,L);nova(946,913,D);nova(947,913,Mm);nova(948,914,D);nova(949,914,L);nova(950,915,D);nova(951,915,Mm);nova(952,916,D);nova(953,916,Mm);
  /* estudante: o traje preto com gola branca, à escala de adulta */
  const TR=[[248,184,48,34,34,42],[248,192,96,34,34,42],[224,56,40,30,30,36],[216,56,40,30,30,36]];nova(954,912,null,TR,.97,estudanteF);nova(955,912,L,TR,.97,estudanteF);nova(956,912,D,TR,.97,estudanteF);for(const k of[954,955,956])VARG[k][4]=[915]}
-const VARS={908:[940,941],911:[942,943],912:[944,945],913:[946,947],914:[948,949],915:[950,951],916:[952,953]},VFIX=/^(Traveler|Dona Aurora|Grandmother|Dad|Little André|André's Grandpa|Mr\. Joaquim|Healer|Shopkeeper|Rita|André|\?\?\?)$/,VFEM=/Leonor|Inês|Marta|Sofia|Beatriz|Mariana|Carolina|Joana|Matilde|Helena|Clara|Sophia|Teresa/;
+const VARS={908:[940,941],911:[942,943],912:[944,945],913:[946,947],914:[948,949],915:[950,951],916:[952,953]},VFIX=/^(Traveler|Dona Aurora|Grandmother|Dad|Little André|André's Grandpa|Mr\. Joaquim|Healer|Shopkeeper|Rita|André|\?\?\?)$/,VFEM=/Leonor|Inês|Marta|Sofia|Beatriz|Mariana|Carolina|Joana|Matilde|Helena|Clara|Sophia|Teresa|Isabel|Raquel|Carmen|Ester|Lurdes|Dolores|Íris|Alice|Irene|Salomé|Beatriz|Leonor/;
 function varN(n){if(n._v||!VARS[n.id]||VFIX.test(n.n||'')||(typeof MAPA!='undefined'&&MAPA&&MAPA.id=='sonho'))return n;n._v=1;let h=7;for(const c of (n.n||'')+'|'+(n.k||''))h=(h*31+c.charCodeAt(0))>>>0;
- if(n.id==915&&(VFEM.test(n.n||'')||(!/Hugo|Vasco|Vicente|Filipe|Groom|Dancer/.test(n.n||'')&&(h>>>4)%2))){n.id=[954,955,956][h%3];return n}
+ if(n.id==915){const nm=n.n||'',w=nm.split(' ').pop(),gen=nm.indexOf(' ')<0||/^(Student|Librarian|Pilgrim|Porter|Novice|Page|Guard)$/.test(w),fem=VFEM.test(nm)||(!gen&&/a$/.test(w)&&!/^(Luca|Costa|Garcia|Jeremia|Bata)$/.test(w));
+  /* estudante de saia só para nomes de mulher; quem não tem nome próprio é sorteado; nomes de homem ficam sempre com o modelo masculino */
+  if(fem||(gen&&!/Groom|Dancer|Sir |Doorman|Watchman|Pilgrim/.test(nm)&&(h>>>4)%2)){n.id=[954,955,956][h%3];return n}}
  const q=h%4;if(q>1)n.id=VARS[n.id][q-2];return n}
 
 /* companheiros: cerca de 30% da gente das terras que só conversa tem uma criatura da zona ao lado */
