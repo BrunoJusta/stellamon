@@ -130,12 +130,60 @@ async function lenda(){som.toca('pastoresQ');const L=[[0,'Long ago, a star fell 
 /* ---------- cenas ---------- */
 const A_=k=>MUNDO.npc(k)?.a,jus=()=>MUNDO.jg;
 const correM=async(id,x0,z0,x1,z1,v=5)=>{if(CUT.salta)return;const a=await pele(id);a.poe(x0,z0);a.voa=a.asa>.8?1:0;MAPA.c.add(a.o);(MUNDO.extra??=[]).push(a);await anda(a,x1,z1,v);MUNDO.extra=MUNDO.extra.filter(e=>e!=a);a.tira()};
+/* A assistência à cantiga existe apenas durante a primeira cena de Vianela.
+   Deixa o corredor de entrada e o caminho de Filomena livres. */
+async function festaVianela(){
+ const mapa=MAPA,L=[],chaves=[],reduz=matchMedia('(prefers-reduced-motion: reduce)').matches;
+ const lugares=[
+  [-2.7,-4.75],[-3.65,-5.7],[-4.1,-7],[-3.6,-7.85],
+  [2.85,-4.8],[3.25,-5.6],[4.5,-8.55],[3.45,-8.85],
+  [-2.15,-9.6],[-1.05,-9.35],[.1,-9.25],[1.3,-9.5],[2.5,-9.65],
+  [-1.6,-10.65],[-.35,-10.8],[.9,-10.65],[2.1,-10.75],
+  [-3.1,-10.9],[3.2,-11.05],[-3.7,-4.25],[3.1,-4.05]
+ ];
+ const ids=[915,943,948,952,944,913,951,916,911,940,914,945,950,947,953,942,949,946,912,941,915];
+ let t=0,canta=false;
+ const ritmo={up(dt){
+  t+=dt;
+  for(const [i,n] of L.entries()){
+   const a=n.a;
+   if(!a||!canta)continue;
+   const q=t*(3.25+.12*(i%4))+i*1.67,s=Math.sin(q);
+   a.i.rotation.z=reduz?0:.045*s;
+   if(reduz)continue;
+   if(i%3===0){const palmas=.12+.48*(.5+.5*Math.cos(q*2));
+    a.pose={ar:[-.85,-.22,.36-palmas],al:[-.85,.22,-.36+palmas],hd:[-.06,0,.035*s]};
+   }else if(i%3===1)a.pose={ar:[-.45+.19*s,0,.18],al:[-.25-.16*s,0,-.18],hd:[-.055,0,.06*s]};
+   else a.pose={hd:[-.1+.045*s,0,.04*s]};
+  }
+ }};
+ const termina=()=>{
+  MUNDO.extra=(MUNDO.extra||[]).filter(e=>e!==ritmo);
+  if(MAPA===mapa)for(const k of chaves)MUNDO.tiraNpc(k);
+ };
+ try{
+  if(mapa.id==='vianela')for(const [i,[x,z]] of lugares.entries()){
+   if(MUNDO.bate(x,z,.43)||Math.hypot(x-jus().x,z-jus().z)<.85||
+      MUNDO.npcs.some(n=>n.a&&Math.hypot(x-n.a.x,z-n.a.z)<.88))continue;
+   const k='festa_vianela_'+i;chaves.push(k);
+   const ry=Math.atan2(-x,-6.4-z)+(i%3-1)*.33;
+   const n=await MUNDO.poeNpc({k,id:ids[i],n:'Villager',x,z,ry,fixo:true,exp:{boca:'riso'}});
+   if(n?.a)L.push(n);
+  }
+  (MUNDO.extra??=[]).push(ritmo);
+ }catch(e){termina();throw e}
+ return {canta(){
+  canta=true;t=0;for(const n of L)n.a.cara({boca:'canto'});
+ },cala(){
+  canta=false;for(const n of L){const a=n.a;a.pose=null;a.i.rotation.z=0;a.cara({boca:'serio'})}
+ },termina};
+}
 const CENAS_={
-async praca(){await CENA(async()=>{const j=jus();await MUNDO.cam(0,-1.4,.86,.3);await anda(j,0,-1.2,3);const a=A_('andre');a.vira(j.x,j.z);j.vira(a.x,a.z);a.cara({boca:'riso'});
- await fala('André','Justa! You made it! I knew you wouldn\'t miss the festival!');await fala('André','They\'re about to start the Shepherds\' Song! It\'s the best part! After the food, I mean.');a.ry=PI;j.ry=PI;await MUNDO.cam(0,-6.6,1.05,.2);som.toca('pastoresQ');await legenda('The whole square is singing. The voices rise, all the way to the last note...',5200);som.toca(null);som.fx('sino');f_().calada=1;await legenda('...and the last note never comes.',2600);
+async praca(){await CENA(async()=>{const festa=await festaVianela();try{const j=jus();await MUNDO.cam(0,-1.4,.86,.3);await anda(j,0,-1.2,3);const a=A_('andre');a.vira(j.x,j.z);j.vira(a.x,a.z);a.cara({boca:'riso'});
+ await fala('André','Justa! You made it! I knew you wouldn\'t miss the festival!');await fala('André','They\'re about to start the Shepherds\' Song! It\'s the best part! After the food, I mean.');a.ry=PI;j.ry=PI;await MUNDO.cam(0,-6.6,1.05,.2);festa.canta();som.toca('pastoresQ');await legenda('The whole square is singing. The voices rise, all the way to the last note...',5200);som.toca(null);som.fx('sino');festa.cala();f_().calada=1;await legenda('...and the last note never comes.',2600);
  A_('d1')?.cara({boca:'serio'});a.cara({boca:'serio'});await MUNDO.cam(0,-1.6,.86,.3);await fala('André','Huh? Everybody stopped at the same time! Did you forget it, too?');await fala('Justa','I had it a second ago... It\'s just gone.');som.fx('explode');MUNDO.exclama(a);som.toca('ordem');MUNDO.cam(0,2.4,1.05,.2,.3);j.ry=0;a.ry=0;
  const c=[correM(16,12,3,-12,-1.4,6),correM(64,10,0,-11,2.6,4.6),correM(21,13,-3.4,-12,-2.8,4.4)];som.cria(16);await pausa(.5);correM(56,12,1.4,-13,.6,4);som.cria(64);await Promise.all(c);await fala('André','Whoa! The Stellamon from the fields! They\'re running into town!');
- const o=await MUNDO.poeNpc({k:'oleira',id:902,n:'Filomena',x:-7,z:-1.3,ry:PI/2});await anda(o.a,-1.7,-2.1,3.2);o.a.vira(j.x,j.z);j.vira(o.a.x,o.a.z);a.vira(o.a.x,o.a.z);som.toca('ribera');await fala('Filomena','Easy, you two! If you chase them, you\'ll only scare them more.');await fala('Filomena','I\'m Filomena, the potter who runs the Gym over in Barcela. I brought three young Stellamon for the festival blessing. Looks like they\'ve got a bigger job today!');f_().praca=1});await CENAS_.escolha()},
+ const o=await MUNDO.poeNpc({k:'oleira',id:902,n:'Filomena',x:-7,z:-1.3,ry:PI/2});await anda(o.a,-1.7,-2.1,3.2);o.a.vira(j.x,j.z);j.vira(o.a.x,o.a.z);a.vira(o.a.x,o.a.z);som.toca('ribera');await fala('Filomena','Easy, you two! If you chase them, you\'ll only scare them more.');await fala('Filomena','I\'m Filomena, the potter who runs the Gym over in Barcela. I brought three young Stellamon for the festival blessing. Looks like they\'ve got a bigger job today!');f_().praca=1}finally{festa.termina()}});await CENAS_.escolha()},
 async escolha(){if(f_().ini)return;await fala('Filomena','One of them will go with you. Take your time! It\'s the one who\'ll have to put up with you.');const n=await escolheIni();const m=cria(n,5,{iv:22});m.onde='Vianela';J.eq=[m];J.dx[n]=2;f_().ini=n;MUNDO.segue();som.fx('captou');await fala('',`${B[n][0]} is now your partner!`);const r=f_().rival={1:4,4:7,7:1}[n];J.dx[r]=1;
  await CENA(async()=>{const a=A_('andre'),j=jus();await fala('André',`Then I'm taking ${B[r][0]}! I knew you'd pick that one. You're so predictable!`);await fala('Filomena','And this little one stays with me. Now, let\'s see how you all get along!');await fala('André','I know a quick way to find out. Battle me! Right here, right now!');const q=await fala('André','Well?',{esc:['You\'re on!','You\'ll regret this']});await fala('André',q?'I never regret anything! I lose sometimes, but that\'s different!':'That\'s the spirit!')});
  await CENAS_.andre1()},
