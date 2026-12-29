@@ -32,7 +32,7 @@ const Arquitetura=(()=>{
      cx(w+.69,.065,.09,barro,0,.01,-.02,a);
      cx(w+.23,.08,.19,pedra,0,-.13,-.34,a);
    }
-   const ch=grupo(g,w*.3,h+rise*.75+.6,-d*.2);
+   const ch=grupo(g,w*.3,h+rise*.75+.6,-d*.2);ch.userData.chamine=true;
    for(const s of lados)cx(.095,.21,.4,cal,s*.155,.09,0,ch);
    cx(.22,.15,.29,ferro,0,.08,0,ch);
    cx(.57,.065,.55,barro,0,.21,0,ch);

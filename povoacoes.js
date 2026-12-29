@@ -145,7 +145,7 @@ const Povoacoes=(()=>{
      for(const s of lados)cx(.045,.044,.616,ferro,s*(w/2-.21),0,-.282,a);
      for(let i=-2;i<=2;i++){
        const x=i*.548;
-       cx(.463,.34+.06*(i%2),.027,[tinta,cal,ouro,cal,cor('#337fb1')][i+2],x,-.154,0,a).rotation.z=.034*i;
+       const pano=cx(.463,.34+.06*(i%2),.027,[tinta,cal,ouro,cal,cor('#337fb1')][i+2],x,-.154,0,a);pano.rotation.z=.034*i;pano.userData.pano=true;
        for(const s of lados)cx(.031,.102,.049,madeira,x+s*.16,.008,.02,a);
      }
    }
