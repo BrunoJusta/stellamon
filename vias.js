@@ -23,16 +23,17 @@ const Vias=(()=>{
      let k=1;
      while(k<a.length-1&&a.slice(0,k+1).join(' ').length<=titulo.length*.6)k++;
      if(titulo.length>11&&a.length>1){
-       c.font='bold 64px sans-serif';
+       c.font='bold 68px sans-serif';
        c.fillText(a.slice(0,k).join(' '),295,63,350);
        c.fillText(a.slice(k).join(' '),295,131,350);
      }else{
-       c.font='bold 73px sans-serif';c.fillText(titulo,295,99,354);
+       c.font='bold 85px sans-serif';c.fillText(titulo,295,99,354);
      }
    });
  }
  function placa(m,x,z,t){
    const g=grupo(m.g,x,0,z),p=grupo(g,0,1.22,0),madeira=cor('#704128');
+   g.scale.set(.65,.71,.65);
    cx(.39,.21,.39,cor('#958979'),0,.105,0,g);
    cx(.29,.16,.29,cor('#ded3b8'),0,.28,0,g);
    cx(.155,1.04,.16,madeira,0,.68,-.06,g);
