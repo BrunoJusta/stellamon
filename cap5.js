@@ -8,7 +8,7 @@ const cala=()=>f_().capA&&!f_().est;/* depois da estrela inteira cair, o mundo p
 const apaga=t=>cala()?t.split(' ').map((w,i)=>i%3==1?'_'.repeat(Math.min(6,w.replace(/[^a-z]/gi,'').length||1)):w).join(' '):t;
 /* ===== PLANÍCIES ===== */
 MAPAS.r10=()=>{const m=new Mapa('r10',{nome:'Golden Plains',mus:cala()?'gruta':'almenda',cx:24,cz:6,luz:cala()?'nevao':'seco'});const Q=cala();m.fundo(Q?'cinza':'ouro');m.area(-3,-5,30,7).area(20,-5,30,30).area(20,20,54,32);m.ce=Q?['#5a524a','#9a8a78']:['#b8902e','#f0d878'];
- m.cam(ret(-6,-.9,26.4,1.5),'terra').cam(ret(23.6,-.9,26.4,27.4),'terra').cam(ret(23.6,24.6,58,27.4),'terra');m.duro=(x,z)=>z>-1.2&&z<1.8&&x<26.8||x>23.4&&x<26.7&&z>-1&&z<27.7||z>24.4&&z<27.7&&x>23.4;
+ if(!Trilhos.desenha(m))m.cam(ret(-6,-.9,26.4,1.5),'terra').cam(ret(23.6,-.9,26.4,27.4),'terra').cam(ret(23.6,24.6,58,27.4),'terra');m.duro=(x,z)=>z>-1.2&&z<1.8&&x<26.8||x>23.4&&x<26.7&&z>-1&&z<27.7||z>24.4&&z<27.7&&x>23.4;
  {/* o rio: a margem ondula em vez de ser uma régua */const P=[new T.Vector2(-64.4,39),new T.Vector2(-64.4,-51)];for(let z=51;z>=-39;z-=.9)P.push(new T.Vector2(-4.9+.9*(typeof WOB!='undefined'?WOB:(x,s)=>.5+.3*Math.sin(x*.43+s*1.3)+.2*Math.sin(x*1.07+s*2.1))(z,3.3),-z));const g=new T.ShapeGeometry(new T.Shape(P));g.rotateX(-PI/2);const w=new T.Mesh(g,std({color:'#3f94b4',roughness:.12,metalness:.1}));w.position.y=.05;w.receiveShadow=true;m.g.add(w)}barco(m.g,-6.2,-.2,-2.6,1.2,'#e0a83a',.6);
  m.alta(2,2.2,20,6.4,'r10',6);m.alta(4,-4.6,21,-1.8,'r10',5);m.alta(20.4,4,23,19,'r10',4);m.alta(27,2,29.6,22,'r10',4);m.alta(30.6,20.6,46,23.8,'r10',4);m.alta(28,28.2,46,31.4,'r10',4);
  menir(m,.6,4.4,2.6);menir(m,22,-3.4,3);menir(m,29,23,2.4);menir(m,50.4,22,2.8);
@@ -33,7 +33,7 @@ MAPAS.antas=()=>{const Q=cala(),m=new Mapa('antas',{nome:'The Standing Stones',m
  m.item(-7.4,22.8,'canja',2);m.item(7.2,5.4,'cafe',2);m.vai(-8,22.6,8,27,'almenda',0,-16.4,0);m.mata(-34,-40,34,34,Q?['q','q','k']:['s','s','e'],3);m.relva(3600,Q?'#4a4440':'#b8902e',Q?'#8a7a68':'#f0d878');m.tempo(Q?'cinzas':'brilhos');m.sp=[0,21];m.montes(Q?['#3a3a44','#2f2f3a','#4a4650']:['#d8b860','#c8a650','#e6cc7a'],-42);return m.acaba()};
 /* ===== ESTRADA DO SAL ===== */
 MAPAS.r11=()=>{const m=new Mapa('r11',{nome:'Salt Road',mus:'algaria',luz:'mar',cz:4,cx:6});m.fundo('areia');m.area(-6,-20,8,6).area(-6,-4,34,8).area(24,-4,34,30);
- m.cam(ret(-1.3,-22,1.3,3.4),'terra').cam(ret(-1.3,.8,30.3,3.4),'terra').cam(ret(27.7,.8,30.3,34),'terra');m.duro=(x,z)=>Math.abs(x)<1.5&&z<3.6||z>.6&&z<3.6&&x<30.6||x>27.5&&x<30.6&&z>.6;
+ if(!Trilhos.desenha(m))m.cam(ret(-1.3,-22,1.3,3.4),'terra').cam(ret(-1.3,.8,30.3,3.4),'terra').cam(ret(27.7,.8,30.3,34),'terra');m.duro=(x,z)=>Math.abs(x)<1.5&&z<3.6||z>.6&&z<3.6&&x<30.6||x>27.5&&x<30.6&&z>.6;
  for(let i=0;i<3;i++)for(let j=0;j<2;j++){const x=6+i*5.4,z=12+j*4.6;cx(4.8,.1,4,cor('#cbb894'),x,.02,z,m.g);cx(4.4,.06,3.6,std({color:i%2?'#e8c8d0':'#bfe0ea',roughness:.12,metalness:.1}),x,.06,z,m.g);if((i+j)%2)mesh(new T.ConeGeometry(.9,1.1,14),cor('#ffffff'),x+1,.55,z,m.g)}m.bloco(3,9.6,20,19.4,.3);
  m.alta(1.8,-18,7.4,-6,'r11',4);m.alta(-5.6,-16,-1.8,-3,'r11',3);m.alta(4,4.2,23,7.4,'r11',5);m.alta(8,-3.6,23,.2,'r11',4);m.alta(24.4,8,27.2,26,'r11',3);m.alta(30.8,6,33.6,26,'r11',3);
  m.arvs([[-4.8,-18.6,1.1,'s'],[6.8,-19,1.1,4],[-4.6,6.6,1.1,'m'],[24.8,28.4,1.1,'m'],[33,28.6,1.1,'m'],[33,-3,1.1,'m'],[6,-4.8,1,4],[-4.8,1.4,1,4],[25,6.6,.9,'k']]);

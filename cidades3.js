@@ -7,7 +7,7 @@ function bairro(terra,d){d.id=terra+'_b';d.terra=terra;BAIRROS[terra]=d;
  MAPAS[d.id]=()=>{if(!d._volta){try{MAPAS[d.via||terra]()}catch(e){}}if(!d._volta)d._volta=[0,0,0];const R=rngT(d.id),m=new Mapa(d.id,{nome:d.nome,mus:d.mus||terra,luz:d.luz||'dia',cx:0,cz:-14,base:terra});m.fundo(...(d.fundo||[]));
   m.area(-3.4,-8,3.4,6);m.area(0,-17,10.5);m.area(-13,-21,13,-13);
   const rua=curva([[0,7],[0,0],[.6,-6],[0,-10]],2),sh=fita(rua,1.3,R);sh._org=1;m.cam(sh,d.piso||'terra');m.cam(cir(0,-17,6.2),d.piso2||'calc');m._lin=[[rua,1.6]];m.duro=(x,z)=>Math.hypot(x,z+17)<6.4||rua.some(p=>Math.hypot(x-p[0],z-p[1])<1.6);
-  const C=d.cores||[['#f4efe6','#b5552c']];[[-9.2,-24.6],[-3.2,-27.4],[3.4,-27.4],[9.4,-24.6],[-12.6,-17.4],[12.6,-17.4]].slice(0,d.casas||5).forEach(([x,z],i)=>{const c=C[i%C.length];m.casa(x,z,{c:c[0],t:c[1]})});
+  const C=d.cores||[['#f4efe6','#b5552c']],casas=[[-9.2,-24.6],[-3.2,-27.4],[3.4,-27.4],[9.4,-24.6],[-12.6,-17.4],[12.6,-17.4]].slice(0,d.casas||5);Vias.largo(m,d,casas);casas.forEach(([x,z],i)=>{const c=C[i%C.length];m.casa(x,z,Vias.ativo?{parede:c[0],telh:c[1],por:C[(i+1)%C.length][1]}:{})});
   m.arvs((d.arv||[[-6.4,-9.4,1,'b'],[6.4,-9.6,1,'b'],[0,-17,1.1,d.arvore??1]]));
   m.placa(1.9,-3,d.placa);if(d.placa2)m.placa(-4.6,-13.4,d.placa2);
   (d.itens||[]).forEach(([k,q,esc],i)=>m.item([-7.6,7.8,-10.4,10.6][i%4],[-13.6,-13.4,-20.4,-20.6][i%4],k,q||1,esc||0));
@@ -395,6 +395,7 @@ function torreRio(m,x,z){const g=m.g,C=cor('#ece3cf',{roughness:.9}),C2=cor('#d6
  cx(1.8,1.7,1.8,C,x,7.4,z-.9,g);cx(2.1,.22,2.1,C2,x,8.3,z-.9,g);for(const[sx,sz]of[[-1,-1],[1,-1],[-1,1],[1,1]]){mesh(new T.CylinderGeometry(.3,.3,1,8),C,x+sx*1.45,6.9,z-.9+sz*1.45,g);mesh(new T.SphereGeometry(.34,10,8,0,6.3,0,1.57),C2,x+sx*1.45,7.4,z-.9+sz*1.45,g);mesh(new T.CylinderGeometry(.22,.22,.6,8),C,x+sx*.9,8.6,z-.9+sz*.9,g);mesh(new T.SphereGeometry(.25,10,8,0,6.3,0,1.57),C2,x+sx*.9,8.9,z-.9+sz*.9,g)}
  cx(.42,.9,.05,ES,x,7.3,z+.02,g);cx(.06,1.4,.06,cor('#6a4a30'),x,9.1,z-.9,g);cx(.7,.42,.02,cor('#c8202a',{side:T.DoubleSide}),x+.38,9.55,z-.9,g);m.bloco(x-2.9,z-2.4,x+2.9,z+3.9,6)}
 function torreClerigos(m,x,z){const g=m.g,GR=std({map:(()=>{const t=tx('lj',lajeT).clone();t.repeat.set(2,5);t.needsUpdate=true;return t})(),color:'#a59c8e'}),CL=cor('#e2d9c6',{roughness:.9}),ES=cor('#2e2622'),DO=cor('#d8b04a',{metalness:.5,roughness:.4});
+ if(Patrimonio.ativo)return Patrimonio.torre(m,x,z,GR);
  const an=(w,h,y)=>{cx(w,h,w,GR,x,y+h/2,z,g);for(const sx of[-1,1])for(const sz of[-1,1])cx(.3,h,.3,CL,x+sx*(w/2-.1),y+h/2,z+sz*(w/2-.1),g)};const corn=(w,y)=>{cx(w+.5,.22,w+.5,CL,x,y,z,g);cx(w+.25,.16,w+.25,CL,x,y+.19,z,g)};
  an(3.1,4.2,0);corn(3.1,4.3);cx(1,1.9,.06,ES,x,.95,z+1.56,g);mesh(new T.CircleGeometry(.5,14,0,PI),ES,x,1.9,z+1.585,g).castShadow=false;cx(.7,1.1,.06,ES,x,3.2,z+1.56,g);
  an(2.7,3.8,4.6);corn(2.7,8.5);for(const[dx,dz,ry]of[[0,1.36,0],[1.36,0,PI/2],[-1.36,0,-PI/2]]){const k=mesh(new T.CylinderGeometry(.62,.62,.08,22),CL,x+dx,7.1,z+dz,g);k.rotation.set(PI/2,0,ry?PI/2:0);if(!ry){cx(.05,.44,.04,ES,x,7.28,z+dz+.07,g);cx(.3,.05,.04,ES,x+.13,7.1,z+dz+.07,g)}}cx(.6,1,.06,ES,x,5.6,z+1.36,g);
@@ -757,7 +758,7 @@ aldeia({id:'piodela',nome:'Piodela',b:'r6b',c:'r6c',base:'r6',o:O_R6,piso:'pedra
  placaAntes:'Piodela. If you can\'t see it, you\'re looking straight at it.',placaE:'Ameep of Piodela. "The flock goes up in spring and comes down in autumn. The village counts the year by it."',
  mfala:'Ameep looks at you, looks at the statue, and looks at you again. It would like you to notice the resemblance.',
  deco(m){casasA(m,[[-9.4,-4.8],[9.4,-4.8],[-9.6,5.6],[9.4,5.6],[-5.2,-5]],{parede:'#5c5650',por:'#2f6fe0',telh:'#3a3a42',flor:0});
-  for(const[x,z,w]of[[-7,2.2,8],[7.4,2.2,8],[-7,-1.8,6]])cx(w,.5,.4,cor('#4a4540'),x,.25,z+(z>0?.2:-.2)+(z>0?1.6:-.6),m.g);
+  if(Patrimonio.ativo)Povoacoes.muros(m.g);else for(const[x,z,w]of[[-7,2.2,8],[7.4,2.2,8],[-7,-1.8,6]])cx(w,.5,.4,cor('#4a4540'),x,.25,z+(z>0?.2:-.2)+(z>0?1.6:-.6),m.g);
   mesh(new T.CylinderGeometry(.6,.7,.6,12),cor('#4a4540'),4.4,.3,4.6,m.g);m.roda(4.4,4.6,.7,.6);
   m.arvs([[-13,-7,1,'p'],[13,8,1,'p'],[12.6,-7.2,1,'p'],[-12.8,8.2,1,'k'],[3.8,7.6,.9,'f']]);
   m.placa(2.4,10.6,'Piodela. Stone walls, stone roofs, stone streets. The doors are blue.');m.item(12.6,2,'canja',1);m.item(-12.6,1.6,'guia3',1,1)},

@@ -15,7 +15,7 @@ function troco(d){TROCOS.push(d);const R0=rngT(d.id),N=d.pernas||5,P=[[0,0]];let
  MAPAS[d.id]=()=>{const R=rngT(d.id+'m'),o=typeof d.o=='function'?d.o():d.o,m=new Mapa(d.id,{nome:d.nome,mus:o.mus,luz:o.luz||'dia',cx:fim[0]/2,cz:fim[1]/2,base:d.base,sub:d.sub});m.fundo(...(o.fundo||[]));
   const C=curva([[0,6],...P,[fim[0],fim[1]-6]]),LIN=[C];for(const[x,z]of C)m.area(x,z,H);
   if(des){const[ax,az]=des.a,[cx_,cz_]=des.c,D=curva([[ax,az],[(ax+cx_)/2,az+des.lado*.0+1.6],[cx_,cz_]],2);LIN.push(D);for(const[x,z]of D)m.area(x,z,2.9);m.area(cx_,cz_,7)}
-  LIN.forEach((l,i)=>{const sh=fita(l,i?.85:1.25,R);sh._org=1;m.cam(sh,o.cam||'terra')});m.duro=(x,z)=>LIN.some((l,i)=>l.some(p=>Math.hypot(x-p[0],z-p[1])<(i?1.2:1.6)));
+  LIN.forEach((l,i)=>{const sh=fita(l,i?.85:1.25,R);sh._org=1;sh._trilho=Trilhos.ativo;m.cam(sh,o.cam||'terra')});m.duro=(x,z)=>LIN.some((l,i)=>l.some(p=>Math.hypot(x-p[0],z-p[1])<(i?1.2:1.6)));
   /* erva alta ao lado do caminho, em cada perna a subir */
   for(let i=0;i<P.length-1;i+=2){const[a,b]=[P[i],P[i+1]],l=R()<.5?-1:1,zc=(a[1]+b[1])/2,c=l*2.9;m.alta(a[0]+Math.min(c-1.5,c+1.5),zc-4.4,a[0]+Math.max(c-1.5,c+1.5),zc+4.4,d.tab,4);if(R()<.6)m.alta(a[0]-l*2.9-1.4,zc-6+R()*3,a[0]-l*2.9+1.4,zc-1+R()*3,d.tab,3)}
   if(d.agua){const i=d.agua.perna*2,a=P[i]||P[2],l=d.agua.lado||1;m.charco(a[0]+l*1.6,a[1]-9.5,a[0]+l*4.3,a[1]-3.5,d.agua.tab,3,o.ac?.[0],o.ac?.[1])}
@@ -27,7 +27,7 @@ function troco(d){TROCOS.push(d);const R0=rngT(d.id),N=d.pernas||5,P=[[0,0]];let
   (d.itens||[]).forEach(([k,q,esc],i)=>{const p=P[Math.min(P.length-2,2+i*2)],l=i%2?1:-1;m.item(p[0]+l*3.5,p[1]+l*3.3,k,q||1,esc||0)});
   if(des){const[cx_,cz_]=des.c;m.alta(cx_-4.6,cz_-4.6,cx_-.6,cz_-.4,d.desvio.tab,4);m.alta(cx_+.8,cz_+.6,cx_+4.4,cz_+4.2,d.desvio.tab,3);if(d.desvio.item)m.item(cx_+3.4,cz_-3.6,d.desvio.item,1,1);m.placa(cx_-1.6,cz_+4.6,d.desvio.placa);if(d.desvio.casa)m.casa(cx_+2.2,cz_-5.2,d.desvio.casa)}
   /* ramal para um bairro que fica fora da terra (por exemplo, as muralhas de Obela) */
-  {const bd=typeof BAIRROS!='undefined'&&Object.values(BAIRROS).find(b=>b.via==d.id);if(bd){const a=P[P.length-2],ant=P[P.length-3]||[a[0]-1,a[1]],l=a[0]>=ant[0]?1:-1,ex=a[0]+l*12,ez=a[1]-1,L=curva([[a[0],a[1]],[a[0]+l*6,a[1]-1.6],[ex,ez]],2);for(const[x,z]of L)m.area(x,z,2.8);const sh=fita(L,1,R);sh._org=1;m.cam(sh,o.cam||'terra');LIN.push(L);m.placa(a[0]+l*3,a[1]+2.4,bd.seta);m.vai(l>0?ex-.6:ex-2.4,ez-2.8,l>0?ex+2.4:ex+.6,ez+2.8,bd.id,0,-1.2,PI);bd._volta=[a[0]+l*8.4,ez,l>0?-PI/2:PI/2];bd._porta=[ex,ez]}}
+  {const bd=typeof BAIRROS!='undefined'&&Object.values(BAIRROS).find(b=>b.via==d.id);if(bd){const a=P[P.length-2],ant=P[P.length-3]||[a[0]-1,a[1]],l=a[0]>=ant[0]?1:-1,ex=a[0]+l*12,ez=a[1]-1,L=curva([[a[0],a[1]],[a[0]+l*6,a[1]-1.6],[ex,ez]],2);for(const[x,z]of L)m.area(x,z,2.8);const sh=fita(L,1,R);sh._org=1;sh._trilho=Trilhos.ativo;m.cam(sh,o.cam||'terra');LIN.push(L);m.placa(a[0]+l*3,a[1]+2.4,bd.seta);m.vai(l>0?ex-.6:ex-2.4,ez-2.8,l>0?ex+2.4:ex+.6,ez+2.8,bd.id,0,-1.2,PI);bd._volta=[a[0]+l*8.4,ez,l>0?-PI/2:PI/2];bd._porta=[ex,ez]}}
   m.vai(-H,3.2,H,5.4,d.de[0],d.de[1],d.de[2],d.de[3]);m.vai(fim[0]-H,fim[1]-5.4,fim[0]+H,fim[1]-3.2,d.para[0],d.para[1],d.para[2],d.para[3]);
   const xs=P.map(p=>p[0]),zs=P.map(p=>p[1]),bx0=Math.min(...xs,des?des.c[0]:0)-22,bx1=Math.max(...xs,des?des.c[0]:0)+22,bz0=Math.min(...zs)-22,bz1=18;
   if(o.ce)m.ce=o.ce;m.arb=o.arb;m.mata(bx0,bz0,bx1,bz1,...(o.mata||[]));m.relva(...(o.relva||[4200]));m.sp=[0,-1.2];if(o.montes!==0)m.montes(o.montes,bz0-6);return m.acaba()};
@@ -72,7 +72,7 @@ const ORG={liga(){const c0=Mapa.prototype.cam;Mapa.prototype.cam=function(sh,t='
 const O_R2={mus:'caminho',arv:[0,1,2,'b','h'],mata:[[0,1,2]],relva:[5200]};
 /* troço desenhado à mão: caminhos em curva, bolsas de erva, rio e pontes */
 const linhaA=(m,L,r)=>{for(const[x,z]of L)m.area(x,z,r)};
-const trilho=(m,P,w,R,t='terra',it=3)=>{const L=curva(P,it),sh=fita(L,w,R);sh._org=1;m.cam(sh,t);(m._lin??=[]).push([L,w+.35]);return L};
+const trilho=(m,P,w,R,t='terra',it=3)=>{const L=curva(P,it),sh=fita(L,w,R);sh._org=1;sh._trilho=Trilhos.ativo;m.cam(sh,t);(m._lin??=[]).push([L,w+.35]);return L};
 const ponteZ=(m,x,z0,z1,w=4.2)=>{const g=m.g,M=cor('#a8733f'),n=Math.round((z1-z0)/.36);for(let i=0;i<n;i++)cx(w,.12,.34,cor(i%2?'#b5814b':'#a8733f'),x,.1,z0+.18+i*.36,g);for(const s of[-1,1]){const k=Math.max(2,Math.round((z1-z0)/1.35));for(let i=0;i<=k;i++)cx(.14,.95,.14,M,x+s*(w/2-.05),.5,z0+(z1-z0)*i/k,g);cx(.1,.1,z1-z0,M,x+s*(w/2-.05),.92,(z0+z1)/2,g);m.bloco(x+s*(w/2+.1)-.15,z0,x+s*(w/2+.1)+.15,z1,1)}m.area(x-w/2+.3,z0-.6,x+w/2-.3,z1+.6);(m._pt??=[]).push([x-w/2,z0,x+w/2,z1])};
 function trocoFeito(d){TROCOS.push(d);d._fim=d.fim;d._ent=[0,-1.2];d._sai=[d.fim[0],d.fim[1]+1.4];
  MAPAS[d.id]=()=>{const R=rngT(d.id+'m'),o=typeof d.o=='function'?d.o():d.o,m=new Mapa(d.id,{nome:d.nome,mus:o.mus,luz:o.luz||'dia',cx:d.fim[0]/2,cz:d.fim[1]/2,base:d.base,sub:d.sub});m.fundo(...(o.fundo||[]));
