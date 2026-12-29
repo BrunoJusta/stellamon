@@ -322,6 +322,7 @@ const golpesDe=(n,l)=>{const a=aprende(n).filter(q=>q[0]<=l).map(q=>q[1]);return
 EVO[173]=[174,55];EVO[188]=[189,28];EVO[191]=[192,30];EVO[197]=[198,32];EVO[199]=[200,28];
 /* itens: nome, ícone, bolso, preço, descrição, efeito */
 const IT={
+promessa:['Eternal Promise','sparkle','chave',0,'Keep Inesvéu and Pedrocru together in your team. Each takes 10% less direct damage.',{}],
 guia:['Guiding Star','cap_guia','capturar',200,'Lights the way for a wild Stellamon and invites it to come with you.',{ap:1}],
 guia2:['Silver Star','cap_guia2','capturar',500,'A brighter star. Stellamon trust it faster.',{ap:1.5}],
 guia3:['Golden Star','cap_guia3','capturar',1000,'Prof. Nónio swears that it\'s almost impossible to resist.',{ap:2}],
@@ -360,7 +361,7 @@ const conta=(m)=>{const b=B[m.n][2],i=m.iv,f=(q,k)=>Math.floor((2*b[k]+i[k])*m.l
 /* género: 'm' ou 'f', metade para cada lado. as seis lendas não têm. Louratag, Oriiduck e Woofin têm forma própria de fêmea, no desenho e no modelo.
    NOM dá a alcunha ou o nome da espécie. SV junta shiny (bit 1) e forma de fêmea (bit 2) num só número, que é o que os desenhos e os modelos recebem */
 const SEMSX=new Set([146,147,148,149,150,151]),FEMF={15:1,22:1,87:1},SXFIXO={195:'f',196:'m'},sexoDe=n=>SEMSX.has(n)?null:SXFIXO[n]||(Math.random()<.5?'m':'f'),
- NOM=m=>m.ap||B[m.n][0],SV=(m,n)=>m?((m.s?1:0)|(m.sx=='f'&&FEMF[n??m.n]?2:0)):0,
+ NOM=m=>m.ap||B[m.n][0],SV=(m,n)=>m?(((m.n===190?m.mascara||0:0)<<2)|(m.s?1:0)|(m.sx=='f'&&FEMF[n??m.n]?2:0)):0,
  SXI=(m,st='')=>m&&m.sx?`<span role="img" aria-label="${m.sx=='f'?'female':'male'}" style="display:inline-grid;place-items:center;width:.86em;height:.86em;border-radius:50%;background:#fff;vertical-align:-.08em;margin-left:.3em;flex:none;${st}"><svg aria-hidden="true" width="72%" height="72%" viewBox="0 0 256 256" fill="${m.sx=='f'?'#e0457a':'#2f7fe0'}">${IC[m.sx=='f'?'gender-female':'gender-male']}</svg></span>`:'',
  SEG=(m,st='')=>m&&m.seg&&IT[m.seg]?`<span role="img" aria-label="holding ${IT[m.seg][0]}" style="display:inline-block;width:1em;height:1em;vertical-align:-.14em;margin-left:.3em;flex:none;${st}">${ph(IT[m.seg][1],'100%','#fff','width:100%;height:100%')}</span>`:'',
  SEXA=j=>{for(const m of[...(j.eq||[]),...(j.cx||[])])if(m&&m.sx===undefined)m.sx=sexoDe(m.n)};let LUTA=0;
