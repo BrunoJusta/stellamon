@@ -6,23 +6,6 @@ const Historias=(()=>{
  const melodia=n=>notas.slice(0,n).forEach((hz,i)=>som.notaMemoria(hz,.45,i*.43));
  const perto=(x,z)=>Math.hypot(jus().x-x,jus().z-z);
  const brilha=(x,z,c)=>{for(let i=0;i<12;i++)part(x+Math.sin(i)*.45,.15,z+Math.cos(i)*.45,{vy:.9,v:1.55,c,s:.15,f:1,t:-i*.05})};
- // Rodar as peças sem reiniciar as outras. A solução é indicada por símbolos e texto.
- function enigma(vidro){
-  const cores=vidro?['#b33662','#315789','#287460']:['#925227','#315789','#287460'];
-  const alvo=vidro?[1,2,0]:[2,0,1],L=vidro?sinais:['I','II','III'],v=vidro?[2,1,0]:[1,0,2];
-  return new Promise(resolve=>new Tela({cls:'atl',sel:'0',semHover:true,html(s){
-   return '<div style="position:absolute;inset:0;background:#091831c9;display:grid;place-items:center">'+
-    '<div class="folha" style="box-sizing:border-box;padding:clamp(14px,4vw,24px);width:min(94%,620px);text-align:center;max-height:95%;overflow:auto">'+
-    '<div class="sob">'+(vidro?'Alcoba · The west window':'Trasmonte · Brass tumblers')+'</div>'+
-    '<h2>'+(vidro?'Light the three panes':'Open the old lock')+'</h2><p>'+
-    (vidro?'The blade stood guard. The veil waited in the middle. At the end, a flower grew.':'The middle pin is the shortest. The first is one notch longer than the last.')+
-    '</p><div style="display:flex;gap:8px;margin:22px 0">'+v.map((a,i)=>
-     '<button data-a="'+i+'" style="flex:1;min-width:0;padding:0;height:132px;border-radius:'+(vidro?'60px 60px 8px 8px':'10px')+';background:'+(vidro?'repeating-conic-gradient(from 45deg,#ffffff22 0deg 89deg,#18284742 90deg 179deg) center/50px 50px,':'linear-gradient(#fff2,transparent,#0003),')+cores[a]+';color:white;text-align:center;border:3px solid '+(+s===i?'#ffcd54':'#ffffff65')+'"><div style="font-size:clamp(18px,5vw,32px)">'+(vidro?['✿','⚔','✧'][a]:'●'.repeat(a+1))+'</div>'+L[a]+'</button>').join('')+
-    '</div><p>Choose a piece to rotate it.</p><button class="escolha" data-a="volta">Leave</button></div></div>';
-  },on(k){const i=+k;v[i]=(v[i]+1)%3;this.sel=k;this.pinta();som.notaMemoria(notas[v[i]],.25);
-   if(v.every((a,j)=>a===alvo[j])){this.fecha();som.fx('abre');resolve(true)}
-  },volta(){this.fecha();resolve(false)}}));
- }
  function flor(m,x,z){
   const g=new T.Group();g.position.set(x,0,z);m.c.add(g);
   cx(.03,.24,.03,cor('#4c8756'),0,.12,0,g);
@@ -80,8 +63,11 @@ const Historias=(()=>{
     if(r!=='ganhou')return;
     await fala('','Across the cloister she called, “Go. I will still be here.” He went to the gate without looking back.');
    }else{
-    await fala('','A strand of silk catches the light. The missing pieces of a stained-glass window hover above the flower.');
-    if(!await enigma(true))return;
+    if(!f().janela||f().janela.join()!=='1,2,0'){
+     f().janela??=[2,1,0];
+     await fala('','The flower opens a way into the west chapel. The sword stood guard, the veil waited in the middle and a rose grew at the end. Turn the glass to restore the memory.');
+     return MUNDO.vai('capelaAlc',0,2.4,PI);
+    }
     await fala('','In the coloured light you see two hands tying a knot. Three flowers meant “come home”. Only her thread made the message true.');
    }
    await recolhe(i);
@@ -241,8 +227,7 @@ const Historias=(()=>{
  GENTE.oficinaChv=()=>[pes('chvGuia',165,'Chavim',0,-.8,0,resgate,{shiny:1,q:()=>true}),pes('chvPreso',16,B[16][0],0,-2.55,0,resgate)];
  async function resgate(){
   if(f().chv===1){
-   som.cria(16);await fala('','Three taps. A tiny beak pecks at the bars. The green dragon pushes a brass key towards you.');
-   if(!await enigma(false))return;
+   if(f().pinos?.join()!=='2,0,1')return fala('','Three brass pins line the workshop floor. Turn each pin to adjust its height. The middle must be shortest. The first is one notch taller than the last.');
    await CENA(async()=>{MAPA.grade.visible=false;await anda(A_('chvPreso'),.55,-.92,2.8);await anda(A_('chvPreso'),1.8,.4,2.8);som.cria(16);
     await fala('Justa','You weren’t trying to get in. You were trying to get someone out.');
     await fala('','The little bird flies up the stairs. The dragon waits for you at the top.');MUNDO.tiraNpc('chvPreso')});
@@ -280,7 +265,7 @@ const Historias=(()=>{
   if(!a&&k!=='stories')return '';
   const n=a?F.alc:F.chv;
   if(!n)return '<p class="folha">'+(a?'Ask the monk by the cloister in Alcoba.':'Meet the locksmith in Trasmonte after the third badge.')+'</p>';
-  const lista=a?sinais.map((q,i)=>[q+' · '+['Follow the petals west of the plinths','Face the reflection east of the plinths','Restore the window in the far west'][i],F['alc'+i]]):
+  const lista=a?sinais.map((q,i)=>[q+' · '+['Follow the petals west of the plinths','Face the reflection east of the plinths','Visit the western flower to enter the chapel'][i],F['alc'+i]]):
     relatos.map(([id,n,t])=>[n+(F['vi_'+id]?' · '+t:''),F['vi_'+id]]).concat(CHV.map((q,i)=>[['West lock','East lock','South lock'][i],F['chv'+i]]));
   const meta=a?(n>=3?(!J.it.promessa?'Visit either guardian for your keepsake.':temL(195)&&temL(196)?'Both guardians have joined you.':'Return to the plinths to challenge the guardians.'):n===2?'Bring the thread to the south gate.':alcN()===3?'Return to Inesvéu.':'Explore the cloister garden. Look for three white flowers.'):
     n===3?'Bring Chavim to the green doors in Trasmonte and Alcoba.':n===2?'Return to Serafim.':F.passagem?'Enter the green hatch west of the fire.':chvN()===3&&vistos()===3?'Wait with Serafim. Follow the tracks and freeze when it turns.':'Interview the villagers and examine three open locks.';
@@ -291,5 +276,5 @@ const Historias=(()=>{
     (n===1?lista.map(([t,ok])=>'<p>'+(ok?'✓ ':'○ ')+t+'</p>').join(''):'')+
     (n===3&&(!a||J.it.promessa)?'<small>'+(a?'Eternal Promise · Pair both guardians for 10% less direct damage.':'Green Chavim · Secret caches unlocked with Chavim in your team.')+'</small>':'')+'</div>';
  }
- return {jardim,memoria,melodia,guardiao,regresso,convite,testemunhas,serafim,diario,enigma};
+ return {jardim,memoria,melodia,guardiao,regresso,convite,testemunhas,serafim,diario,resgate};
 })();

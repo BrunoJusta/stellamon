@@ -532,8 +532,11 @@ CENAS_.vimara=async()=>{const f=f_(),n='Captain Mumadona';
    await fala(n,'My grandmother said the real king went away to be mended, sixty years ago, and never came back. I thought she was confused. This one must have climbed onto the empty pedestal so that we wouldn\'t be sad.');await fala('Justa','Sixty years. Why is it getting lost now?');
    await fala(n,'The bell ringer used to sing it home at dawn. He lost the tune the day everyone lost theirs. So it tidies the town all night, and then it stops wherever the morning finds it.');await fala('Justa','Does the bell still ring?');await fala(n,'The chimes remember the notes. The rope is inside the castle, at the back of the hall. The door\'s the one it just closed. Go on.');MUNDO.tiraNpc('vimW')});f.vim=2;grava();return vRefaz('vimara')}
  return fala(n,'Into the castle, Trainer, and up to the rope. Ring the bell.')};
-CENAS_.vimSino=async()=>{const f=f_();if(f.vim>=3)return fala('','The bell rope. It has been pulled twice a day ever since.');if(f.vim!=2)return fala('','A rope goes up through a hole in the ceiling, to the bell. The Bell Ringer would rather you asked first.');
- if(!await Jornadas.sino())return;
+CENAS_.vimSino=async(resolvido=false)=>{const f=f_();if(f.vim>=3)return fala('','The bell rope. It has been pulled twice a day ever since.');if(f.vim!=2)return fala('','A rope goes up through a hole in the ceiling, to the bell. The Bell Ringer would rather you asked first.');
+ if(!resolvido){
+  [330,554,440,330].forEach((hz,i)=>som.notaMemoria(hz,.45,.52*i));
+  return fala('Bell Ringer','The biggest bell sings lowest. Start low, climb straight to the highest note, then come down one step at a time.');
+ }
  await legenda('Four notes rolled over the roofs. A little broom stopped halfway across a doorstep.',3200);som.fx('ok');await MUNDO.vai('vimara',14.2,-6.6,0,{rapido:1,semMus:1});
  await CENA(async()=>{const a=A_('vimS');som.cria(114);if(a){await anda(a,3.4,2.2,2.4);await anda(a,1.9,1.4,2.4)}
   await legenda('Henrilord turned its head toward the sound. It walked straight to the square, climbed onto the pedestal, and went back to being a king.',4200);await fala('Captain Mumadona','Home. Sixty years it has looked after us, and all it needed was somebody to ring.');await fala('Captain Mumadona','The gate is open. Take this. And Trainer, if you pass through a town that looks lost, find its bell.')});
@@ -549,26 +552,27 @@ vila({...AVEC,nome:'Aveira',ult:'r7c',terra:'ondaria',rid:'r7d',base:'r8',rnome:
  relva:[1800,'#8fa04a','#d8d080'],mata:['m','k','t',2],
  deco(m){const f=f_(),seco=(f.ave||0)<3,C=seco?'#9fc4c2':'#2f9fc8';
   /* dois canais de ponta a ponta, com muretes de pedra, e pontes de pedra onde as ruas passam */
-  const PED=cor('#d9d2c2'),PE2=cor('#bdb5a3');for(const[z0,z1]of[[-4.6,-2.6],[3.4,5.8]]){lagoM(m,-21,z0,21,z1,C);for(const z of[z0-.1,z1+.1])cx(42,.2,.22,PED,0,.1,z,m.g);
+  const PED=cor('#d9d2c2'),PE2=cor('#bdb5a3');m.canais=[];m.barcos=[];for(const[z0,z1]of[[-4.6,-2.6],[3.4,5.8]]){lagoM(m,-21,z0,21,z1,C);m.canais.push(m.g.children.at(-1));for(const z of[z0-.1,z1+.1])cx(42,.2,.22,PED,0,.1,z,m.g);
    for(const[bx,bw]of[[0,4.2],[-13,2.6],[13,2.6]]){const zc=(z0+z1)/2,L=z1-z0+1.2;cx(bw,.22,L,PED,bx,.16,zc,m.g);cx(bw-.5,.12,L-1,PE2,bx,.3,zc,m.g);for(const sx of[-1,1]){cx(.24,.62,L,PED,bx+sx*(bw/2+.02),.42,zc,m.g);for(const ez of[-1,1])cx(.36,.86,.36,PE2,bx+sx*(bw/2+.02),.5,zc+ez*(L/2-.12),m.g);m.bloco(bx+sx*(bw/2+.12)-.14,z0-.5,bx+sx*(bw/2+.12)+.14,z1+.5)}
     const ar=mesh(new T.TorusGeometry((z1-z0)/2-.1,.14,6,14,PI),PE2,bx,.0,zc,m.g);ar.rotation.y=PI/2;ar.scale.set(1,.42,bw*3.2)}
    for(const[x0,x1]of[[-20.6,-14.4],[-11.6,-2.2],[2.2,11.6],[14.4,20.6]])m.bloco(x0,z0-.1,x1,z1+.1)}
   /* moliceiros: casco preto fino, proa alta em crescente, painel pintado e faixa de cor */
   {const pf=new T.Shape;pf.moveTo(-1.55,.62);pf.quadraticCurveTo(-1.3,.02,-.6,0);pf.lineTo(.7,0);pf.quadraticCurveTo(1.5,.05,1.75,1.25);pf.quadraticCurveTo(1.62,1.34,1.5,1.2);pf.quadraticCurveTo(1.36,.5,.9,.36);pf.lineTo(-.9,.36);pf.quadraticCurveTo(-1.3,.4,-1.42,.7);pf.closePath();
    const gH=new T.ExtrudeGeometry(pf,{depth:.62,bevelEnabled:true,bevelSize:.05,bevelThickness:.05,bevelSegments:1,curveSegments:8});gH.translate(0,0,-.31);
-   for(const[x,z,c,ry]of[[-7.4,4.6,'#e0382a',0],[8,4.6,'#f2b61e',PI],[-17.4,-3.6,'#2f6fe0',PI],[7.4,-3.6,'#e0382a',0],[17.6,4.6,'#2f9a5a',0]]){const g=new T.Group;g.position.set(x,seco?-.1:-.04,z);g.rotation.set(seco?.1:0,ry,0);m.g.add(g);mesh(gH,cor('#22222a',{roughness:.6}),0,0,0,g);
+   for(const[x,z,c,ry]of[[-7.4,4.6,'#e0382a',0],[8,4.6,'#f2b61e',PI],[-17.4,-3.6,'#2f6fe0',PI],[7.4,-3.6,'#e0382a',0],[17.6,4.6,'#2f9a5a',0]]){const g=new T.Group;g.position.set(x,seco?-.1:-.04,z);g.rotation.set(seco?.1:0,ry,0);m.barcos.push(g);mesh(gH,cor('#22222a',{roughness:.6}),0,0,0,g);
     cx(1.9,.07,.74,cor(c),0,.38,0,g);cx(1.7,.05,.5,cor('#c9a56a'),0,.2,0,g);for(const s of[-1,1]){cx(.5,.34,.02,cor('#fffaf0'),1.1,.62,s*.37,g);cx(.3,.2,.025,cor(c),1.1,.62,s*.375,g);cx(1.6,.07,.02,cor(c),-.1,.3,s*.37,g)}cx(.5,.05,.56,cor('#8a5d3b'),-.3,.34,0,g);cx(.5,.05,.56,cor('#8a5d3b'),.45,.34,0,g)}}
+  m.sinc.push(()=>{if(!m.barcosPresos){m.barcosPresos=true;for(const b of m.barcos)m.c.add(b)}});
   /* casas às riscas, como as da praia */
   [[-6.6,9.4,'#e58a8a'],[6.8,9.4,'#f0c04a'],[12,9.4,'#6ab890'],[17,9.4,'#7fa6d8'],[-5.4,-8.6,'#7fa6d8'],[-17.4,-8.6,'#e58a8a'],[5.4,-8.6,'#6ab890'],[17.4,-8.6,'#f0c04a']].forEach(([x,z,c])=>m.casa(x,z,{w:3.6,d:3.2,riscas:c,por:c,flor:0,telh:'#d88a3a'}));
   /* salinas: montes brancos e a comporta */
   for(const[x,z,s]of[[-15.6,9,1.1],[-12.2,7.6,.9],[-17.6,7.4,1],[-18.8,10,.7]]){mesh(new T.ConeGeometry(1*s,1.5*s,12),cor('#fbfbf6',{roughness:.9}),x,.75*s,z+.9,m.g);m.roda(x,z+.9,.9*s,1)}
-  cx(.3,1.8,.3,cor('#6a4a34'),18.4,.9,-2.5,m.g);cx(.3,1.8,.3,cor('#6a4a34'),19.6,.9,-2.5,m.g);cx(1.5,.9,.14,cor('#7a5a3c'),19,seco?.5:1.5,-2.5,m.g);mesh(new T.TorusGeometry(.3,.06,8,14),cor('#4a4a52'),19,1.9,-2.3,m.g);m.roda(19,-2.2,.5,1);
+  cx(.3,1.8,.3,cor('#6a4a34'),18.4,.9,-2.5,m.g);cx(.3,1.8,.3,cor('#6a4a34'),19.6,.9,-2.5,m.g);m.comporta=cx(1.5,.9,.14,cor('#7a5a3c'),19,seco?.5:1.5,-2.5,m.g);m.comporta.userData.vivo=1;if(f.ave!==2)mesh(new T.TorusGeometry(.3,.06,8,14),cor('#4a4a52'),19,1.9,-2.3,m.g);m.roda(19,-2.2,.5,1);
   m.arvs([[-18.6,-9,1,'m'],[18.6,10.6,1,'m'],[3.6,-8.8,.9,'k'],[-3.6,9.8,.9,'t'],[18.8,7.6,.9,'t']]);
   m.placa(2.6,10.6,'Aveira. Count the bridges on the way in. Count them again on the way out. It never matches.');m.placa(2.6,-9,'North gate: Dune Boardwalk, to Cape Ondaria.');m.placa(16.8,-1.6,'Sluice gate. Opens the salt pans to the canals. Turn the wheel gently. It is older than you.');
   m.item(19.4,-6,'guia3',3);m.item(-19.4,1,'cafe',2);
   if(f.ave==1)AVE.forEach((q,i)=>{brilhoQ(m,q[0],q[1]+.9,'#7fe6ff',()=>f_()['ave'+i],2);m.ativ.push({x:q[0],z:q[1]+2,f:async()=>{await fala('',q[2]);if(!f_()['ave'+i]){f_()['ave'+i]=1;som.fx('item');if(i==2){f_().ave=2;await fala('','You got the sluice crank. Marnoto Júlio said the wheel is at the east end of the north canal.');grava();return vRefaz('aveira')}grava()}}})});
   if(f.ave==2)brilhoQ(m,19,-1.4,'#7fe6ff',()=>f_().ave>2,2.6);
-  m.ativ.push({x:19,z:-1.3,f:()=>CENAS_.aveComporta()})},
+  if(f.ave!==2)m.ativ.push({x:19,z:-1.3,f:()=>CENAS_.aveComporta()})},
  gente(){const f=f_(),t=(f.ave||0)<3,x0=vAberta(AVEC)&&t?5.2:0,o=[pes('aveM',914,'Marnoto Júlio',-10.2,6.8,.8,()=>CENAS_.aveira(),{q:()=>(f_().ave||0)<3}),
    pes('ave1',913,'Boatwoman',-8,.6,1.2,t?'I haven\'t poled a boat in a week. The canal\'s so low that the hull sits on the mud and sulks.':'Listen to that. Water under the hull. I\'d forgotten it makes a sound.'),
    pes('ave2',911,'Boy',6.6,7,-1,t?'They\'re not sad, they\'re THIRSTY. I tried to give one my juice. It looked at me like I was the problem.':'They waved at me from the canal. With the whole tail.'),
@@ -581,10 +585,10 @@ CENAS_.aveira=async()=>{const f=f_(),n='Marnoto Júlio';
  if(f.ave>=3)return fala(n,'Tide in, tide out, and everybody back where they belong. I oil the wheel every morning now. And I\'ve hung the crank on a nail. A high one.');
  if(!f.ave){await fala(n,'You\'ve seen the road, then. They\'re not being difficult. I am. Well. My sluice is.');await fala(n,'The gate between the salt pans and the canals has been stuck shut for a week. No fresh tide comes in. The canals are half mud and twice as salty as the sea, so they climbed out and lay down in the first shade they found.');await fala(n,'I had the crank for the wheel right here on my belt. Then I didn\'t. I set it down by one of my salt mounds, and something small has been digging in them ever since. Would you look? My back doesn\'t bend that way any more.');f.ave=1;grava();return vRefaz('aveira')}
  if(f.ave==1)return fala(n,'Three mounds, there, with the blue glint. It\'s in one of them. Mind your fingers.');
- return fala(n,'That\'s the one. The wheel\'s at the east end of the north canal. Turn it slowly, and stand back from the edge.')};
+ return fala(n,'That\'s the one. The wheel\'s at the east end of the north canal. Give it two turns. Then open the blue wheel by the south canal.')};
 CENAS_.aveComporta=async()=>{const f=f_();if(f.ave>=3)return fala('','The sluice gate is open. The tide comes and goes as it likes.');if(f.ave!=2)return fala('','A sluice gate with an iron wheel. The square hole in the middle is missing its crank.');
  if(!await Jornadas.canais())return;
- await CENA(async()=>{await legenda('You fitted the crank and leaned on it. The wheel complained for a full turn. Then the gate lifted, and the tide came in.',3800);som.fx('Water');for(let i=0;i<26;i++)part(19-Math.random()*12,.3,-2.6+Math.random()*.8,{vy:1.6,f:0,s:.4,s1:1,c:'#bfeeff',a:.7,v:1.4});
+ await CENA(async()=>{await legenda('The two canals are level. The last of the mud washes out to sea.',3800);som.fx('Water');for(let i=0;i<26;i++)part(19-Math.random()*12,.3,-2.6+Math.random()*.8,{vy:1.6,f:0,s:.4,s1:1,c:'#bfeeff',a:.7,v:1.4});
   await legenda('At the north gate, four more heads came up at once. The road emptied in less time than it takes to say so.',3400);som.cria(85);await fala('Marnoto Júlio','Hear that? That\'s Aveira breathing in. A week I\'ve been holding my breath with it.');await fala('Marnoto Júlio','Road\'s yours, Trainer. Take these. And if a Shrimpy ever offers you an iron crank, say thank you and bring it straight back.')});
  f.ave=3;await MUNDO.recebe('rebucado',1);await MUNDO.recebe('canja',3);grava();return vRefaz('aveira')};
 
