@@ -138,11 +138,21 @@ const Identidade=(()=>{
      for(const s of dupla)bloco(a,azul,s*1.69,1.32,1.612,.14,2.45,.09);
      bloco(a,azul,0,2.52,1.65,3.58,.12,.1);
      for(let j=0;j<11;j++)bloco(a,pau,1,4.43+.06*Math.sin(j),0,1.16,.061,.16).rotation.y=j*1.43;
-     for(const s of dupla)cilindro(a,telha,1+s*.08,4.78,0,.016,.53);
-     bola(a,cal,1,5,0,.31,.2,.17);bola(a,ferro,1.14,5,.06,.24,.13,.14);
-     cilindro(a,cal,.78,5.21,0,.063,.44);bola(a,cal,.77,5.43,0,.12,.11,.11);
-     cilindro(a,telha,.52,5.42,0,.009,.38,.067).rotation.z=pi/2;
    }
+   // Os ninhos partilham a malha do Storker, sem a tinta da estátua da praça.
+   const ninhos=casas.map(a=>{a.updateMatrix();return new T.Vector3(1,4.51,0).applyMatrix4(a.matrix)});
+   carrega(49).then(()=>{
+     const geo=geoDe(49,0),b=geo.boundingBox,escala=1.28/(b.max.y-b.min.y);
+     const aves=new T.InstancedMesh(geo.clone(),std({vertexColors:true,roughness:.62,envMapIntensity:.6}),ninhos.length);
+     ninhos.forEach((p,i)=>{
+       const angulo=p.x<0?.85:-.85;
+       p.y-=b.min.y*escala;
+       aves.setMatrixAt(i,new T.Matrix4().makeRotationY(angulo).scale(new T.Vector3().setScalar(escala)).setPosition(p));
+     });
+     aves.castShadow=aves.receiveShadow=true;
+     aves.name='Storker';
+     m.c.add(aves);
+   }).catch(e=>console.warn('Storker de Mertela',e));
  }
  function piodela(m,casas){
    const g=m.g,xisto=pedra('#635d58',21);
