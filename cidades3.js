@@ -7,7 +7,7 @@ function bairro(terra,d){d.id=terra+'_b';d.terra=terra;BAIRROS[terra]=d;
  MAPAS[d.id]=()=>{if(!d._volta){try{MAPAS[d.via||terra]()}catch(e){}}if(!d._volta)d._volta=[0,0,0];const R=rngT(d.id),m=new Mapa(d.id,{nome:d.nome,mus:d.mus||terra,luz:d.luz||'dia',cx:0,cz:-14,base:terra});m.fundo(...(d.fundo||[]));
   m.area(-3.4,-8,3.4,6);m.area(0,-17,10.5);m.area(-13,-21,13,-13);
   const rua=curva([[0,7],[0,0],[.6,-6],[0,-10]],2),sh=fita(rua,1.3,R);sh._org=1;m.cam(sh,d.piso||'terra');m.cam(cir(0,-17,6.2),d.piso2||'calc');m._lin=[[rua,1.6]];m.duro=(x,z)=>Math.hypot(x,z+17)<6.4||rua.some(p=>Math.hypot(x-p[0],z-p[1])<1.6);
-  const C=d.cores||[['#f4efe6','#b5552c']];[[-9.2,-24.6],[-3.2,-27.4],[3.4,-27.4],[9.4,-24.6],[-12.6,-17.4],[12.6,-17.4]].slice(0,d.casas||5).forEach(([x,z],i)=>{const c=C[i%C.length];m.casa(x,z,{c:c[0],t:c[1]})});
+  const C=d.cores||[['#f4efe6','#b5552c']],casas=[[-9.2,-24.6],[-3.2,-27.4],[3.4,-27.4],[9.4,-24.6],[-12.6,-17.4],[12.6,-17.4]].slice(0,d.casas||5);Vias.largo(m,d,casas);casas.forEach(([x,z],i)=>{const c=C[i%C.length];m.casa(x,z,Vias.ativo?{parede:c[0],telh:c[1],por:C[(i+1)%C.length][1]}:{})});
   m.arvs((d.arv||[[-6.4,-9.4,1,'b'],[6.4,-9.6,1,'b'],[0,-17,1.1,d.arvore??1]]));
   m.placa(1.9,-3,d.placa);if(d.placa2)m.placa(-4.6,-13.4,d.placa2);
   (d.itens||[]).forEach(([k,q,esc],i)=>m.item([-7.6,7.8,-10.4,10.6][i%4],[-13.6,-13.4,-20.4,-20.6][i%4],k,q||1,esc||0));

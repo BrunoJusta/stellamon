@@ -173,7 +173,8 @@ const Povoacoes=(()=>{
  function decorar(m){
    if(!Patrimonio.ativo)return;
    const g=m.g,id=m.id;
-   if(temas[id])for(const a of g.children)if(a.userData.fachada)fachada(id,a,a.userData.fachada);
+   const terra=Vias.ativo?id.replace(/_b$/,''):id;
+   if(temas[terra])for(const a of g.children)if(a.userData.fachada)fachada(terra,a,a.userData.fachada);
    if(id==='ondaria'){
      farol(g,-18.4,-11.4,11.27,1.337);
      // A arriba acompanha o perímetro do bloco de colisão original.
