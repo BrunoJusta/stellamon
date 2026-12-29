@@ -167,13 +167,15 @@ function relevo(m){const t=(m._f&&m._f[0])||'relva',amp={serra:7.5,neve:7.5,gelo
  const dEx=(x,z)=>{let d=1e9;for(const r of EX)d=Math.min(d,Math.hypot(Math.max(r[0]-x,0,x-r[2]),Math.max(r[1]-z,0,z-r[3])));return d},sm=v=>{v=Math.max(0,Math.min(1,v));return v*v*(3-2*v)};
  const ru=(x,z)=>.55+.25*Math.sin(x*.21+Math.sin(z*.17)*1.7)+.2*Math.sin(z*.33+x*.12+1.3)*Math.cos(x*.09-z*.05);
  let H=new Float32Array(nx*nz);for(let j=0;j<nz;j++)for(let i=0;i<nx;i++){const x=x0+i*S,z=z0+j*S,d=Math.min(m.dist(x,z)-1.2,dEx(x,z)-1.5);if(d<=1){continue}let sul=0;for(let q=1.5;q<=16;q+=1.5)if(m.livre(x,z-q)||m.livre(x-2,z-q)||m.livre(x+2,z-q)){sul=1;break}
-  H[j*nx+i]=amp*sm((d-1)/10)*ru(x,z)*(sul?.1:1)}
+  // Encostas assimétricas com vales sinuosos entre os cumes.
+  const vale=Math.abs(Math.sin(.108*x+.072*z+Math.sin(.19*z)));
+  H[j*nx+i]=amp*sm((d-1)/(8+3*vale))*ru(x,z)*(.44+.96*sm(vale))*(sul?.1:1)}
  for(let p=0;p<2;p++){const N=new Float32Array(nx*nz);for(let j=0;j<nz;j++)for(let i=0;i<nx;i++){let q=0,n=0;for(let a=-1;a<=1;a++)for(let c=-1;c<=1;c++){const I=i+a,K=j+c;if(I<0||K<0||I>=nx||K>=nz)continue;q+=H[K*nx+I];n++}N[j*nx+i]=H[j*nx+i]==0?0:q/n}H=N}
  const g=new T.PlaneGeometry((nx-1)*S,(nz-1)*S,nx-1,nz-1);g.rotateX(-PI/2);const P=g.attributes.position,U=g.attributes.uv,ox=x0+(nx-1)*S/2,oz=z0+(nz-1)*S/2;for(let k=0;k<P.count;k++){const i=k%nx,j=Math.floor(k/nx);P.setY(k,H[j*nx+i]-.06);U.setXY(k,(P.getX(k)+ox)/4.4,(P.getZ(k)+oz)/4.4)}{const I=g.index.array,N=[];for(let k=0;k<I.length;k+=3){const hA=H[Math.floor(I[k]/nx)*nx+I[k]%nx],hB=H[Math.floor(I[k+1]/nx)*nx+I[k+1]%nx],hC=H[Math.floor(I[k+2]/nx)*nx+I[k+2]%nx];if(hA>.001||hB>.001||hC>.001)N.push(I[k],I[k+1],I[k+2])}g.setIndex(N)}g.computeVertexNormals();
  const e=new T.Mesh(g,std({map:CHAO(t),roughness:.96}));e.position.set(ox,0,oz);e.receiveShadow=true;e.castShadow=false;e.userData.vivo=1;m.g.add(e);
  const alt=(x,z)=>{const fx=(x-x0)/S,fz=(z-z0)/S,i=Math.floor(fx),j=Math.floor(fz);if(i<0||j<0||i>=nx-1||j>=nz-1)return 0;const u=fx-i,v=fz-j,h=(a,c)=>H[c*nx+a];return (h(i,j)*(1-u)+h(i+1,j)*u)*(1-v)+(h(i,j+1)*(1-u)+h(i+1,j+1)*u)*v};m.alt=alt;
  for(const k in m.arv)for(const a of m.arv[k]){const y=alt(a[0],a[1]);if(y>.08)a[4]=y-.1}return 1}
-{const A0=Mapa.prototype.acaba;Mapa.prototype.acaba=function(){try{if(!this.dentro&&!this.semFecho)this._fechou=fecha(this)}catch(e){console.warn('fecha',this.id,e)}try{if(!this.dentro&&!this.semFecho&&!this.semRelevo&&TROCOS.some(t=>t.id==this.id))relevo(this)}catch(e){console.warn('relevo',this.id,e)}return A0.call(this)}}
+{const A0=Mapa.prototype.acaba;Mapa.prototype.acaba=function(){try{if(!this.dentro&&!this.semFecho)this._fechou=fecha(this)}catch(e){console.warn('fecha',this.id,e)}try{if(!this.dentro&&!this.semFecho&&!this.semRelevo&&(TROCOS.some(t=>t.id==this.id)||/^r[0-9]+$/.test(this.id)))relevo(this)}catch(e){console.warn('relevo',this.id,e)}return A0.call(this)}}
 
 /* ===== ROTAS DESENHADAS: cinco troços deixam de ser o caminho genérico e passam a ter planta própria (clareiras, pontes, lago e duas grutas) ===== */
 const lagoM=(m,x0,z0,x1,z1,c='#3a90bd')=>{const g=new T.PlaneGeometry(x1-x0,z1-z0,1,1);g.rotateX(-PI/2);const w=new T.Mesh(g,matAgua(c));w.position.set((x0+x1)/2,.05,(z0+z1)/2);w.userData.vivo=1;m.g.add(w);(m._semArv??=[]).push([x0-.6,z0-.6,x1+.6,z1+.6])};

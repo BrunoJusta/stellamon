@@ -60,7 +60,7 @@ const casinha2=(id,nome,mus,sai,c,t,chao_='mad')=>MAPAS[id]=()=>{const m=sala(id
 /* estado e ajudas de história */
 const OBJ=[];const Fl=(k,v=1)=>{f_()[k]=v};
 const diz_=(n,...t)=>async()=>{for(const q of t)await fala(n,q)};
-const pes=(k,id,n,x,z,ry,t,o={})=>({k,id,n,x,z,ry,f:typeof t=='function'?t:Array.isArray(t)?async()=>{for(const q of t)await fala(n,q)}:()=>fala(n,t),...o});
+const pes=(k,id,n,x,z,ry,t,o={})=>({k,id,n,x,z,ry,civil:typeof t==="string"||Array.isArray(t),f:typeof t=='function'?t:Array.isArray(t)?async()=>{for(const q of t)await fala(n,q)}:()=>fala(n,t),...o});
 const trei=(k,id,n,x,z,ry,antes,eq,fim,dep,o={})=>({k,id,n,x,z,ry,f:()=>fala(n,dep),tr:tr(k,antes,eq,fim,o)});
 const luta=async(nome,gente,eq,o={})=>{const v=await combate({tipo:'treinador',nome,gente:[].concat(gente),eq:eq.map(([n,l,g,x],i)=>cria(n,l,{iv:o.iv??14,s:x??shinyDe(nome,n,i),na:['at','at'],g:g||undefined})),ia:o.ia??.75,din:o.din??Math.max(...eq.map(e=>e[1]))*60,...o});if(v=='perdeu'){await MUNDO.derrota();return 0}return 1};
 const EQR=()=>[cria(28,Math.max(...J.eq.map(m=>m.l)),{iv:24,s:0,g:['palpite','raio','quebranto','calma']})];
