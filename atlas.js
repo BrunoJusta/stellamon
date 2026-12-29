@@ -68,7 +68,7 @@ const Atlas=(()=>{
  }
  function diario(registo){
    let filtro='open';
-   const missoes=Object.values(BAIRROS).filter(d=>J.vi[d.id]||J.reg?.[d.id]||J.fl['q_'+d.id+'_q']);
+   const missoes=Object.values(BAIRROS).filter(d=>d.q&&(J.vi[d.id]||J.reg?.[d.id]||J.fl['q_'+d.id+'_q']));
    new Tela({cls:'atl',sel:filtro,semHover:true,html(s){
      const lista=missoes.filter(d=>!!J.fl['q_'+d.id+'_q']===(filtro==='done'));
      const tabs=[['open','Requests'],['done','Completed'],['log','Area log']];
@@ -78,10 +78,10 @@ const Atlas=(()=>{
      <div style="margin-top:10px;font-weight:600;font-size:1.2em">${objetivo()||'Explore Stella.'}</div></div>
      <div class="lote" style="margin:21px 5px;font-size:${PE?13:19}px">${tabs.map(([k,t])=>`<button data-a="${k}" class="escolha ${k===filtro?'marca':''} ${s===k?'foco':''}" style="padding:10px">${t}</button>`).join('')}</div>
      ${lista.map(d=>{
-       const q=d.q,vi=J.dx[q.quer],feito=filtro==='done';
-       return `<div class="pedido">${vi?`<img alt="" src="${des(q.quer)}" width="${PE?52:88}" height="${PE?52:88}">`:'★'}
-       <div><b>${d.nome}</b><small>${q.n} · ${feito?'Completed':vi===2?'Ready to show':vi?'Catch '+B[q.quer][0]:'Find the Stellamon'}</small>
-       <div style="margin:7px 0">${feito?q.depois:q.pede.at(-1)}</div><small>${IT[q.premio[0]]?.[0]||q.premio[0]} × ${q.premio[1]||1}</small></div></div>`;
+       const q=d.q,feito=filtro==='done';
+       return `<div class="pedido">${feito?`<img alt="" src="${des(q.quer)}" width="${PE?52:88}" height="${PE?52:88}">`:''}
+       <div><b>${d.nome}</b><small>${q.n}${feito?' · '+B[q.quer][0]:''}</small>
+       <div style="margin:7px 0">${feito?q.depois:q.pista||'Ask the local resident for a clue.'}</div><small>${IT[q.premio[0]]?.[0]||q.premio[0]} × ${q.premio[1]||1}</small></div></div>`;
      }).join('')||`<p class="folha">${filtro==='open'?'Visit new neighbourhoods to discover requests.':'Completed requests will appear here.'}</p>`}</div>`;
    },on(a){if(a==='log')return registo();this.sel=filtro=a;this.pinta()},volta(){this.fecha()}});
  }
