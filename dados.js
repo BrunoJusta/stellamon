@@ -322,6 +322,7 @@ const golpesDe=(n,l)=>{const a=aprende(n).filter(q=>q[0]<=l).map(q=>q[1]);return
 EVO[173]=[174,55];EVO[188]=[189,28];EVO[191]=[192,30];EVO[197]=[198,32];EVO[199]=[200,28];
 /* itens: nome, ícone, bolso, preço, descrição, efeito */
 const IT={
+promessa:['Eternal Promise','sparkle','chave',0,'Keep Inesvéu and Pedrocru together in your team. Each takes 10% less direct damage.',{}],
 guia:['Guiding Star','cap_guia','capturar',200,'Lights the way for a wild Stellamon and invites it to come with you.',{ap:1}],
 guia2:['Silver Star','cap_guia2','capturar',500,'A brighter star. Stellamon trust it faster.',{ap:1.5}],
 guia3:['Golden Star','cap_guia3','capturar',1000,'Prof. Nónio swears that it\'s almost impossible to resist.',{ap:2}],

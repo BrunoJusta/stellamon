@@ -71,18 +71,18 @@ const Atlas=(()=>{
    const missoes=Object.values(BAIRROS).filter(d=>d.q&&(J.vi[d.id]||J.reg?.[d.id]||J.fl['q_'+d.id+'_q']));
    new Tela({cls:'atl',sel:filtro,semHover:true,html(s){
      const lista=missoes.filter(d=>!!J.fl['q_'+d.id+'_q']===(filtro==='done'));
-     const tabs=[['open','Requests'],['done','Completed'],['log','Area log']];
+     const tabs=[['open','Requests'],['stories','Side Stories'],['legends','Legends of Stella'],['done','Completed'],['log','Area log']];
      return fundo('#136680','#101b39')+topo('Journal','book-open')+voltarB()+`
      <div class="painel" data-rol style="inset:${PE?'96px 14px 18px':'128px 12% 44px'};font-size:${PE?16:22}px">
      <div class="folha"><div class="sob">Main story · ${J.ins}/8 badges</div>
      <div style="margin-top:10px;font-weight:600;font-size:1.2em">${objetivo()||'Explore Stella.'}</div></div>
      <div class="lote" style="margin:21px 5px;font-size:${PE?13:19}px">${tabs.map(([k,t])=>`<button data-a="${k}" class="escolha ${k===filtro?'marca':''} ${s===k?'foco':''}" style="padding:10px">${t}</button>`).join('')}</div>
-     ${lista.map(d=>{
+     ${filtro==='done'?(J.fl.alc===3?Historias.diario('legends'):'')+(J.fl.chv===3?Historias.diario('stories'):''):''}${Historias.diario(filtro)||lista.map(d=>{
        const q=d.q,feito=filtro==='done';
        return `<div class="pedido">${feito?`<img alt="" src="${des(q.quer)}" width="${PE?52:88}" height="${PE?52:88}">`:''}
        <div><b>${d.nome}</b><small>${q.n}${feito?' · '+B[q.quer][0]:''}</small>
        <div style="margin:7px 0">${feito?q.depois:q.pista||'Ask the local resident for a clue.'}</div><small>${IT[q.premio[0]]?.[0]||q.premio[0]} × ${q.premio[1]||1}</small></div></div>`;
-     }).join('')||`<p class="folha">${filtro==='open'?'Visit new neighbourhoods to discover requests.':'Completed requests will appear here.'}</p>`}</div>`;
+     }).join('')||(filtro==='done'&&(J.fl.chv===3||J.fl.alc===3)?'':`<p class="folha">${filtro==='open'?'Visit new neighbourhoods to discover requests.':'Completed requests will appear here.'}</p>`)}</div>`;
    },on(a){if(a==='log')return registo();this.sel=filtro=a;this.pinta()},volta(){this.fecha()}});
  }
  function mapa(){
