@@ -36,3 +36,18 @@ Não há modo offline: o jogo precisa de rede para carregar.
 - `icons/`: ícones da app instalada.
 
 Os ficheiros `.js` da raiz são o jogo já montado para servir.
+
+## Luz de Stella (versão gráfica 3)
+
+O novo visual fica ativo por defeito. Para comparar, abre o mesmo endereço
+com `?v3=0` no fim (por exemplo, `http://localhost:8000/?v3=0`).
+O atalho antigo `?v2=0` desativa os dois conjuntos de efeitos.
+
+O ficheiro `luz.js` contém o céu animado, a paleta, as flores de Vianela
+e o cálculo das sombras de contacto. Estas sombras precisam de WebGL 2
+e ficam desligadas em dispositivos com ponteiro principal tátil.
+O jogo mantém a redução automática de efeitos em telemóveis mais lentos.
+
+Para atualizar uma instalação anterior, copia index.html, luz.js, visual2.js,
+historia.js e mapas.js em conjunto. Mantém o mesmo endereço e perfil do
+browser para acederes às gravações anteriores.

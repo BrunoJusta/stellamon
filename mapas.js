@@ -93,7 +93,7 @@ MAPAS.vianela=()=>{const m=new Mapa('vianela',{nome:'Vianela',mus:'vianela',cx:2
  m.alta(3.4,1,11,6.8,'jardim',5);m.charco(13,1.6,17.8,6,'jardimA',2);m.placa(-3.1,-8.4,'Vianela, the village that sings before it wakes up.');m.placa(24.8,-4.7,'East: Pumpkin Path and Barcela.');m.placa(3,7.8,'Vianela Gardens. Step on the flowers and you\'ll meet Dona Aurora\'s broom.');
  banca(m,-6.4,2.4,'#e0382a','#fff8e8',g=>{for(let i=0;i<5;i++)pote(g,-.9+i*.45,.1,.32,['#c0623a','#2f5fb0','#d98a3a'][i%3],.86)});banca(m,-9.8,-8.6+.1,'#2f6fe0','#fff8e8',g=>{for(let i=0;i<14;i++)mesh(new T.IcosahedronGeometry(.08,1),cor(i%2?'#ff9a1f':'#c8372c'),-.9+i*.14,.92,.1+(i%3)*.12,g)});
  m.item(-20.6,8.8,'guia',3);m.item(25.4,8,'cha',2);m.item(-20.8,-14,'canela',1,1);
- m.vai(26.4,-8.4,28,-4.4,'r1',-1.2,0.5,PI/2);m.mata(-34,-30,42,12,[0,1,0,4]);m.relva(6500);m.sp=[0,3];m.montes(undefined,-34);return m.acaba()};
+ m.vai(26.4,-8.4,28,-4.4,'r1',-1.2,0.5,PI/2);m.mata(-34,-30,42,12,[0,1,0,4]);m.relva(6500);m.sp=[0,3];m.montes(undefined,-34);const vila=m.acaba();StellaLuz.jardim(vila);return vila};
 /* ===== CAMINHO DAS ABÓBORAS ===== */
 MAPAS.r1=()=>{const m=new Mapa('r1',{nome:'Pumpkin Path',mus:'caminho',cx:24,cz:-14});m.fundo();m.area(-3,-4,29,5).area(17,-24,29,-3).area(17,-33,54,-22);
  m.cam(ret(-6,-.6,24.4,1.6),'terra').cam(ret(22,-27.4,24.4,1.6),'terra').cam(ret(22,-29,58,-26.8),'terra');m.duro=(x,z)=>z>-.8&&z<1.8&&x<24.6||x>21.8&&x<24.6&&z<1.8&&z>-29||z<-26.6&&z>-29.2&&x>22;
