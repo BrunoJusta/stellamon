@@ -25,9 +25,9 @@ Object.assign(ROSTO,{
  928:{y:1.31,iris:'#7a5a3a',iris2:'#3e2a18',sob:'#33201a',cab:[.045,.02,.012],esp:.013,ang:.1,boca:'serio',pele:'#ba8560',lash:'#1e1410'},
  929:{y:1.31,iris:'#5a7a9a',iris2:'#2f4358',sob:'#c4c4c8',cab:[.71,.71,.75],esp:.009,ang:-.06,boca:'serio',ruga:1,pele:'#a87858',lash:'#5a5254'}});
 ROSTO[930]={y:1.31,iris:'#6f8fa8',iris2:'#3d566a',sob:'#9a7450',cab:[.49,.26,.1],esp:.008,ang:.02,boca:'riso',pestana:1,pele:'#cf9a78',lash:'#5a4030',oc:[.75,.2,.2]};
-for(let i=931;i<935;i++)ROSTO[i]={...ROSTO[917]};
+for(let i=931;i<935;i++)ROSTO[i]={...ROSTO[917]};ROSTO[936]={y:1.31,iris:'#5a4030',iris2:'#2e1e14',sob:'#3a302c',cab:[.05,.03,.025],esp:.016,ang:.16,boca:'serio',pele:'#e6b48e',lash:'#1e1410'};ROSTO[937]={y:1.31,iris:'#4a3a30',iris2:'#241a14',sob:'#221e22',cab:[.02,.015,.02],esp:.008,ang:.03,boca:'riso',pestana:1,pele:'#f4d3be',lash:'#1a1416'};
 ROSTO[935]={y:1.31,iris:'#6a4a34',iris2:'#3a2619',sob:'#2e221c',cab:[.047,.025,.017],esp:.012,ang:.04,boca:'canto',pele:'#cf9a78',lash:'#2a1e19',oc:[.48,.48,.53]};
-for(let i=905;i<936;i++)RIG[i]=[[.085,.68,0],[.14,1.03,0],[1.08,0]];
+for(let i=905;i<938;i++)RIG[i]=[[.085,.68,0],[.14,1.03,0],[1.08,0]];
 
 /* variantes de pessoas: o mesmo modelo com outro tom de pele (e, na estudante, outra roupa). VARG[id]=[modelo base, trocas de cor [r,g,b,R,G,B], escala] */
 /* a estudante: parte da menina, mas os dois totós passam a um rabo de cavalo atrás e ganha a capa negra pelas costas */
@@ -68,7 +68,7 @@ const VARG={};{const hx=c=>'#'+c.map(v=>v.toString(16).padStart(2,'0')).join('')
  nova(940,908,D);nova(941,908,Mm);nova(942,911,D);nova(943,911,Mm);nova(944,912,D);nova(945,912,L);nova(946,913,D);nova(947,913,Mm);nova(948,914,D);nova(949,914,L);nova(950,915,D);nova(951,915,Mm);nova(952,916,D);nova(953,916,Mm);
  /* estudante: o traje preto com gola branca, à escala de adulta */
  const TR=[[248,184,48,34,34,42],[248,192,96,34,34,42],[224,56,40,30,30,36],[216,56,40,30,30,36]];nova(954,912,null,TR,.97,estudanteF);nova(955,912,L,TR,.97,estudanteF);nova(956,912,D,TR,.97,estudanteF);for(const k of[954,955,956])VARG[k][4]=[915]}
-const VARS={908:[940,941],911:[942,943],912:[944,945],913:[946,947],914:[948,949],915:[950,951],916:[952,953]},VFIX=/^(Traveler|Dona Aurora|Grandmother|Dad|Little André|André's Grandpa|Mr\. Joaquim|Healer|Shopkeeper|Rita|André|\?\?\?)$/,VFEM=/Leonor|Inês|Marta|Sofia|Beatriz|Mariana|Carolina|Joana|Matilde|Helena|Clara|Teresa/;
+const VARS={908:[940,941],911:[942,943],912:[944,945],913:[946,947],914:[948,949],915:[950,951],916:[952,953]},VFIX=/^(Traveler|Dona Aurora|Grandmother|Dad|Little André|André's Grandpa|Mr\. Joaquim|Healer|Shopkeeper|Rita|André|\?\?\?)$/,VFEM=/Leonor|Inês|Marta|Sofia|Beatriz|Mariana|Carolina|Joana|Matilde|Helena|Clara|Sophia|Teresa/;
 function varN(n){if(n._v||!VARS[n.id]||VFIX.test(n.n||'')||(typeof MAPA!='undefined'&&MAPA&&MAPA.id=='sonho'))return n;n._v=1;let h=7;for(const c of (n.n||'')+'|'+(n.k||''))h=(h*31+c.charCodeAt(0))>>>0;
  if(n.id==915&&(VFEM.test(n.n||'')||(!/Hugo|Vasco|Vicente|Filipe|Groom|Dancer/.test(n.n||'')&&(h>>>4)%2))){n.id=[954,955,956][h%3];return n}
  const q=h%4;if(q>1)n.id=VARS[n.id][q-2];return n}

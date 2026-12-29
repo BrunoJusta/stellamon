@@ -868,3 +868,10 @@ VARG[290]=[190,[],1,cabecouroNu];RG[290]=RG[190];EXTRA.t[290]=EXTRA.t[190];VARG[
  const R0=MAPAS.r5,MX=-4.4,MZ=-21.4;MAPAS.r5=()=>{const m=R0();if(typeof J=='undefined'||!J||!J.fl||J.fl.cab!=1)return m;
   pele(291).then(e=>{e.o.position.set(MX,-.03,MZ);e.o.rotation.set(-.35,.5,.3);(m.c||m.g).add(e.o);m._masc=e.o}).catch(()=>{});m.roda(MX,MZ,.5,1);
   m.ativ.push({x:MX,z:MZ+.8,f:async()=>{const f=f_();if(f.cab!=1)return;await fala('','Something round is sticking out of a snowdrift. Two horns with a red stripe each, and a crack down the middle.');som.fx('captou');await fala('','A papier-mâché mask, cold but in one piece. The paint hasn\'t even run.');f.cab=2;m._masc?.parent?.remove(m._masc);m._masc=null;aviso('Take the mask back to Trasmonte','sim');grava()}});return m}}
+
+/* Edgar: saiu da Liga quando o Vasco chegou e ficou em Estela. Uma desforra por dia, depois do campeão */
+FORTE('edg','Edgar',926,'estela',-2.6,2.6,.5,[[140,0],[63,0],[118,0],[39,1],[138,1],[168,2]],{arena:'serra',
+ antes:'They gave my room at the League to a sailor! Fine. I\'ve crossed two deserts and a swamp. I can cross a beach.',outra:'You again! Good. The dunes are lovely, but they don\'t fight back.',
+ pergunta:'Loser does the winner\'s laundry! Kidding! Mostly! Battle?',nao:'Then I\'ll go and look at the sea. It\'s the only thing here I haven\'t walked across.',
+ fim:'HA! That\'s an adventure!',ganhou:'I\'m putting you in my book. You\'re going to be taller in it.',ganhouN:'Another chapter! At this rate you get your own book.',
+ amanha:['One battle a day. My boots need to dry.','Tomorrow! I\'m writing today\'s battle down while I still remember it my way.','Come back tomorrow. The wind stole my hat and I have to go and argue with it.']});
