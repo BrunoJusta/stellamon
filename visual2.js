@@ -163,12 +163,12 @@ function liga(){pos();{const gl=ren.getContext();TIPO=ren.capabilities.isWebGL2&
  defM(matF,'V2_FOLHA');const planta0=planta;planta=function(p,k,L,s){if(L.length&&!ARVG[k])ARVG[k]=marca(FEITIO[k]());return planta0(p,k,L,s)};
  const cozer0=cozer;cozer=function(grp){grp.traverse(m=>{if(!m.isMesh)return;const a=m.material;if(m.isInstancedMesh){if(m.geometry.type=='PlaneGeometry'&&!m.geometry.attributes.aL&&a.side==T.DoubleSide){const u=m.geometry.attributes.uv,L=new Float32Array(u.count*3);for(let i=0;i<u.count;i++){L[i*3]=u.getX(i);L[i*3+1]=u.getY(i);L[i*3+2]=1}m.geometry.setAttribute('aL',new T.BufferAttribute(L,3));a.vertexColors=true;defM(a,'V2_FOLHA')}return}
    if(!Array.isArray(a)&&a.isMeshStandardMaterial&&a.vertexColors&&a.roughness==.95&&!a.map){m.userData.vivo=1;if(!a.defines?.V2_ROCHA&&a.defines?.V2_ROCHA!==''){tapa(a)}defM(a,'V2_ROCHA')}});return cozer0(grp)};
- const cam0=Mapa.prototype.cam;Mapa.prototype.cam=function(sh,t='calc',e){cam0.call(this,sh,t,e);if(t=='calc'||t=='pedra'||typeof t!='string')return this;try{
+ const cam0=Mapa.prototype._cam;Mapa.prototype._cam=function(sh,t='calc',e){cam0.call(this,sh,t,e);if(t=='calc'||t=='pedra'||typeof t!='string')return this;try{
    const pts=sh.getPoints(10),n=pts.length;if(n<3)return this;let A=0;for(let i=0;i<n;i++){const a=pts[i],b=pts[(i+1)%n];A+=a.x*b.y-b.x*a.y}const sg=A>0?1:-1,W=.55,esc=e||3.4,P=[],C=[],Uv=[],nm=i=>{const a=pts[(i-1+n)%n],b=pts[(i+1)%n],dx=b.x-a.x,dy=b.y-a.y,l=Math.hypot(dx,dy)||1;return[dy/l*sg,-dx/l*sg]};
    for(let i=0;i<n;i++){const j=(i+1)%n,a=pts[i],b=pts[j],na=nm(i),nb=nm(j),q=[[a.x-na[0]*.08,a.y-na[1]*.08,1],[b.x-nb[0]*.08,b.y-nb[1]*.08,1],[b.x+nb[0]*W,b.y+nb[1]*W,0],[a.x-na[0]*.08,a.y-na[1]*.08,1],[b.x+nb[0]*W,b.y+nb[1]*W,0],[a.x+na[0]*W,a.y+na[1]*W,0]];for(const v of q){P.push(v[0],0,-v[1]);C.push(1,1,1,v[2]*(sh._trilho?.72:1));Uv.push(v[0]/esc,-v[1]/esc)}}
    const g=new T.BufferGeometry;g.setAttribute('position',new T.Float32BufferAttribute(P,3));g.setAttribute('color',new T.Float32BufferAttribute(C,4));g.setAttribute('uv',new T.Float32BufferAttribute(Uv,2));g.computeVertexNormals();const nn=g.attributes.normal;for(let i=0;i<nn.count;i++)nn.setXYZ(i,0,1,0);
    // As fitas dos trilhos podem vir no sentido contrário ao dos polígonos.
-   if(sh._trilho){
+   if(sh._trilho||this.base||this._feito){
      const idx=[];
      for(let i=0;i<P.length/3;i+=3){
        const j=3*i;

@@ -38,7 +38,12 @@ class Mapa{constructor(id,o){Object.assign(this,{id,nome:'',luz:'dia',mus:'camin
   const P=[],nx=Math.max(2,Math.ceil((x1-x0)/.9)),nz=Math.max(2,Math.ceil((z1-z0)/.9));
   for(let i=0;i<=nx;i++){const x=x0+(x1-x0)*i/nx;P.push(new T.Vector2(x,-fS(x)))}for(let i=0;i<=nz;i++){const z=z1-(z1-z0)*i/nz;P.push(new T.Vector2(x1+o(z,2),-z))}
   for(let i=0;i<=nx;i++){const x=x1-(x1-x0)*i/nx;P.push(new T.Vector2(x,-fN(x)))}for(let i=0;i<=nz;i++){const z=z0+(z1-z0)*i/nz;P.push(new T.Vector2(x0-o(z,4),-z))}return new T.Shape(P)}
- _cam(sh,t='calc',e){chao(this.g,sh,t=='calc'?calcT:t=='terra'?terT:t=='pedra'?tx('lj',lajeT):typeof t=='string'?CHAO(t):t,e||(t=='calc'?2.6:3.4),t=='terra'?.006:t=='calc'?.014:t=='pedra'?.024:.016);return this}
+ _cam(sh,t='calc',e){
+  if(Trilhos.ativo&&sh._eixo&&!this.dentro){
+   sh._trilho=true;
+   (this._faixas??=[]).push([...sh._eixo,t]);
+  }
+  chao(this.g,sh,t=='calc'?calcT:t=='terra'?terT:t=='pedra'?tx('lj',lajeT):typeof t=='string'?CHAO(t):t,e||(t=='calc'?2.6:3.4),t=='terra'?.006:t=='calc'?.014:t=='pedra'?.024:.016);return this}
  bloco(x0,z0,x1,z1,h=1){this.col.push({x0,z0,x1,z1,h});return this}roda(x,z,r,h=1){this.col.push({x,z,r,h});return this}
  casa(x,z,o={}){const w=o.w||4.2,d=o.d||3.6;casa(this.g,{x,z,...o});this.bloco(x-w/2-.15,z-d/2-.15,x+w/2+.15,z+d/2+.12,5);if(o.vai){const dx=o.loja?0:-w*.22;this.portas.push({x:x+dx,z:z+d/2+.3,r:.62,...o.vai})}return this}
  arvs(L){for(const [x,z,s=1,k=0] of L){(this.arv[k]??=[]).push([x,z,s]);const r={0:.34,1:.34,2:.3,3:.4,4:.3,h:.55,r:.55,b:.5,a:.42}[k]??.38;if(r)this.roda(x,z,r*s,'abhrfkj'.includes(k)?.6:3)}return this}

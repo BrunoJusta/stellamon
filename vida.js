@@ -32,21 +32,22 @@ const Vida=(()=>{
  }
  function margens(m){
    // Faixa de terra com opacidade decrescente e coordenadas iguais às do trilho.
-   if(!m._trilhos||m.id==='r7')return;
+   if(!m._faixas)return;
    const pos=[],uv=[],cores=[],idx=[];
-   for(const L of m._trilhos)for(let i=0;i<L.length;i++){
+   for(const [L,w,piso] of m._faixas.filter(q=>q[2]==='terra'))for(let i=0;i<L.length;i++){
      const [x,z]=L[i],a=L[Math.max(0,i-1)],b=L[Math.min(i+1,L.length-1)];
      const dx=b[0]-a[0],dz=b[1]-a[1],l=Math.hypot(dx,dz)||1;
      for(const lado of [-1,1]){
        let n=pos.length/3;
        for(const r of [.88,1.21,1.51+.16*Math.sin(x*3+z)]){
-         const u=x-lado*dz*r/l,v=z+lado*dx*r/l;
+         const u=x-lado*dz*r*w/l,v=z+lado*dx*r*w/l;
          pos.push(u,.009,v);uv.push(u/3.4,v/3.4);
          cores.push(1,1,1,m.nada(u,v)?0:r<1?.74:r<1.3?.29:0);
          if(i&&r>.9)idx.push(n-7,n-6,n,n-7,n,n-1);n++;
        }
      }
    }
+   if(!idx.length)return;
    const geo=new T.BufferGeometry();
    for(const [k,v,n] of [['position',pos,3],['uv',uv,2],['color',cores,4]])geo.setAttribute(k,new T.Float32BufferAttribute(v,n));
    geo.setIndex(idx);geo.computeVertexNormals();
