@@ -601,11 +601,11 @@ vila({...ALCC,nome:'Alcoba',ult:'r8c',terra:'obela',rid:'r8d',base:'r8',rnome:'M
   m.placa(2.6,10.6,'Alcoba. The monastery kitchen has a river running through it. The fish swim in by themselves.');m.placa(2.6,-9,'South gate, through the monastery: Monks\' Walk, to Obela.');m.placa(-9.6,3.8,'The Cloister. Two plinths, foot to foot, "so that on the last day the first thing each of them sees is the other".');
   m.item(18.6,7.6,'guia3',3);m.item(-18.8,-6.6,'canja',2);
   if(f.alc==1)ALC.forEach((q,i)=>{brilhoQ(m,q[0],q[1],'#ffffff',()=>f_()['alc'+i]);m.ativ.push({x:q[0],z:q[1],f:async()=>{if(f_()['alc'+i])return fala('','Only leaves here now.');f_()['alc'+i]=1;som.fx('item');await fala('',['A white flower, open, with the dew still on it.','A second white flower. It was growing in a crack in the wall, where nobody would have planted it.','The third white flower. Something has kept the weeds away from it very carefully.'][alcN()-1]);aviso(`${alcN()} of 3 white flowers`,'sim');if(alcN()==3)await fala('','Three white flowers. Inesvéu is waiting on her plinth.');grava()}})})},
- gente(){const f=f_(),t=(f.alc||0)<3,px=vAberta(ALCC)&&t?4.6:0,o=[pes('alcB',914,'Brother Bernardo',-9.4,2.6,.9,()=>CENAS_.alcoba(),{q:()=>(f_().alc||0)<3}),
+ gente(){const f=f_(),t=(f.alc||0)<3,px=vAberta(ALCC)&&t?-2.6:0,o=[pes('alcB',914,'Brother Bernardo',-9.4,2.6,.9,()=>CENAS_.alcoba(),{q:()=>(f_().alc||0)<3}),
    pes('alc1',913,'Cook',9.6,4.6,-1.1,t?'I cook for ninety monks and one stone lady. She never eats. I leave a plate anyway. It\'s manners.':'Two plates now. They don\'t eat those either. I\'ve never been happier to waste food.'),
    pes('alc2',914,'Novice',5.6,-6.4,.5,t?'He hasn\'t moved from that gate in a month. I walk round him. I say good morning. I think he nods. It might be the wind.':'They stand so close that you can\'t get a broom between them. I\'ve stopped trying.'),
    pes('alc3',908,'Pilgrim',-6.4,7,1.4,'I\'m walking to the end of the land. Everyone tells me it\'s that way. Everyone points somewhere different.'),
-   {k:'alcI',id:195,n:'Inesvéu',x:-13.6,z:6.6,ry:0,f:()=>CENAS_.alcInes()},{k:'alcP',id:196,n:'Pedrocru',x:t?px:-13.6,z:t?-13:8.8,ry:t?0:PI,f:()=>CENAS_.alcPedro()}];return o},
+   {k:'alcI',id:195,n:'Inesvéu',x:-13.6,z:6.6,ry:0,f:()=>CENAS_.alcInes()},{k:'alcP',id:196,n:'Pedrocru',x:t?px:-13.6,z:t?(px?-9.2:-13):8.8,ry:t?0:PI,f:()=>CENAS_.alcPedro()}];return o},
  bloq:()=>CENAS_.alcPedro()});
 CENAS_.alcoba=async()=>{const f=f_(),n='Brother Bernardo';
  if(f.alc>=3)return fala(n,'Face to face again. I\'ve told the abbot that if anyone moves that plinth a second time, he can carry it back himself.');
