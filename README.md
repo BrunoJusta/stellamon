@@ -48,7 +48,7 @@ e o cálculo das sombras de contacto. Estas sombras precisam de WebGL 2
 e ficam desligadas em dispositivos com ponteiro principal tátil.
 O jogo mantém a redução automática de efeitos em telemóveis mais lentos.
 
-Para atualizar uma instalação anterior, copia index.html, luz.js, visual2.js, arquitetura.js, pecas.js,
+Para atualizar uma instalação anterior, copia index.html, luz.js, visual2.js, arquitetura.js, lugares.js, pecas.js,
 historia.js e mapas.js em conjunto. Mantém o mesmo endereço e perfil do
 browser para acederes às gravações anteriores.
 
@@ -67,3 +67,10 @@ lenda de Stella. Os relógios e sinos são decorativos.
 Para comparar, recarrega o jogo com o parâmetro desejado. No ecrã inicial
 vêem-se os telhados e a igreja de Vianela. No jogo, segue a calçada até
 ao chafariz para ver as portadas, as varandas e as bancas do mercado.
+
+## Detalhes locais
+
+O módulo `lugares.js` acrescenta hortênsias e revestimento ao chafariz de Vianela,
+cerâmica ao mercado de Barcela, sacadas e treliças a Ribera e quintas, xisto
+e uma parreira a Dourin. Usa `?semLugares` para comparar apenas esta camada.
+As quintas ao fundo são elementos de cenário.
