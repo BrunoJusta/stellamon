@@ -56,7 +56,7 @@ const Vida=(()=>{
  }
  function monta(m){
    if(!m._f||m.dentro||m.semFecho||m.id.startsWith('ar_')||!m.areas.length||m.luz==='abismo')return;
-   const vila=local(m.id),R=rngT('vida'+m.id),fumos=[],panos=[],aves=[],sestas=[];
+   const vila=local(m.id),R=rngT('vida'+m.id),fumos=[],panos=[],aves=[],juntoAsArvores=[];
    margens(m);
    m.g.updateMatrixWorld(true);
    m.g.traverse(o=>{
@@ -79,10 +79,10 @@ const Vida=(()=>{
        a.i.scale.setScalar(a.esc=(voa?(id===49?1.13:.66):.55)/a.geo.userData.h);
        a.alt=a.esc*a.geo.userData.h;
        a.o.userData.ambiente=true;m.c.add(a.o);
-       a.voa=+voa;a.dorme=+!voa;
-       a.poe(x,z,.43+i);
+       a.voa=+voa;
+       a.poe(x,z,voa?.43+i:.65-.32*i);
        if(voa){a.asa=1;aves.push({a,i})}
-       else{sestas.push({a,i});a.o.position.y=m.alt?.(x,z)||0}
+       else{juntoAsArvores.push({a,rumo:a.ry});a.o.position.y=m.alt?.(x,z)||0}
      }catch(e){console.warn('Fauna',id,e)}
    }
    function inicia(){
@@ -159,10 +159,10 @@ const Vida=(()=>{
        }
        a.o.position.y=4.68+i*.36+Math.sin(u*2)*.47;a.o.rotation.z=.14*Math.sin(u);
      }
-     for(const {a,i} of sestas){
-       a.up(dt);a.i.rotation.z=1.18;a.i.position.y=.2+.016*Math.sin(t*2+i);
-       a.i.scale.y=a.esc*(.96+.04*Math.sin(t*2+i));
-       if(!reduz&&Math.floor((t+dt+i)/2)>Math.floor((t+i)/2))part(a.x,.52,a.z,{vy:.29,vx:.07,s:.11,s1:.23,c:'#c8f6ff',v:1.5,a:.7});
+     for(const {a,rumo} of juntoAsArvores){
+       // Conservar a postura e a altura naturais de cada espécie.
+       if(!reduz)a.ry=rumo+.17*Math.sin(a.t*.67);
+       a.up(dt);
      }
    });
  }
