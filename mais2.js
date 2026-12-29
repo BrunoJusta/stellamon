@@ -58,7 +58,7 @@ const AMB=(()=>{let A,g,ru,tipo='',alvo=0,pross=0;const liga=()=>{if(A)return;tr
  const muda=()=>{if(!A||typeof MAPA=='undefined'||!MAPA)return;const f=MAPA._f?.[0],n=J.fl.noite&&!MAPA.dentro,k=MAPA.dentro?'':CLIMA.chuva?'chuva':n?'noite':(MAPA.aguas||MAPA.luz=='mar')?'mar':(f=='neve'||f=='serra'||MAPA.luz=='neve')?'vento':'campo';if(k==tipo)return;tipo=k;para();
   if(k=='mar')ruido('lowpass',520,.4,.11,.9);else if(k=='vento')ruido('bandpass',380,.7,.07,.8);else if(k=='chuva')ruido('highpass',1800,.3,.5,.5)};
  const vol=()=>{if(!A)return;const b=typeof BAT!='undefined'&&BAT,v=[0,.33,.66,1][OPC.fx??2]*(b||!tipo?0:.11);g.gain.setTargetAtTime(v,A.currentTime,.4);if(A.state!='running')A.resume().catch(()=>{});const t=A.currentTime;
-  if(!b&&t>pross){if(tipo=='campo'){const f=2400+Math.random()*1800,q=1+(Math.random()*3|0);for(let i=0;i<q;i++)pio(f,f*(1.1+Math.random()*.3),t+.05+i*.16,.09,.5);pross=t+2+Math.random()*5}else if(tipo=='noite'){for(let i=0;i<5;i++)pio(4300,4250,t+.05+i*.07,.04,.35);pross=t+.8+Math.random()*1.4}else pross=t+3}};
+  if(!b&&t>pross){if(tipo=='campo'){const f=2400+Math.random()*1800,q=1+(Math.random()*3|0);for(let i=0;i<q;i++)pio(f,f*(1.1+Math.random()*.3),t+.05+i*.16,.09,.5);pross=t+2+Math.random()*5}/* a noite fica em silêncio: só a música */else pross=t+3}};
  return{liga,muda,vol}})();
 function liga(){CEUS.chuva=['#7f93a6','#b9c6d2','#9fb0a8','#6f8478','#dfe8f2',1.05,'#b6c4cf',1.05];TEMPO.chuva=chuva;
  const ceu0=ceu;ceu=function(n){const f=n=='dia'&&typeof J!='undefined'&&J&&typeof MAPA!='undefined'&&MAPA&&!MAPA.dentro;ceu0(f?(CLIMA.chuva&&CLIMA.id==MAPA.id?'chuva':fase()):n)};
