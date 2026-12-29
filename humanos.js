@@ -1,6 +1,6 @@
-/* Os modelos originais continuam em m/. ?humanos=classico usa a versão anterior. */
+/* Humanos originais por defeito. ?humanos=novos ativa os modelos alternativos. */
 const Humanos=(()=>{
-const enabled=new URLSearchParams(location.search).get('humanos')!=='classico'
+const enabled=new URLSearchParams(location.search).get('humanos')==='novos'
 const pi=Math.PI,ink='#232036',navy='#253254',den='#405681',cream='#fff5de',gold='#ffb331',red='#cb3143'
 const capped=new Set([901,907,908,910,911,914,919,922,925,926,927,936])
 const cache=new Map()
