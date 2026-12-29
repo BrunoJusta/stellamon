@@ -29,11 +29,26 @@ const Jornadas=(()=>{
   const f=F();let tinta=0,risca=0,fitas=0;
   const codigo=()=>1+tinta+3*risca+6*fitas;
   await fala('Mask Carver Olímpio','The horns clip into the crown. Here, hold it still. You choose the colours. I’ll tie the ribbons.');
-  const sim=await painel('Trasmonte · Mask workshop',()=>'<div data-cab style="height:min(41vh,320px)"></div><p>Turn the model to inspect your work.</p>',
-   ()=>[paletas[tinta][0],risca?'Chevrons':'Stripes',fitas?'Gold bells':'No bells','Finish'],
-   i=>{if(i===3)return true;if(i===0)tinta=(tinta+1)%3;else if(i===1)risca^=1;else fitas^=1},
-   el=>VER3D.poe(el.querySelector('[data-cab]'),190,1+4*codigo()));
-  if(sim){f.mascara=codigo();grava()}return sim;
+  let escolha=codigo();
+  const modelo='<div data-cab style="height:min(38vh,300px)"></div>';
+  const mostra=el=>VER3D.poe(el.querySelector('[data-cab]'),190,1+4*escolha);
+  while(true){
+   escolha=codigo();
+   const sim=await painel('Trasmonte · Mask workshop',()=>modelo+'<p>Turn the model to inspect your work.</p>',
+    ()=>[paletas[tinta][0],risca?'Chevrons':'Stripes',fitas?'Gold bells':'No bells','Finish'],
+    i=>{if(i===3)return true;if(i===0)tinta=(tinta+1)%3;else if(i===1)risca^=1;else fitas^=1;escolha=codigo()},
+    mostra);
+   if(!sim)return false;
+   let editar=false;
+   const confirma=await painel('Which mask should Cabeçouro wear?',
+    ()=>modelo+'<p>Cabeçouro stays shiny either way.</p>',
+    ()=>[(escolha===0?'✓ ':'')+'Original shiny',(escolha?'✓ ':'')+'Custom mask','Edit','Confirm'],
+    i=>{if(i<2){escolha=i===0?0:codigo();return false}editar=i===2;return true},
+    mostra);
+   if(!confirma)return false;
+   if(editar)continue;
+   f.mascara=escolha;grava();return true;
+  }
  }
  function fragmentos(m){
   const partes=[[-4.4,-20.6,'crown'],[5,-21.6,'left horn'],[-1,-30,'right horn']];
