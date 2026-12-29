@@ -10,28 +10,30 @@ const ESTACA={56:[.14,.074,.062],57:[.12,.046,.043]};
 const estaca=(id,e)=>{const[y0,r0,r1]=ESTACA[id],{P,W}=e,m=e.mexe=new Set;for(let i=0;i<W.length/4;i++){W[i*4]=0;const y=P[i*3+1];if(y>=y0)continue;const x=P[i*3],z=P[i*3+2],d=Math.hypot(x,z)||1e-6,r=r1+(r0-r1)*cl(y/y0,0,1);if(d>r){P[i*3]=x*r/d;P[i*3+2]=z*r/d}P[i*3+1]=Math.max(y,0);m.add(i)}};
 /* Finchlier e Finchlon vêm esculpidos de asas fechadas: recolhem-se essas contra o corpo e abrem-se umas novas,
    como as do desenho do Finchling (braço preto com pintas douradas, penas creme). As cores copiam-se de pontos do próprio modelo, e assim o shiny também acerta */
-const ASAS={17:1,18:1.08};
-const asasAbertas=(id,e)=>{const k=ASAS[id],{P,W,cv}=e,n=W.length/4,m=e.mexe=new Set;
+/* k: tamanho; o: ombro; c: corpo onde se recolhem as asas antigas (meia largura, centro e meia altura, centro e meia profundidade) */
+const ASAS={17:{k:1,o:[.64,-.05],c:[.205,.47,.25,-.03,.235]},18:{k:1.08,o:[.64,-.05],c:[.205,.47,.25,-.03,.235]},
+ /* a evolução do Papavolt: carvão com pontas brancas e duas filas de penas, como no desenho */192:{k:1.12,o:[.76,-.06],c:[.2,.6,.3,-.03,.2],carvao:1}};
+const asasAbertas=(id,e)=>{const A_=ASAS[id],{k}=A_,[cx0,cy0,cy1,cz0,cz1]=A_.c,CV=A_.carvao,{P,W,cv}=e,n=W.length/4,m=e.mexe=new Set;
  const perto=(r,g,b,f)=>{let q=0,d=1e9;for(let i=0;i<n;i++){if(!f(P[i*3],P[i*3+1],P[i*3+2],i))continue;const v=(cv[i*3]-r)**2+(cv[i*3+1]-g)**2+(cv[i*3+2]-b)**2;if(v<d){d=v;q=i}}return q};
- const br=(x,y,z,i)=>W[i*4+1]>150,PR=perto(38,34,32,br),OU_=perto(240,180,60,br),CR_=perto(226,220,208,(x,y,z,i)=>W[i*4+1]<20&&y>.3&&y<.55&&z>.05),CA=perto(170,135,100,(x,y,z,i)=>W[i*4+1]<20&&y>.62&&y<.85);
+ const br=(x,y,z,i)=>W[i*4+1]>150,PR=CV?perto(72,70,75,(x,y,z,i)=>W[i*4+1]<20&&y>.45&&y<.7&&z>.05):perto(38,34,32,br),OU_=perto(240,180,60,br),CR_=CV?perto(245,245,245,br):perto(226,220,208,(x,y,z,i)=>W[i*4+1]<20&&y>.3&&y<.55&&z>.05),CA=perto(170,135,100,(x,y,z,i)=>W[i*4+1]<20&&y>.62&&y<.85);
  const cor=(i,j)=>{e.copia.push([i,j])};e.copia=[];
- for(let i=0;i<n;i++){const w=W[i*4+1]/255;if(w<.06)continue;const q=i*3,x=P[q],y=P[q+1],z=P[q+2],f=Math.hypot(x/.205,(y-.47)/.25,(z+.03)/.235);if(f>1){const a=Math.min(1,w*2.2);P[q]=x+(x/f-x)*a;P[q+1]=y+((y-.47)/f+.47-y)*a;P[q+2]=z+((z+.03)/f-.03-z)*a}cor(i,y>.6?CA:CR_);W[i*4+1]=0;m.add(i)}
+ for(let i=0;i<n;i++){const w=W[i*4+1]/255;if(w<.06)continue;const q=i*3,x=P[q],y=P[q+1],z=P[q+2],f=Math.hypot(x/cx0,(y-cy0)/cy1,(z-cz0)/cz1);if(f>1){const a=Math.min(1,w*2.2);P[q]=x+(x/f-x)*a;P[q+1]=y+((y-cy0)/f+cy0-y)*a;P[q+2]=z+((z-cz0)/f+cz0-z)*a}cor(i,CV?PR:y>.6?CA:CR_);W[i*4+1]=0;m.add(i)}
  const NP=[],NI=[],NC=[],add=(p,c)=>{NP.push(p);NC.push(c);return n+NP.length-1};
  /* fuso achatado de a a b: larg na direção u, gros na direção v */
  const fuso=(a,b,u,v,larg,gros,perf,pinta,seg=10,an=9)=>{const r=[],vira=cx(u,v).reduce((t,q,d)=>t+q*(b[d]-a[d]),0)<0;for(let j=0;j<=an;j++){const t=j/an,h=perf(t),L=[];for(let i=0;i<seg;i++){const g=i/seg*2*PI,c=Math.cos(g)*larg*h,s=Math.sin(g)*gros*h;L.push(add([0,1,2].map(d=>a[d]+(b[d]-a[d])*t+u[d]*c+v[d]*s),pinta(t,g)))}r.push(L)}for(let j=0;j<an;j++)for(let i=0;i<seg;i++){const i2=(i+1)%seg;const x=r[j][i],y=r[j][i2],z=r[j+1][i],w=r[j+1][i2];vira?NI.push([x,z,y],[y,z,w]):NI.push([x,y,z],[y,w,z])}};
  const nz=a=>{const l=Math.hypot(...a);return a.map(v=>v/l)},cx=(a,b)=>[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]];
- for(const s of[1,-1]){const X=(x,y,z)=>[s*x*k,.64+y*k,z*k-.05],ab=nz([0,-.78,-.62]),nm=nz(cx([1,0,0],ab)),om=X(.1,0,0),pu=X(.42,.13,-.02),po=X(.72,.12,-.06),dir=(o,d)=>nz([s*o,ab[1]*d,ab[2]*d]);
+ for(const s of[1,-1]){const X=(x,y,z)=>[s*x*k,A_.o[0]+y*k,z*k+A_.o[1]],ab=nz([0,-.78,-.62]),nm=nz(cx([1,0,0],ab)),om=X(.1,0,0),pu=X(.42,.13,-.02),po=X(.72,.12,-.06),dir=(o,d)=>nz([s*o,ab[1]*d,ab[2]*d]);
   /* penas: do pulso para fora e do braço para baixo, a encurtar para o corpo */
   const PE_=[[po,.99,.2,.5],[po,.92,.45,.5],[[0,1,2].map(d=>po[d]*.72+pu[d]*.28),.8,.68,.48],[[0,1,2].map(d=>po[d]*.4+pu[d]*.6),.62,.85,.44],[pu,.45,.95,.4],[[0,1,2].map(d=>pu[d]*.66+om[d]*.34),.3,1,.36],[[0,1,2].map(d=>pu[d]*.33+om[d]*.67),.16,1,.31]];
-  PE_.forEach(([a,o,d,L],j)=>{const D=dir(o,d),la=nz(cx(D,nm)),de=.012*(j%2?1:-1),A=a.map((v,i)=>v+nm[i]*de-D[i]*.03),B_=a.map((v,i)=>v+D[i]*L*k+nm[i]*de);fuso(A,B_,la,nm,.074*k,.014*k,t=>Math.max(.02,Math.sqrt(Math.sin(PI*Math.min(1,.18+t*.82)))*(t>.98?.2:1)),()=>CR_)});
+  PE_.forEach(([a,o,d,L],j)=>{const D=dir(o,d),la=nz(cx(D,nm)),de=.012*(j%2?1:-1),A=a.map((v,i)=>v+nm[i]*de-D[i]*.03),B_=a.map((v,i)=>v+D[i]*L*k+nm[i]*de);fuso(A,CV?B_.map((v,i)=>v+D[i]*(.1-.012*j)*k):B_,la,nm,(CV?.064:.074)*k,.014*k,t=>Math.max(.02,Math.sqrt(Math.sin(PI*Math.min(1,.18+t*.82)))*(t>.98?.2:1)),t=>CV&&t<.76?PR:CR_,10,CV?15:9)});
   /* braço preto, grosso no ombro, e uma fila de coberteiras curtas por cima das penas */
   const cob=[[om,pu,.075,.05,.085],[pu,po,.07,.036,.075]];for(const[a,b,l,g]of cob){const D=nz(b.map((v,i)=>v-a[i])),la=nz(cx(D,nm));fuso(a.map((v,i)=>v-D[i]*.04),b.map((v,i)=>v+D[i]*.05),la,nm,l*k,g*k,t=>Math.max(.03,Math.pow(Math.sin(PI*(.06+t*.88)),.45)),()=>PR,14,14)}
-  for(let j=0;j<7;j++){const t=j/6,a=t<.5?om.map((v,i)=>v+(pu[i]-v)*t*2):pu.map((v,i)=>v+(po[i]-v)*(t*2-1)),D=dir(.12+t*.75,1-t*.6),la=nz(cx(D,nm));fuso(a.map((v,i)=>v-D[i]*.02),a.map((v,i)=>v+D[i]*(.17+.02*Math.sin(t*3))*k),la,nm,.066*k,.03*k,q=>Math.max(.03,Math.sqrt(Math.sin(PI*Math.min(1,.2+q*.8)))),()=>PR)}
+  for(let j=0,nj=CV?10:7;j<nj;j++){const t=j/(nj-1),a=t<.5?om.map((v,i)=>v+(pu[i]-v)*t*2):pu.map((v,i)=>v+(po[i]-v)*(t*2-1)),D=dir(.12+t*.75,1-t*.6),la=nz(cx(D,nm));fuso(a.map((v,i)=>v-D[i]*.02),a.map((v,i)=>v+D[i]*(CV?.24+.05*t:.17+.02*Math.sin(t*3))*k),la,nm,(CV?.048:.066)*k,.03*k,q=>Math.max(.03,Math.sqrt(Math.sin(PI*Math.min(1,.2+q*.8)))),q=>CV&&q>.86?CR_:PR,10,CV?15:9)}
   /* pintas douradas, dos dois lados */
-  for(const l of[1,-1])for(const[t,b,r]of[[.2,.05,.026],[.38,-.005,.022],[.47,.075,.028],[.63,.02,.024],[.76,.07,.022],[.9,.015,.02]]){const a=t<.5?om.map((v,i)=>v+(pu[i]-v)*t*2):pu.map((v,i)=>v+(po[i]-v)*(t*2-1)),g=(b<.03?.047-.012*t*2:.031)*k,c=a.map((v,i)=>v+ab[i]*b*k+nm[i]*l*g),D=[s,0,0],la=nz(cx(D,nm));fuso(c.map((v,i)=>v-D[i]*r*k*1.25),c.map((v,i)=>v+D[i]*r*k*1.25),la,nm,r*k,.009*k,q=>Math.max(.02,Math.sin(PI*q)**.6),()=>OU_,8,6)}
+  if(!CV)for(const l of[1,-1])for(const[t,b,r]of[[.2,.05,.026],[.38,-.005,.022],[.47,.075,.028],[.63,.02,.024],[.76,.07,.022],[.9,.015,.02]]){const a=t<.5?om.map((v,i)=>v+(pu[i]-v)*t*2):pu.map((v,i)=>v+(po[i]-v)*(t*2-1)),g=(b<.03?.047-.012*t*2:.031)*k,c=a.map((v,i)=>v+ab[i]*b*k+nm[i]*l*g),D=[s,0,0],la=nz(cx(D,nm));fuso(c.map((v,i)=>v-D[i]*r*k*1.25),c.map((v,i)=>v+D[i]*r*k*1.25),la,nm,r*k,.009*k,q=>Math.max(.02,Math.sin(PI*q)**.6),()=>OU_,8,6)}
  }
  e.junta={P:NP,I:NI,C:NC}};
-const ACERTO={56:estaca,57:estaca,17:asasAbertas,18:asasAbertas};
+const ACERTO={56:estaca,57:estaca,17:asasAbertas,18:asasAbertas,192:asasAbertas};
 /* devolve as listas do modelo já acertadas; as normais só se refazem onde se mexeu */
 const acerta=(id,e)=>{e.copia=[];ACERTO[id](id,e);const n=e.W.length/4,J_=e.junta,t=n+(J_?J_.P.length:0);if(J_){const cresce=(a,q)=>{if(!a)return a;const o=new a.constructor(t*q);o.set(a);return o};e.P=cresce(e.P,3);e.N=cresce(e.N,3);e.cv=cresce(e.cv,3);if(e.sc)e.sc=cresce(e.sc,3);if(e.M)e.M=cresce(e.M,4);e.W=cresce(e.W,4);J_.P.forEach((p,i)=>{e.P.set(p,(n+i)*3);e.W[(n+i)*4+1]=255;e.copia.push([n+i,J_.C[i]]);e.mexe.add(n+i)});const I=new Uint16Array(e.I.length+J_.I.length*3);I.set(e.I);J_.I.forEach((f,i)=>I.set(f,e.I.length+i*3));e.I=I}
  const fonte=e.copia.map(([,j])=>[e.cv,e.sc].map(a=>a&&[a[j*3],a[j*3+1],a[j*3+2]]));e.copia.forEach(([i],q)=>{e.cv.set(fonte[q][0],i*3);if(e.sc)e.sc.set(fonte[q][1],i*3);if(e.M)e.M[i*4+3]=235});
