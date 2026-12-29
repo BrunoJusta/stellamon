@@ -48,6 +48,22 @@ e o cálculo das sombras de contacto. Estas sombras precisam de WebGL 2
 e ficam desligadas em dispositivos com ponteiro principal tátil.
 O jogo mantém a redução automática de efeitos em telemóveis mais lentos.
 
-Para atualizar uma instalação anterior, copia index.html, luz.js, visual2.js,
+Para atualizar uma instalação anterior, copia index.html, luz.js, visual2.js, arquitetura.js, pecas.js,
 historia.js e mapas.js em conjunto. Mantém o mesmo endereço e perfil do
 browser para acederes às gravações anteriores.
+
+## Arquitetura (versão gráfica 4)
+
+As peças de arquitetura são geradas em `arquitetura.js`. As casas simplificadas
+(`leve`) conservam o modelo leve. A igreja tem um painel de azulejos alusivo à
+lenda de Stella. Os relógios e sinos são decorativos.
+
+| Parâmetros no endereço | Visual |
+| --- | --- |
+| Sem parâmetros | Luz de Stella e nova arquitetura |
+| `?v4=0` | Luz de Stella com os edifícios anteriores |
+| `?v3=0` | Visual anterior às duas atualizações |
+
+Para comparar, recarrega o jogo com o parâmetro desejado. No ecrã inicial
+vêem-se os telhados e a igreja de Vianela. No jogo, segue a calçada até
+ao chafariz para ver as portadas, as varandas e as bancas do mercado.
