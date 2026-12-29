@@ -27,7 +27,7 @@ const FLUTUA={60:.34,194:.3,28:.28,29:.32,38:.26,182:.3,195:.28,196:.3},/* bolha
 /* o Fatekord não tem mãos: é fumo que sai da racha e se junta dos lados */
 const FUMO={60:[[.36,.33,.1,.2],[.47,.32,.1,.26],[.58,.33,.1,.3],[.67,.42,.1,.22],[.73,.29,.1,.24],[.62,.2,.1,.25],[.5,.22,.1,.2],[.53,.43,.09,.18]],/* Almave: a parte roxa (cauda, gola e pontas das asas) desfaz-se em fumo */194:[[0,.48,-.05,.14],[.1,.35,-.12,.13],[.28,.23,-.16,.12],[.4,.12,-.06,.11],[.3,.06,.1,.1],[.06,.07,.16,.09],[.18,.11,.08,.08],[.34,.19,-.08,.07],[.2,1.0,.1,.11],[.02,.98,.24,.1],[.6,1.15,-.1,.11],[.7,.95,-.1,.11],[.6,.78,-.1,.1]]},FUMOP={194:[.4,.12,-.06]},corDe=(g,x,y,z)=>{const P=g.userData.P,C=g.attributes.color.array;let b=0,m=9;for(let i=0;i<P.length;i+=3){const d=Math.hypot(P[i]-x,P[i+1]-y,P[i+2]-z);if(d<m){m=d;b=i}}return new T.Color(C[b],C[b+1],C[b+2])};
 class Ator{
- constructor(id,{shiny=0,esc,gente=id>900,exp={},cor}={}){this.id=id;this.gente=gente;const geo=this.geo=geoDe(id,shiny),R=(gente?RIG[id]:RG[id])||null;this.R=R;this.quad=!!(R&&R[3]);this.asa=R&&R[4]||0;this.voo=VOO[id]||0;
+ constructor(id,{shiny=0,esc,gente=id>900,exp={},cor}={}){this.id=id;this.gente=gente;const original=geoDe(id,shiny),human=this.human=gente&&Humanos.get(id,original),geo=this.geo=human?.g||original,R=(gente?RIG[id]:RG[id])||null;this.R=R;this.quad=!!(R&&R[3]);this.asa=R&&R[4]||0;this.voo=VOO[id]||0;
   this.u={uM:{value:[0,0,0,0,0].map(()=>new T.Matrix3)},uP:{value:R?[V(...R[0]),V(...R[1]),V(0,R[2][0],R[2][1])]:[V(0,-9,0),V(0,-9,0),V(0,-9,0)]},uT:{value:0},uV:{value:0},uB:{value:0},uC:{value:new T.Color('#fff')}};
   const m=this.mat=prende(new T.MeshStandardMaterial({vertexColors:true,roughness:.62,envMapIntensity:.6}),this.u);if(cor)m.color.set(cor);const b=this.corpo=new T.Mesh(geo,m);b.castShadow=b.receiveShadow=true;b.customDepthMaterial=prende(new T.MeshDepthMaterial({depthPacking:T.RGBADepthPacking}),this.u,1);
   this.o=new T.Group;this.i=new T.Group;this.o.add(this.i);this.i.add(b);
@@ -36,11 +36,16 @@ class Ator{
    sino.position.set(.255*s,.47,.12);this.i.add(sino);
   }
   if(BOLHA[id]){const B_=BOLHA[id],e=this.bolha=new T.Mesh(new T.SphereGeometry(B_[3],28,18),new T.MeshStandardMaterial({color:(shiny&1)?B_[5]:B_[4],transparent:true,opacity:.28,roughness:.08,metalness:0,depthWrite:false,envMapIntensity:1.4}));e.position.set(B_[0],B_[1],B_[2]);e.renderOrder=3;this.i.add(e);const l=new T.Mesh(new T.SphereGeometry(B_[3]*.11,10,8),new T.MeshBasicMaterial({color:'#fff',transparent:true,opacity:.45,depthWrite:false}));l.position.set(B_[0]-B_[3]*.45,B_[1]+B_[3]*.5,B_[2]+B_[3]*.62);l.scale.set(1.5,.8,.5);l.renderOrder=4;this.i.add(l)}const real=geo.userData.h;this.esc=esc??(gente?1.03*((typeof VARG!='undefined'&&VARG[id])?VARG[id][2]:(id==911||id==912?.78:1)):(EXTRA.t[id]||.8)*.84/real);this.i.scale.setScalar(this.esc);this.alt=real*this.esc;this.raio=gente?.3:cl(Math.max(geo.userData.b.max.x,geo.userData.b.max.z)*this.esc*.75,.16,1.4);
-  if(gente){this.fm=prende(new T.MeshStandardMaterial({transparent:true,roughness:.55,envMapIntensity:.55,polygonOffset:true,polygonOffsetFactor:-2,polygonOffsetUnits:-2,depthWrite:false}),this.u);rostoTex(id,exp);this.face=new T.Mesh(GEO['f'+id],this.fm);this.face.receiveShadow=true;this.face.renderOrder=2;this.i.add(this.face);this.exp=exp;this.pisca=1+Math.random()*4;this.cara()}
+  if(gente){this.exp=exp;this.pisca=1+Math.random()*4}if(gente&&(!human||human.face)){this.fm=prende(new T.MeshStandardMaterial({transparent:!human,roughness:.55,envMapIntensity:.55,polygonOffset:!human,polygonOffsetFactor:-2,polygonOffsetUnits:-2,depthWrite:!!human}),this.u);if(!human)rostoTex(id,exp);this.face=new T.Mesh(human?.face||GEO['f'+id],this.fm);this.face.receiveShadow=true;if(human){this.face.castShadow=true;this.face.customDepthMaterial=this.corpo.customDepthMaterial}this.face.renderOrder=2;this.i.add(this.face);this.cara()}
   this.f=Math.random()*6;this.v=0;this.t=Math.random()*9;this.pose=null;this.pk=0;this.fala=0;this.voa=0;this.ry=0;this.dorme=0}
  get x(){return this.o.position.x}get z(){return this.o.position.z}
  poe(x,z,ry){this.o.position.x=x;this.o.position.z=z;if(ry!=null)this.o.rotation.y=this.ry=ry;return this}
- cara(ex){if(!this.gente)return;if(ex)this.exp=ex;const f=this.fala>0&&Math.sin(this.t*17)>-.1,e={...this.exp};if(f)e.boca='fala';if(this.fecha)e.fecha=1;const t=rostoTex(this.id,e).map;if(this.fm.map!=t){const n=!this.fm.map;this.fm.map=t;if(n)this.fm.needsUpdate=true}}
+ cara(ex){if(!this.gente)return;if(ex)this.exp=ex;const f=this.fala>0&&Math.sin(this.t*17)>-.1,e={...this.exp};if(f)e.boca='fala';if(this.fecha)e.fecha=1;if(!this.fm)return;
+  let t
+  if(this.human){
+   const key='human:'+this.id+JSON.stringify(e)
+   t=ROS[key]??=Humanos.portrait(this.id,e)
+  }else t=rostoTex(this.id,e).map;if(this.fm.map!=t){const n=!this.fm.map;this.fm.map=t;if(n)this.fm.needsUpdate=true}}
  vira(x,z){this.ry=Math.atan2(x-this.x,z-this.z)}
  up(dt){this.t+=dt;const o=this.o.rotation;o.y+=difA(o.y,this.ry)*Math.min(1,dt*11);const M=this.u.uM.value,v=this.v,w=cl(v/3.2,0,1.25);this.f+=dt*(this.gente?4.4+v*1.55:5+v*2.4/Math.sqrt(Math.max(.35,this.alt)))*(v>.05?1:0);const s=Math.sin(this.f),c=Math.cos(this.f),r=Math.sin(this.t*1.9),i=this.i;let y=0;
   this.u.uV.value=r*.5;this.u.uT.value=Math.sin(this.t*(v>.05?7:2.6))*(v>.05?.16:.1)*(this.R?1:0);
