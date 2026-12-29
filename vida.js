@@ -116,7 +116,9 @@ const Vida=(()=>{
    }
    const ceu=[];
    for(let i=0;i<8;i++){
-     const q=new T.Mesh(new T.PlaneGeometry(1,1),new T.MeshBasicMaterial({map:nuvem(),opacity:.58,transparent:true,depthWrite:false,fog:false}));
+     const q=new T.Mesh(new T.PlaneGeometry(1,1),new T.MeshBasicMaterial({map:nuvem(),opacity:.28,transparent:true,depthWrite:false,fog:false}));
+     // O título não executa m.sinc. Evitar oito nuvens na origem antes da primeira atualização.
+     q.visible=false;
      q.scale.set(14+R()*13,4+R()*3,1);q.userData.vivo=1;ceu.push([q,11+R()*13,R()*86]);nuvens.add(q);
    }
    let tempo=R()*20,proxima=4,fumo=0;
@@ -125,10 +127,11 @@ const Vida=(()=>{
      if(!iniciou&&m.c.parent){iniciou=true;inicia()}
      tempo+=dt;proxima-=dt;fumo-=dt;
      const j=MUNDO.jg,t=tempo,escuro=noite();
-     if(!m.nev){cena.fog.near=neve?14:21;cena.fog.far=neve?67:82}
+     if(!m.nev){cena.fog.near=neve?19:31;cena.fog.far=neve?82:108}
      for(const [q,y,d] of ceu){
        q.position.set(j.x+(d+(reduz?0:t*.61))%86-43,y,j.z-53);
-       q.material.opacity=escuro?.12:.6;
+       q.material.opacity=escuro?.08:.28;
+       q.visible=true;
      }
      if(!reduz&&escuro&&proxima<0){
        proxima=9+R()*16;
