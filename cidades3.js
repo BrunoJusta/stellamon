@@ -608,12 +608,12 @@ vila({...ALCC,nome:'Alcoba',ult:'r8c',terra:'obela',rid:'r8d',base:'r8',rnome:'M
    {k:'alcI',id:195,n:'Inesvéu',x:-13.6,z:6.6,ry:0,f:()=>CENAS_.alcInes()},{k:'alcP',id:196,n:'Pedrocru',x:t?px:-13.6,z:t?-13:8.8,ry:t?0:PI,f:()=>CENAS_.alcPedro()}];return o},
  bloq:()=>CENAS_.alcPedro()});
 CENAS_.alcoba=async()=>{const f=f_(),n='Brother Bernardo';
- if(f.alc>=3)return fala(n,'Foot to foot again. I\'ve told the abbot that if anyone moves that plinth a second time, he can carry it back himself.');
+ if(f.alc>=3)return fala(n,'Face to face again. I\'ve told the abbot that if anyone moves that plinth a second time, he can carry it back himself.');
  if(!f.alc){await fala(n,'You want the south gate. So does everybody. He won\'t let a soul through, and it\'s our fault.');await fala(n,'Inesvéu and Pedrocru have stood in this cloister, facing each other, since before the monastery had a roof. Then the people in blue capes came down the coast. We were frightened. We asked him to guard the gate. He went at once.');
   await fala(n,'The capes are long gone. He is still at his post, because nobody he trusts has told him it\'s over. And she won\'t leave her plinth, because she promised to be exactly there when he came back. So they each wait, forty paces apart, round one corner.');await fala(n,'He won\'t listen to me. He\'d listen to her. She used to send him the white flowers from the cloister, three at a time. They still grow here, if you know where to look.');f.alc=1;grava();return vRefaz('alcoba')}
  if(f.alc==1)return fala(n,alcN()<3?`White flowers, in the cloister garden, where the glint is. You have ${alcN()} of 3. Take them to her first. They mean nothing from anyone else.`:'Take them to her. They mean nothing from anyone else.');
  return fala(n,'She gave you the veil thread? Then go to the gate. And stand to one side. He is not small.')};
-CENAS_.alcInes=async()=>{const f=f_();if(f.alc>=3)return fala('','Inesvéu and Pedrocru stand foot to foot. Neither of them looks at you. They are busy.');
+CENAS_.alcInes=async()=>{const f=f_();if(f.alc>=3)return fala('','Inesvéu and Pedrocru float face to face. Neither of them looks at you. They are busy.');
  if(f.alc==1&&alcN()==3){await CENA(async()=>{som.cria(195);await legenda('Inesvéu looked at the three white flowers for a long time. Then she drew one thread from her veil and wound it round the stems.',4000);await fala('Justa','For him?');await legenda('She did not nod. She turned, very slightly, to face the corner he had gone round.',3200)});f.alc=2;grava();return fala('','You got the flowers tied with a veil thread. Pedrocru is at the south gate.')}
  if(f.alc==2)return fala('','Inesvéu is looking at the corner. She has been looking at it for a month.');
  return fala('','Inesvéu stands on her plinth, facing an empty one. There is dust on her veil, except where she has turned her head, again and again, toward the gate.')};
