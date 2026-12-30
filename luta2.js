@@ -5,16 +5,24 @@ Electric:['estatica','Static Coat','A foe that hits it up close may get paralyze
 Rock:['casca','Thick Shell','Super effective hits hurt it a little less.'],Steel:['temperado','Tempered','It cannot be burned or poisoned.'],Ground:['firme','Steady','It never takes a critical hit.'],Flying:['olho','Sharp Eyes','Its moves never miss.'],
 Fighting:['folego','Second Wind','It gets a little energy back each turn when it is below half.'],Fairy:['sorte','Lucky Charm','It sometimes shakes off a status problem by itself.'],Psychic:['mente','Clear Mind','It cannot be confused or put to sleep.'],
 Ghost:['olhar','Cold Stare','When it comes in, the foe loses some Attack.'],Dark:['olhar','Cold Stare','When it comes in, the foe loses some Attack.'],Dragon:['orgulho','Pride','Its moves hit harder while it is at full energy.'],Normal:['teimoso','Stubborn','From full energy, it always survives one hit.']};
-const ESP_={190:['disfarce','Disguise','Its mask takes the first hit of the battle and breaks. That hit does no damage.']};globalThis.DSF=new Set();
+const ESP_={190:['disfarce','Disguise','Its mask takes the first hit of the battle and breaks. That hit does no damage.'],
+189:['sonambulo','Sleepwalker','After each turn awake, it sleeps for three. Its strongest moves only work while it is asleep.']};globalThis.DSF=new Set();
 const de=m=>ESP_[m.n]||T_[B[m.n][1][0]]||T_.Normal,k=s=>de(s.m)[0];
 const pp={brasa:'Fire',mare:'Water',raiz:'Grass',enxame:'Bug'};
-return{de,k,nome:m=>de(m)[1],txt:m=>de(m)[2],
+/* letras Z a subir enquanto dorme */
+let zT=null;const zMat=()=>{if(!zT){const c=document.createElement('canvas');c.width=c.height=64;const x=c.getContext('2d');x.font='800 58px Outfit,system-ui,sans-serif';x.textAlign='center';x.textBaseline='middle';x.lineJoin='round';x.lineWidth=9;x.strokeStyle='#14213a';x.strokeText('Z',32,35);x.fillStyle='#fff';x.fillText('Z',32,35);zT=new T.CanvasTexture(c);zT.colorSpace=T.SRGBColorSpace}return new T.SpriteMaterial({map:zT,transparent:true,depthWrite:false,toneMapped:false})};
+/* adormece ou acorda o modelo em campo */
+const deita=(s,on)=>{const A=s.at;if(!A)return;try{const g=geoDe(s.m.n,(s.m.s?1:0)|(on?2:0));A.geo=A.corpo.geometry=g}catch(e){}A.dorme=on?2:0;if(on&&!A.zz){A.zz=[0,1,2].map(i=>{const q=new T.Sprite(zMat());q.userData.f=i/3;A.o.add(q);return q})}else if(!on&&A.zz){for(const q of A.zz){A.o.remove(q);q.material.dispose()}A.zz=null}};
+return{de,k,deita,sonhos:m=>SONHOS[m.n]||null,
+ /* golpes disponíveis agora: a dormir são os de sonho */
+ golpes:s=>k(s)=='sonambulo'&&s.sn?SONHOS[s.m.n].map(q=>({k:q,pp:G[q][5],sonho:1})):s.m.g,
+ nome:m=>de(m)[1],txt:m=>de(m)[2],
  mult(s,a,g,crit,ef){let d=1;const h=k(s),v=k(a);if(pp[h]==g[1]&&s.m.hp<=s.C.hp/3)d*=1.5;if(h=='orgulho'&&s.m.hp>=s.C.hp)d*=1.1;if(v=='casca'&&ef>1)d*=.8;if(v=='firme'&&crit)d/=1.5;if(typeof CLIMA!='undefined'&&CLIMA.chuva){if(g[1]=='Water')d*=1.2;if(g[1]=='Fire')d*=.8}return d},
- imune(s,e){const h=k(s);return(h=='temperado'&&(e=='que'||e=='ven'))||(h=='mente'&&(e=='cnf'||e=='son'))},
+ imune(s,e){const h=k(s);return(h=='sonambulo'&&e=='son')||(h=='temperado'&&(e=='que'||e=='ven'))||(h=='mente'&&(e=='cnf'||e=='son'))},
  async toque(s,a,g,X){if(g[2]!='f'||a.m.hp<=0||s.m.hp<=0)return;const v=k(a);if(Math.random()>.3)return;if(v=='estatica'&&!s.m.st){await X.diz(`${X.Quem(a)}'s ${de(a.m)[1]}!`,350);await X.poeEst(s,'par',1)}else if(v=='amargo'&&!s.m.st){await X.diz(`${X.Quem(a)}'s ${de(a.m)[1]}!`,350);await X.poeEst(s,'ven',1)}else if(v=='geada'&&s.ini.ve>-6){await X.diz(`${X.Quem(a)}'s ${de(a.m)[1]}!`,350);await X.degrau(s,'ve',-1)}},
  sem(s){try{const A=s.at,g=geoDe(s.m.n,(s.m.s?1:0)|2);A.geo=A.corpo.geometry=g}catch(e){}},
  async entra(s,X){if(k(s)=='disfarce'&&DSF.has(s.m))this.sem(s);if(k(s)!='olhar'||s.m.hp<=0)return;const L=X.inimigos(s).filter(t=>t.ini.at>-6&&k(t)!='mente');if(!L.length)return;await X.diz(`${X.Quem(s)}'s ${de(s.m)[1]}!`,350);for(const t of L)await X.degrau(t,'at',-1)},
- async fim(s,X){const h=k(s);if(h=='folego'&&s.m.hp<s.C.hp/2)await X.curaS(s,s.C.hp/16);else if(h=='sorte'&&s.m.st&&Math.random()<.3){s.m.st=null;X.hud.pinta();await X.diz(`${X.Quem(s)}'s ${de(s.m)[1]} shook it off!`,450)}}}})();
+ async fim(s,X){const h=k(s);if(h=='sonambulo'){/* um turno inteiro acordado, três a dormir, e volta ao princípio */if(!X.segue(s))return;if(s.sn){if(--s.sn<=0){s.sn=0;deita(s,0);X.hud.pinta();await X.diz(`${X.Quem(s)} woke up!`,500)}}else if(s.pres){s.sn=3;deita(s,1);som.fx('baixa');X.hud.pinta();await X.diz(`${X.Quem(s)} yawned and fell asleep!`,600)}return}if(h=='folego'&&s.m.hp<s.C.hp/2)await X.curaS(s,s.C.hp/16);else if(h=='sorte'&&s.m.st&&Math.random()<.3){s.m.st=null;X.hud.pinta();await X.diz(`${X.Quem(s)}'s ${de(s.m)[1]} shook it off!`,450)}}}})();
 const ANI=(()=>{
 const RM=matchMedia('(prefers-reduced-motion:reduce)').matches;
 /* feitio: 0 normal, 1 voador, 2 pesado, 3 fantasma, 4 saltitão, 5 rastejante */

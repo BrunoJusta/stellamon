@@ -141,7 +141,7 @@ MAPAS.ribera=()=>{const m=new Mapa('ribera',{nome:'Ribera',mus:'ribera',cz:0});m
  for(const [x,z] of[[-8,-6],[8,-6],[-8,5.8],[8,5.8],[-16,5.8],[16,5.8],[-3.9,6.2],[3.9,6.2]]){poste(m.g,x,z);m.roda(x,z,.2)}for(const [x,z] of[[-8,-1.4],[8,-1.4]]){mesh(new T.CylinderGeometry(1.3,1.45,.5,20),gran(),x,.25,z,m.g);mesh(new T.CylinderGeometry(1.15,1.15,.1,20),cor('#6a4a30'),x,.5,z,m.g);(m.arv[4]??=[]).push([x,z,1]);m.roda(x,z,1.5,.6)}
  m.arvs([[-14.6,4.6,.9,'h'],[14.6,4.6,.9,'r'],[-5,5.4,.9,'h'],[5.2,5.4,.9,'r']]);m.placa(-2.9,-9.2,'Ribera University. Older than the clocks that tell you you\'re late.');m.placa(24.2,3.4,'East: the Terraces and Dourin Valley.');m.placa(2.6,5.4,'Ribera. Seven bridges, seven hundred stairs.');
  m.item(23.8,-6.4,'guia2',3);m.item(-23.2,-6.2,'cafe',1);m.item(-17.6,5.9-1.2,'rebucado',1,1);
- torreClerigos(m,8.6,-10.9);m.placa(7.4,-8.4,'The Clerics\' Tower. Two hundred and forty steps. The view is free. The steps are not.');
+ torreClerigos(m,8.6,-10.9);m.placa(7.4,-8.4,'The Clerics\' Tower. Two hundred and forty steps. The view is free. The steps are not.');m.portas.push({x:8.6,z:-9,r:.75,m:'torreE',sx:0,sz:5.1});
  m.vai(-3.6,20.6,3.6,24,'r2',20.5,-27.6,0);m.vai(28.4,-3,32,3,'r3',-1,0,PI/2);m.mata(-34,16,36,34,[0,1,2]);m.sp=[0,18];return m.acaba()};
 /* ===== SOCALCOS ===== */
 const socalco=(m,x0,x1,z,n,dz=2.2,dy=1)=>{/* socalcos em curva: cada muro segue uma onda suave (só recua, nunca avança para o caminho) e vai de uma ponta à outra */
