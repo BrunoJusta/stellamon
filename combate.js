@@ -13,7 +13,7 @@ const ARE2={};const ARE={};function arena(k){return ARE[k]??=(()=>{const d={torr
  return m.acaba()})()}
 let BAT=null;
 const NB=m=>NOM(m);
-var combate=async function(o){const wild=o.tipo=='selvagem',arK=o.arena||Cinema.ambiente(MAPA);const ids=new Set([...o.eq,...(o.aliado?.eq||[]),...J.eq].map(m=>m.n));MUNDO.pausa(1);som.toca(o.mus||(wild?'selvagem':'treinador'));som.fx('encontro');
+var combate=async function(o){const wild=o.tipo=='selvagem',arK=o.arena||Cinema.ambiente(MAPA);const ids=new Set([...o.eq,...(o.aliado?.eq||[]),...J.eq].map(m=>m.n));MUNDO.pausa(1);som.toca(!wild&&MUSF.tema(o.nome)||o.mus||(wild?'selvagem':'treinador'));som.fx('encontro');
  /* entrada: estrela que se fecha */const cor0=wild?'#14213a':VM;const ent=document.getElementById('ent');ent.className='';ent.offsetWidth;ent.className='vai';ent.innerHTML=`<svg viewBox="-100 -100 200 200" preserveAspectRatio="xMidYMid slice"><g fill="${cor0}">${[0,1,2,3,4].map(i=>`<path d="M0 0L240 -46L240 46Z" transform="rotate(${i*72-90})" style="animation-delay:${i*45}ms"/>`).join('')}</g></svg>`;const pc_=Promise.all([...ids].map(carrega).concat((o.gente||[]).map(carrega),o.aliado?carrega(o.aliado.id):[])).catch(()=>{});await esp(520);await cortina(1,.12,cor0);await pc_;ent.className='';
  const mp=arena(arK);await MUNDO.esconde(mp);const E={mp,agua:arK=='mar'||(()=>{try{return !!(MAPA.nada&&MUNDO.jg&&MAPA.nada(MUNDO.jg.x,MUNDO.jg.z))}catch(e){return false}})(),lado:[[],[]],T:0,o,part:new Set,cam:{p:V(),a:V(),f:54},acab:null,foi:0};BAT=E;const duo=!!o.aliado,ES=duo?.9:1.12;
  const POS=duo?[[[-1.85,1.05],[-.05,1.95]],[[.15,-2.15],[1.9,-1.45]]]:[[[-1.02,1.45]],[[1.05,-1.75]]];

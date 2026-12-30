@@ -30,7 +30,8 @@ Não há modo offline: o jogo precisa de rede para carregar.
 ## Pastas
 
 - `m/`: modelos 3D das criaturas.
-- `mus/`: músicas.
+- `mus/`: músicas. Rita, Edgar, Francisca, Gustavo e Dona Aurora têm tema
+  de combate próprio, escolhido pelo nome em `musicas.js` (`TEMA`).
 - `it/`: imagens dos objetos e o logótipo.
 - `f/`: tipos de letra.
 - `icons/`: ícones da app instalada.
